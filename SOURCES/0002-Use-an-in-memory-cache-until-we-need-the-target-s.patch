@@ -1,4 +1,4 @@
-From 60295a63fadf04f6cd6db7919aa1dad6fb4f0596 Mon Sep 17 00:00:00 2001
+From ef82ee237510535238fb2b1e2fbf60112aaf70d1 Mon Sep 17 00:00:00 2001
 From: Nalin Dahyabhai <nalin@dahyabhai.net>
 Date: Wed, 30 Oct 2013 21:45:35 -0400
 Subject: [PATCH 2/6] Use an in-memory cache until we need the target's

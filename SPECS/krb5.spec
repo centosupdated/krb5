@@ -41,7 +41,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.11.3
-Release: 31%{?dist}
+Release: 49%{?dist}
 # Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.11/krb5-1.11.3-signed.tar
 Source0: krb5-%{version}.tar.gz
@@ -68,6 +68,7 @@ Source34: kadmind.logrotate
 Source36: kpropd.init
 Source37: kadmind.init
 Source38: krb5kdc.init
+Source39: krb5-krb5kdc.conf
 
 BuildRequires: cmake
 # Carry this locally until it's available in a packaged form.
@@ -109,14 +110,47 @@ Patch136: krb5-1.11.3-prompter1.patch
 Patch137: krb5-1.11.3-prompter2.patch
 Patch138: krb5-1.11.3-gss-ccache-import.patch
 Patch139: krb5-1.10-CVE-2013-1418.patch
+Patch140: krb5-CVE-2013-1417.patch
+Patch141: krb5-1.11.3-client-loop.patch
+Patch142: krb5-master-keyring-offsets.patch
+Patch143: krb5-master-keyring-expiration.patch
+Patch144: krb5-1.11-preauthcore.patch
+Patch145: krb5-master-keyringccops.patch
+Patch146: krb5-master-no-malloc0.patch
+Patch147: krb5-master-ignore-empty-unnecessary-final-token.patch
+Patch148: krb5-master-gss_oid_leak.patch
+Patch149: krb5-master-keytab_close.patch
+Patch150: krb5-1.11.3-copy_context.patch
+Patch151: krb5-master-spnego_error_messages.patch
+Patch152: krb5-master-keyring-kdcsync.patch
+
+Patch154: krb5-master-rcache-internal-const.patch
+Patch155: krb5-master-rcache-acquirecred-cleanup.patch
+Patch156: krb5-master-rcache-acquirecred-leak.patch
+Patch157: krb5-1.11-rcache-acquirecred-source.patch
+Patch158: krb5-master-empty-credstore.patch
+Patch159: krb5-1.11.3-1.12.1-credstoretest.patch
+Patch160: krb5-1.11-rcache-acquirecred-test.patch
+
+Patch161: krb5-1.11-spnego-preserve-oid.patch
+
+Patch162: krb5-1.12-pwdch-fast.patch
+
+Patch163: krb5-1.11.3-nodelete-pkinit.patch
+Patch164: 0001-Don-t-leak-the-creds-we-don-t-plan-to-copy-over.patch
+Patch165: 0003-Handlers-won-t-take-care-of-initializing-err.patch
+Patch166: 0004-Don-t-leak-the-per-request-preauth-context.patch
 
 # Patches for otp plugin backport
 Patch201: krb5-1.11.2-keycheck.patch
 Patch202: krb5-1.11.2-otp.patch
+Patch203: krb5-1.11.3-otp2.patch
+Patch204: krb5-1.11.5-move-otp-sockets.patch
 
 # Patches for kernel-persistent-keyring support (backport)
 Patch301: persistent_keyring.patch
 Patch302: krb5-master-kinit-cccol.patch
+Patch303: krb5-keyring-strtol.patch
 
 Patch400: 0000-ksu-intermediates.patch
 Patch401: 0001-Don-t-try-to-stat-not-on-disk-ccache-residuals.patch 
@@ -173,6 +207,9 @@ BuildRequires: net-tools, rpcbind
 %if 0%{?fedora} >= 13 || 0%{?rhel} > 6
 BuildRequires: hostname
 BuildRequires: iproute
+%endif
+%if 0%{?fedora} >= 9
+BuildRequires: python-pyrad
 %endif
 
 %if %{WITH_LDAP}
@@ -321,6 +358,7 @@ ln -s NOTICE LICENSE
 
 %patch301 -p1 -b .persistent-keyring
 %patch302 -p1 -b .kinit-cccol
+%patch303 -p1 -b .keyring-strtol
 
 %patch400 -p1 -b .intermediates
 %patch401 -p1 -b .Don-t-try-to-stat-not-on-disk-ccache-residuals
@@ -371,9 +409,39 @@ ln -s NOTICE LICENSE
 %patch137 -p1 -b .prompter2
 %patch138 -p1 -b .gss-ccache-import
 %patch139 -p1 -b .CVE-2013-1418
+%patch140 -p1 -b .CVE-2013-1417
+%patch141 -p1 -b .client-loop
+%patch142 -p1 -b .keyring-offsets
+%patch143 -p1 -b .keyring-expiration
+%patch144 -p0 -b .preauthcore
+%patch145 -p1 -b .keyringccops
+%patch146 -p1 -b .no-malloc0
+%patch147 -p1 -b .ignore-empty-unnecessary-final-token
+%patch148 -p1 -b .gss_oid_leak
+%patch149 -p1 -b .keytab_close
+%patch150 -p1 -b .copy_context
+%patch151 -p1 -b .spnego_error_messages
+%patch152 -p1 -b .keyring-kdcsync
+
+%patch154 -p1 -b .rcache-internal-const
+%patch155 -p1 -b .rcache-acquirecred-cleanup
+%patch156 -p1 -b .rcache-acquirecred-leak
+%patch157 -p1 -b .rcache-acquirecred-source
+%patch158 -p1 -b .empty-credstore
+%patch159 -p1 -b .credstoretest
+%patch160 -p1 -b .rcache-acquirecred-test
+
+%patch161 -p1 -b .spnego-preserve-oid
+%patch162 -p1 -b .pwdch-fast
+%patch163 -p1 -b .nodelete-pkinit
+%patch164 -p1 -b .Don-t-leak-the-creds-we-don-t-plan-to-copy-over
+%patch165 -p1 -b .Handlers-won-t-take-care-of-initializing-err
+%patch166 -p1 -b .Don-t-leak-the-per-request-preauth-context
 
 %patch201 -p1 -b .keycheck
 %patch202 -p1 -b .otp
+%patch203 -p1 -b .otp2
+%patch204 -p1 -b .move-otp-sockets
 
 # Take the execute bit off of documentation.
 chmod -x doc/krb5-protocol/*.txt
@@ -431,6 +499,9 @@ pushd src
 %if 0%{?compile_default_ccache_name}
 DEFCCNAME=%{compiled_default_ccache_name}; export DEFCCNAME
 %endif
+# Set this so that configure will have a value even if the current version of
+# autoconf doesn't set one.
+runstatedir=%{_localstatedir}/run; export runstatedir
 # Work out the CFLAGS and CPPFLAGS which we intend to use.
 INCLUDES=-I%{_includedir}/et
 CFLAGS="`echo $RPM_OPT_FLAGS $DEFINES $INCLUDES -fPIC -fno-strict-aliasing -fstack-protector-all`"
@@ -480,6 +551,13 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
 # Now build it.
 make
 popd
+
+# Sanity check the KDC_RUN_DIR.
+configured_kdcrundir=`grep KDC_RUN_DIR src/include/osconf.h | awk '{print $NF}'`
+configured_kdcrundir=`eval echo $configured_kdcrundir`
+if test "$configured_kdcrundir" != %{_localstatedir}/run/krb5kdc ; then
+       exit 1
+fi
 
 # Build the docs.
 make -C src/doc paths.py version.py
@@ -577,6 +655,9 @@ for wrapper in \
 	%{SOURCE8} ; do
 	install -pm 755 ${wrapper} $RPM_BUILD_ROOT%{_sbindir}/
 done
+mkdir -p $RPM_BUILD_ROOT/%{_tmpfilesdir}
+install -pm 644 %{SOURCE39} $RPM_BUILD_ROOT/%{_tmpfilesdir}/
+mkdir -p $RPM_BUILD_ROOT/%{_localstatedir}/run/krb5kdc
 %else
 mkdir -p $RPM_BUILD_ROOT/etc/rc.d/init.d
 for init in \
@@ -850,6 +931,8 @@ exit 0
 %{_unitdir}/krb5kdc.service
 %{_unitdir}/kadmin.service
 %{_unitdir}/kprop.service
+%{_tmpfilesdir}/krb5-krb5kdc.conf
+%dir %{_localstatedir}/run/krb5kdc
 %else
 /etc/rc.d/init.d/krb5kdc
 /etc/rc.d/init.d/kadmin
@@ -1022,6 +1105,112 @@ exit 0
 %{_sbindir}/uuserver
 
 %changelog
+* Tue Mar 11 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-49
+- mark the pkinit module "nodelete" so that applications which cause it
+  to be loaded and unloaded repeatedly don't suffer from memory loss when
+  libcrypto is initialized, allocating memory in the process, and then
+  unloaded along with the module (most of #1063732)
+- when copying creds from one ccache to another, if we single out one
+  server for which creds shouldn't be copied, don't leak the memory
+  that those creds use (a bit more of #1063732)
+- fix an uninitialized variable warning that could, rarely, cause a
+  service-unavailable error to be reported when a server was merely
+  unreachable (spotted while chasing #1063732)
+- don't leak the per-request context allocated by preauth modules (a
+  bit more of #1063732)
+
+* Wed Mar  5 2014 Nathaniel McCallum <npmccallum@redhat.com> - 1.11.3-48
+- add Nathaniel's backported fix for to make password changes work properly
+  when performed while obtaining creds over FAST (RT#7868, #1072579)
+
+* Tue Feb 18 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-47
+- spnego: pull in patch from master to restore preserving the OID of the
+  mechanism the initiator requested when we have multiple OIDs for the same
+  mechanism, so that we reply using the same mechanism OID and the initiator
+  doesn't get confused (#1066002, RT#7858)
+
+* Mon Feb 10 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-46
+- pull in patch from master to move the default directory which the KDC uses
+  when computing the socket path for a local OTP daemon from the database
+  directory (/var/kerberos/krb5kdc) to the newly-added run directory
+  (/run/krb5kdc), in line with what we're expecting in 1.13 (RT#7859, more
+  of #1040056 as #1063905)
+- add a tmpfiles.d configuration file to have /run/krb5kdc created at
+  boot-time
+- own /var/run/krb5kdc
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.11.3-45
+- Mass rebuild 2014-01-24
+
+* Tue Jan 21 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-44
+- pull in and backport multiple changes to allow replay caches to be added to
+  a GSS credential store as "rcache"-type credentials (RT#7818/#7819/#7836,
+  #1056078/#1056080)
+
+* Fri Jan 17 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-43
+- switch to upstream's fix for #1030607
+
+* Wed Jan 15 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-42
+- add proposed patch to fix the GSSAPI library's checks for expired
+  client creds in gss_init_sec_context() so that they work with keyring
+  caches (RT#7820, #1030607)
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.11.3-41
+- Mass rebuild 2013-12-27
+
+* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-40
+- pull in fix from master to make reporting of errors encountered by
+  the SPNEGO mechanism work better (RT#7045, part of #1043962)
+
+* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-39
+- backport fixes to krb5_copy_context (RT#7807, #1044735/#1044739)
+
+* Wed Dec 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-38
+- pull in fix from master to return a NULL pointer rather than allocating
+  zero bytes of memory if we read a zero-length input token (RT#7794, part of
+  #1043962)
+- pull in fix from master to ignore an empty token from an acceptor if
+  we've already finished authenticating (RT#7797, part of #1043962)
+- pull in fix from master to avoid a memory leak when a mechanism's
+  init_sec_context function fails (RT#7803, part of #1043962)
+- pull in fix from master to avoid a memory leak in a couple of error
+  cases which could occur while obtaining acceptor credentials (RT#7805, part
+  of #1043962)
+
+* Tue Dec 17 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-37
+- backport additional changes to libkrad to make it function more like
+  the version in upstream 1.12, and a few things in the OTP plugin as
+  well (most visibly, that the secret that's shared with the RADIUS server
+  is read from a file rather than used directly) (#1040056)
+
+* Thu Dec  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-36
+- backport fix to avoid double-freeing in the client when we're configured
+  to use a clpreauth module that isn't actually a clpreauth module (#1035203)
+- implement checks for the keyring ccache not existing in the keyring
+  get/set-flags methods, and set an error message if we fail to read
+  the principal name from a kernel ccache (#1034690)
+
+* Mon Nov 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-35
+- backport fix to not spin on a short read when reading the length of a
+  response over TCP (RT#7508, #1029674)
+- pull in fix to store KDC time offsets in keyring credential caches (RT#7768,
+  #1030607)
+- pull in fix to set expiration times on credentials stored in keyring
+  credential caches (RT#7769, #1031724)
+
+* Fri Nov 15 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-34
+- incorporate fix for a KDC NULL pointer dereference while handling referrals
+  (CVE-2013-1417, #1030745)
+
+* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-33
+- also handle cache collections when performing heuristics to determine a
+  target principal name (#1030002, actually more of #1015559)
+
+* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-32
+- check more thoroughly for errors when resolving KEYRING ccache names of type
+  "persistent", which should only have a numeric UID as the next part of the
+  name (#1029110)
+
 * Fri Nov  8 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-31
 - revise proposed changes for ksu to handle dropping privileges and cases
   where we didn't pick up creds from the source ccache
@@ -1032,7 +1221,7 @@ exit 0
 
 * Tue Nov  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-29
 - incorporate upstream patch for remote crash of KDCs which serve multiple
-  realms simultaneously (#1026981, RT#7756, CVE-2013-1418)
+  realms simultaneously (#1026981, RT#7756, CVE-2013-1418/CVE-2013-6800)
 
 * Tue Nov  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-28
 - drop patch to add additional access() checks to ksu - they add to breakage
