@@ -1,4 +1,4 @@
-From 0c00989f5bdaf9adf6d243455fbc7056bd0013f5 Mon Sep 17 00:00:00 2001
+From 230858394d2dded001ef3d2029daa6c468aca097 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Fri, 28 Feb 2014 14:49:35 -0500
 Subject: [PATCH] Use preauth options when changing password
@@ -14,7 +14,6 @@ ticket: 7868
 
 npmccallum:
   * include tests from 06817686bfdef99523f300464bcbb0c8b037a27d
-  * backport from 1.12 to 1.11
 ---
  src/lib/krb5/krb/gic_pwd.c | 63 +++++++++++++++++++++++++++++++++++++---------
  src/tests/Makefile.in      |  1 +
@@ -23,10 +22,10 @@ npmccallum:
  create mode 100644 src/tests/t_changepw.py
 
 diff --git a/src/lib/krb5/krb/gic_pwd.c b/src/lib/krb5/krb/gic_pwd.c
-index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51fa85b12c 100644
+index a97823f6b51b7393755e82f36612c30b64096754..6aec7c3a71f99d2194b09374b296327174e6d4b8 100644
 --- a/src/lib/krb5/krb/gic_pwd.c
 +++ b/src/lib/krb5/krb/gic_pwd.c
-@@ -241,6 +241,54 @@ warn_pw_expiry(krb5_context context, krb5_get_init_creds_opt *options,
+@@ -242,6 +242,54 @@ warn_pw_expiry(krb5_context context, krb5_get_init_creds_opt *options,
      (*prompter)(context, data, 0, banner, 0, 0);
  }
  
@@ -43,7 +42,7 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
 + */
 +static krb5_get_init_creds_opt *
 +make_chpw_options(krb5_get_init_creds_opt *in, krb5_gic_opt_ext *storage1,
-+                  krb5_gic_opt_private *storage2)
++                  gic_opt_private *storage2)
 +{
 +    krb5_gic_opt_ext *in_ext;
 +    krb5_get_init_creds_opt *opt;
@@ -51,7 +50,7 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
 +    /* Copy the application's options to storage. */
 +    if (in == NULL) {
 +        storage1->flags = 0;
-+    } else if (krb5_gic_opt_is_extended(in)) {
++    } else if (gic_opt_is_extended(in)) {
 +        in_ext = (krb5_gic_opt_ext *)in;
 +        *storage1 = *in_ext;
 +        *storage2 = *in_ext->opt_private;
@@ -72,7 +71,7 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
 +    opt->flags &= ~KRB5_GET_INIT_CREDS_OPT_ANONYMOUS;
 +
 +    /* The output ccache should only be used for the actual ticket. */
-+    if (krb5_gic_opt_is_extended(opt))
++    if (gic_opt_is_extended(opt))
 +        storage2->out_ccache = NULL;
 +
 +    return opt;
@@ -81,16 +80,16 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
  krb5_error_code KRB5_CALLCONV
  krb5_get_init_creds_password(krb5_context context,
                               krb5_creds *creds,
-@@ -258,6 +306,8 @@ krb5_get_init_creds_password(krb5_context context,
+@@ -259,6 +307,8 @@ krb5_get_init_creds_password(krb5_context context,
      int tries;
      krb5_creds chpw_creds;
      krb5_get_init_creds_opt *chpw_opts = NULL;
 +    krb5_gic_opt_ext storage1;
-+    krb5_gic_opt_private storage2;
++    gic_opt_private storage2;
      struct gak_password gakpw;
      krb5_data pw0, pw1;
      char banner[1024], pw0array[1024], pw1array[1024];
-@@ -347,16 +397,7 @@ krb5_get_init_creds_password(krb5_context context,
+@@ -345,16 +395,7 @@ krb5_get_init_creds_password(krb5_context context,
      /* ok, we have an expired password.  Give the user a few chances
         to change it */
  
@@ -105,10 +104,10 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
 -    krb5_get_init_creds_opt_set_proxiable(chpw_opts, 0);
 -
 +    chpw_opts = make_chpw_options(options, &storage1, &storage2);
-     if ((ret = krb5int_get_init_creds(context, &chpw_creds, client,
-                                       prompter, data,
-                                       start_time, "kadmin/changepw", chpw_opts,
-@@ -473,8 +514,6 @@ cleanup:
+     ret = k5_get_init_creds(context, &chpw_creds, client, prompter, data,
+                             start_time, "kadmin/changepw", chpw_opts,
+                             krb5_get_as_key_password, &gakpw, &use_master,
+@@ -471,8 +512,6 @@ cleanup:
          warn_pw_expiry(context, options, prompter, data, in_tkt_service,
                         as_reply);
  
@@ -118,17 +117,17 @@ index 9fdb8934a0765395ebc2b875d31b393d954bcbb4..c6c3161ca777698f0a7cbb789df34e51
      memset(pw0array, 0, sizeof(pw0array));
      memset(pw1array, 0, sizeof(pw1array));
 diff --git a/src/tests/Makefile.in b/src/tests/Makefile.in
-index 9f76e9a7fad23e03b37e067d58c75fd7eaa8e673..74a6bdcff95618b6c9c77d5b50a243790af557e3 100644
+index 62523895d53da24844141a6ada6cab23e77dd9e6..55f1d6419f8d924a6f9a2971d36f1eac6d293d32 100644
 --- a/src/tests/Makefile.in
 +++ b/src/tests/Makefile.in
-@@ -71,6 +71,7 @@ check-pytests:: hist t_init_creds
+@@ -94,6 +94,7 @@ check-pytests:: t_init_creds t_localauth
  	$(RUNPYTEST) $(srcdir)/t_iprop.py $(PYTESTFLAGS)
- 	$(RUNPYTEST) $(srcdir)/t_anonpkinit.py $(PYTESTFLAGS)
- 	$(RUNPYTEST) $(srcdir)/t_lockout.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_kprop.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_policy.py $(PYTESTFLAGS)
 +	$(RUNPYTEST) $(srcdir)/t_changepw.py $(PYTESTFLAGS)
- 	$(RUNPYTEST) $(srcdir)/t_kadm5_hook.py $(PYTESTFLAGS)
- 	$(RUNPYTEST) $(srcdir)/t_kdb_locking.py $(PYTESTFLAGS)
- 	$(RUNPYTEST) $(srcdir)/t_keyrollover.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_pkinit.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_otp.py $(PYTESTFLAGS)
+ 	$(RUNPYTEST) $(srcdir)/t_localauth.py $(PYTESTFLAGS)
 diff --git a/src/tests/t_changepw.py b/src/tests/t_changepw.py
 new file mode 100644
 index 0000000000000000000000000000000000000000..0b9832668e618b3db8d88cf388ec918898bb4df3

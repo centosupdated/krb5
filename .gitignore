@@ -1,3 +1,4 @@
-SOURCES/krb5-1.11.3-pdf.tar.xz
-SOURCES/krb5-1.11.3.tar.gz
-SOURCES/nss_wrapper-0.0-20130719153839Z.git6cb59864.bz2
+SOURCES/krb5-1.12.2-pdf.tar.xz
+SOURCES/krb5-1.12.2.tar.gz
+SOURCES/nss_wrapper-0.0-20140204195100.git3d58327.tar.xz
+SOURCES/socket_wrapper-0.0-20140204194748.gitf3b2ece.tar.xz

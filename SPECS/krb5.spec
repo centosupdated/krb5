@@ -40,10 +40,10 @@
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.11.3
-Release: 49%{?dist}
+Version: 1.12.2
+Release: 14%{?dist}
 # Maybe we should explode from the now-available-to-everybody tarball instead?
-# http://web.mit.edu/kerberos/dist/krb5/1.11/krb5-1.11.3-signed.tar
+# http://web.mit.edu/kerberos/dist/krb5/1.12/krb5-1.12.2-signed.tar
 Source0: krb5-%{version}.tar.gz
 Source1: krb5-%{version}.tar.gz.asc
 # Use a dummy krb5-%{version}-pdf.tar.xz the first time through, then
@@ -72,104 +72,78 @@ Source39: krb5-krb5kdc.conf
 
 BuildRequires: cmake
 # Carry this locally until it's available in a packaged form.
-Source100: nss_wrapper-0.0-20130719153839Z.git6cb59864.bz2
+Source100: nss_wrapper-0.0-20140204195100.git3d58327.tar.xz
 Source101: noport.c
+Source102: socket_wrapper-0.0-20140204194748.gitf3b2ece.tar.xz
 
-Patch6: krb5-1.10-ksu-path.patch
-Patch12: krb5-1.7-ktany.patch
-Patch16: krb5-1.10-buildconf.patch
+Patch1: krb5-1.12-pwdch-fast.patch
+Patch6: krb5-1.12-ksu-path.patch
+Patch12: krb5-1.12-ktany.patch
+Patch16: krb5-1.12-buildconf.patch
 Patch23: krb5-1.3.1-dns.patch
 Patch29: krb5-1.10-kprop-mktemp.patch
 Patch30: krb5-1.3.4-send-pr-tempfile.patch
-Patch39: krb5-1.8-api.patch
-Patch56: krb5-1.10-doublelog.patch
-Patch59: krb5-1.10-kpasswd_tcp.patch
-Patch60: krb5-1.11-pam.patch
-Patch63: krb5-1.11-selinux-label.patch
+Patch39: krb5-1.12-api.patch
+Patch59: krb5-1.12ish-kpasswd_tcp.patch
+Patch60: krb5-1.12.1-pam.patch
+Patch63: krb5-1.12-selinux-label.patch
 Patch71: krb5-1.11-dirsrv-accountlock.patch
 Patch86: krb5-1.9-debuginfo.patch
 Patch105: krb5-kvno-230379.patch
-Patch113: krb5-1.11-alpha1-init.patch
-Patch116: http://ausil.fedorapeople.org/aarch64/krb5/krb5-aarch64.patch
-Patch117: krb5-1.11-gss-client-keytab.patch
-Patch121: krb5-cccol-primary.patch
-Patch123: krb5-1.11.2-empty_passwords.patch
-Patch124: krb5-1.11.2-arcfour_short.patch
-Patch125: krb5-1.11.2-skew1.patch
-Patch126: krb5-1.11.2-skew2.patch
-Patch127: krb5-master-test_gss_no_udp.patch
-Patch128: krb5-master-test_no_pmap.patch 
 Patch129: krb5-1.11-run_user_0.patch
-Patch130: krb5-master-init_referral.patch
-Patch131: krb5-1.11.3-skew3.patch
-Patch132: krb5-1.11-gss-methods1.patch
-Patch133: krb5-1.11-gss-methods2.patch 
 Patch134: krb5-1.11-kpasswdtest.patch
-Patch135: krb5-1.11-check_transited.patch
-Patch136: krb5-1.11.3-prompter1.patch
-Patch137: krb5-1.11.3-prompter2.patch
-Patch138: krb5-1.11.3-gss-ccache-import.patch
-Patch139: krb5-1.10-CVE-2013-1418.patch
-Patch140: krb5-CVE-2013-1417.patch
-Patch141: krb5-1.11.3-client-loop.patch
-Patch142: krb5-master-keyring-offsets.patch
-Patch143: krb5-master-keyring-expiration.patch
-Patch144: krb5-1.11-preauthcore.patch
-Patch145: krb5-master-keyringccops.patch
-Patch146: krb5-master-no-malloc0.patch
-Patch147: krb5-master-ignore-empty-unnecessary-final-token.patch
-Patch148: krb5-master-gss_oid_leak.patch
-Patch149: krb5-master-keytab_close.patch
-Patch150: krb5-1.11.3-copy_context.patch
-Patch151: krb5-master-spnego_error_messages.patch
-Patch152: krb5-master-keyring-kdcsync.patch
-
-Patch154: krb5-master-rcache-internal-const.patch
-Patch155: krb5-master-rcache-acquirecred-cleanup.patch
-Patch156: krb5-master-rcache-acquirecred-leak.patch
-Patch157: krb5-1.11-rcache-acquirecred-source.patch
-Patch158: krb5-master-empty-credstore.patch
-Patch159: krb5-1.11.3-1.12.1-credstoretest.patch
-Patch160: krb5-1.11-rcache-acquirecred-test.patch
-
-Patch161: krb5-1.11-spnego-preserve-oid.patch
-
-Patch162: krb5-1.12-pwdch-fast.patch
-
-Patch163: krb5-1.11.3-nodelete-pkinit.patch
-Patch164: 0001-Don-t-leak-the-creds-we-don-t-plan-to-copy-over.patch
-Patch165: 0003-Handlers-won-t-take-care-of-initializing-err.patch
-Patch166: 0004-Don-t-leak-the-per-request-preauth-context.patch
-
-# Patches for otp plugin backport
-Patch201: krb5-1.11.2-keycheck.patch
-Patch202: krb5-1.11.2-otp.patch
-Patch203: krb5-1.11.3-otp2.patch
-Patch204: krb5-1.11.5-move-otp-sockets.patch
-
-# Patches for kernel-persistent-keyring support (backport)
-Patch301: persistent_keyring.patch
-Patch302: krb5-master-kinit-cccol.patch
-Patch303: krb5-keyring-strtol.patch
-
-Patch400: 0000-ksu-intermediates.patch
-Patch401: 0001-Don-t-try-to-stat-not-on-disk-ccache-residuals.patch 
-Patch402: 0002-Use-an-in-memory-cache-until-we-need-the-target-s.patch 
-Patch403: 0003-Learn-to-destroy-the-ccache-we-re-copying-from.patch 
-Patch404: 0004-Try-to-use-the-default_ccache_name-d-as-the-target.patch 
-Patch405: 0005-Be-more-careful-of-target-ccache-collections.patch 
-Patch406: 0006-Copy-config-entries-to-the-target-ccache.patch 
+Patch136: krb5-master-rcache-internal-const.patch
+Patch137: krb5-master-rcache-acquirecred-cleanup.patch
+Patch139: krb5-master-rcache-acquirecred-source.patch
+Patch141: krb5-master-rcache-acquirecred-test.patch
+Patch142: krb5-master-move-otp-sockets.patch
+Patch145: krb5-master-mechd.patch
+Patch146: krb5-master-strdupcheck.patch
+Patch147: krb5-master-compatible-keys.patch
+Patch148: krb5-1.12-system-exts.patch
+Patch201: 0001-In-ksu-merge-krb5_ccache_copy-and-_restricted.patch
+Patch202: 0002-In-ksu-don-t-stat-not-on-disk-ccache-residuals.patch
+Patch203: 0003-Use-an-intermediate-memory-cache-in-ksu.patch
+Patch204: 0004-Make-ksu-respect-the-default_ccache_name-setting.patch
+Patch205: 0005-Copy-config-entries-to-the-ksu-target-ccache.patch
+Patch206: 0006-Use-more-randomness-for-ksu-secondary-cache-names.patch
+Patch207: 0007-Make-krb5_cc_new_unique-create-DIR-directories.patch
+Patch300: krb5-1.12-kpasswd-skip-address-check.patch
+Patch301: 0000-Refactor-cm-functions-in-sendto_kdc.c.patch
+Patch302: 0001-Simplify-sendto_kdc.c.patch
+Patch303: 0002-Add-helper-to-determine-if-a-KDC-is-the-master.patch
+Patch304: 0003-Use-k5_transport-_strategy-enums-for-k5_sendto.patch
+Patch305: 0004-Build-support-for-TLS-used-by-HTTPS-proxy-support.patch
+Patch306: 0005-Add-ASN.1-codec-for-KKDCP-s-KDC-PROXY-MESSAGE.patch
+Patch307: 0006-Dispatch-style-protocol-switching-for-transport.patch
+Patch308: 0007-HTTPS-transport-Microsoft-KKDCPP-implementation.patch
+Patch309: 0008-Load-custom-anchors-when-using-KKDCP.patch
+Patch310: 0009-Check-names-in-the-server-s-cert-when-using-KKDCP.patch
+Patch311: 0010-Add-some-longer-form-docs-for-HTTPS.patch
+Patch312: 0011-Have-k5test.py-provide-runenv-to-python-tests.patch
+Patch313: 0012-Add-a-simple-KDC-proxy-test-server.patch
+Patch314: 0013-Add-tests-for-MS-KKDCP-client-support.patch
+Patch315: krb5-1.12ish-tls-plugins.patch
+Patch316: krb5-1.12-nodelete-plugins.patch
+Patch317: krb5-1.12-ksu-untyped-default-ccache-name.patch
+Patch318: krb5-1.12-ksu-no-ccache.patch
+Patch319: krb5-kadm5clntmit_libsoname_version_downgrade.patch
+Patch320: krb5-ksu_not_working_with_default_principal.patch
+Patch321: krb5-CVE_2014_5353_fix_LDAP_misused_policy_name_crash.patch
+Patch322: krb5-CVE_2014_5354_support_keyless_principals_in_LDAP.patch
+Patch323: krb5_cve_2014_9421_2014_9422_2014_9423_2014_5352_krb5-1.12.2-final.patch
+Patch324: krb5-1.13_kinit_C_loop_krb5bug243.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
 Group: System Environment/Libraries
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
-BuildRequires: autoconf, bison, flex, gawk, gettext, sed
+BuildRequires: autoconf, bison, flex, gawk, gettext, pkgconfig, sed
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
-BuildRequires: libcom_err-devel, libss-devel
+BuildRequires: libcom_err-devel, libedit-devel, libss-devel
 %endif
 BuildRequires: gzip, ncurses-devel, tar
-BuildRequires: python-sphinx
+BuildRequires: python-sphinx, texlive-pdftex
 # The texlive package got a lot more complicated here.
 %if 0%{?fedora} > 17 || 0%{?rhel} > 6
 # Taken from \usepackage directives produced by sphinx:
@@ -210,6 +184,11 @@ BuildRequires: iproute
 %endif
 %if 0%{?fedora} >= 9
 BuildRequires: python-pyrad
+%endif
+%if 0%{?fedora} >= 8
+%ifarch %{ix86} x86_64
+BuildRequires: yasm
+%endif
 %endif
 
 %if %{WITH_LDAP}
@@ -353,20 +332,39 @@ to obtain initial credentials from a KDC using a private key and a
 certificate.
 
 %prep
-%setup -q -n %{name}-%{version} -a 3 -a 100
-ln -s NOTICE LICENSE
+%setup -q -a 3 -a 100 -a 102
+ln NOTICE LICENSE
 
-%patch301 -p1 -b .persistent-keyring
-%patch302 -p1 -b .kinit-cccol
-%patch303 -p1 -b .keyring-strtol
+%patch201 -p1 -b .In-ksu-merge-krb5_ccache_copy-and-_restricted
+%patch202 -p1 -b .In-ksu-don-t-stat-not-on-disk-ccache-residuals
+%patch203 -p1 -b .Use-an-intermediate-memory-cache-in-ksu
+%patch204 -p1 -b .Make-ksu-respect-the-default_ccache_name-setting
+%patch205 -p1 -b .Copy-config-entries-to-the-ksu-target-ccache
+%patch206 -p1 -b .Use-more-randomness-for-ksu-secondary-cache-names
+%patch207 -p1 -b .Make-krb5_cc_new_unique-create-DIR-directories
 
-%patch400 -p1 -b .intermediates
-%patch401 -p1 -b .Don-t-try-to-stat-not-on-disk-ccache-residuals
-%patch402 -p1 -b .Use-an-in-memory-cache-until-we-need-the-target-s
-%patch403 -p1 -b .Learn-to-destroy-the-ccache-we-re-copying-from
-%patch404 -p1 -b .Try-to-use-the-default_ccache_name-d-as-the-target
-%patch405 -p1 -b .Be-more-careful-of-target-ccache-collections
-%patch406 -p1 -b .Copy-config-entries-to-the-target-ccache
+%patch300 -p1 -b .kpasswd-skip-address-check
+%patch301 -p1 -b .Refactor-cm-functions-in-sendto_kdc.c
+%patch302 -p1 -b .Simplify-sendto_kdc.c
+%patch303 -p1 -b .Add-helper-to-determine-if-a-KDC-is-the-master
+%patch304 -p1 -b .Use-k5_transport-_strategy-enums-for-k5_sendto
+%patch305 -p1 -b .Build-support-for-TLS-used-by-HTTPS-proxy-support
+%patch306 -p1 -b .Add-ASN.1-codec-for-KKDCP-s-KDC-PROXY-MESSAGE
+%patch307 -p1 -b .Dispatch-style-protocol-switching-for-transport
+%patch308 -p1 -b .HTTPS-transport-Microsoft-KKDCPP-implementation
+%patch309 -p1 -b .Load-custom-anchors-when-using-KKDCP
+%patch310 -p1 -b .Check-names-in-the-server-s-cert-when-using-KKDCP
+%patch311 -p1 -b .Add-some-longer-form-docs-for-HTTPS
+%patch312 -p1 -b .Have-k5test.py-provide-runenv-to-python-tests
+%patch313 -p1 -b .Add-a-simple-KDC-proxy-test-server
+%patch314 -p1 -b .Add-tests-for-MS-KKDCP-client-support
+%patch315 -p1 -b .tls-plugins
+%patch316 -p1 -b .nodelete-plugins
+%patch317 -p1 -b .ksu-untyped-default-ccache-name
+%patch318 -p1 -b .ksu-no-ccache
+chmod u+x src/util/paste-kdcproxy.py
+
+%patch1 -p1 -b .pwdch-fast
 
 %patch60 -p1 -b .pam
 
@@ -379,72 +377,36 @@ ln -s NOTICE LICENSE
 %patch29 -p1 -b .kprop-mktemp
 %patch30 -p1 -b .send-pr-tempfile
 %patch39 -p1 -b .api
-%patch56 -p1 -b .doublelog
 %patch59 -p1 -b .kpasswd_tcp
 %patch71 -p1 -b .dirsrv-accountlock %{?_rawbuild}
 %patch86 -p0 -b .debuginfo
 %patch105 -p1 -b .kvno
-%patch113 -p1 -b .init
-%patch116 -p1 -b .aarch64
-%patch117 -p1 -b .gss-client-keytab
-%patch121 -p1 -b .cccol-primary
-%patch123 -p1 -b .empty_passwords
-%patch124 -p1 -b .arcfour_short
-%patch125 -p1 -b .skew1
-%patch126 -p1 -b .skew2
-%patch127 -p1 -b .test_gss_no_udp
-%patch128 -p1 -b .test_no_pmap
 
 # Apply when the hard-wired or configured default location is
 # DIR:/run/user/%%{uid}/krb5cc.
 %patch129 -p1 -b .run_user_0
 
-%patch130 -p1 -b .init_referral
-%patch131 -p1 -b .skew3
-%patch132 -p1 -b .gss-methods1
-%patch133 -p1 -b .gss-methods2
 %patch134 -p1 -b .kpasswdtest
-%patch135 -p1 -b .check_transited
-%patch136 -p1 -b .prompter1
-%patch137 -p1 -b .prompter2
-%patch138 -p1 -b .gss-ccache-import
-%patch139 -p1 -b .CVE-2013-1418
-%patch140 -p1 -b .CVE-2013-1417
-%patch141 -p1 -b .client-loop
-%patch142 -p1 -b .keyring-offsets
-%patch143 -p1 -b .keyring-expiration
-%patch144 -p0 -b .preauthcore
-%patch145 -p1 -b .keyringccops
-%patch146 -p1 -b .no-malloc0
-%patch147 -p1 -b .ignore-empty-unnecessary-final-token
-%patch148 -p1 -b .gss_oid_leak
-%patch149 -p1 -b .keytab_close
-%patch150 -p1 -b .copy_context
-%patch151 -p1 -b .spnego_error_messages
-%patch152 -p1 -b .keyring-kdcsync
 
-%patch154 -p1 -b .rcache-internal-const
-%patch155 -p1 -b .rcache-acquirecred-cleanup
-%patch156 -p1 -b .rcache-acquirecred-leak
-%patch157 -p1 -b .rcache-acquirecred-source
-%patch158 -p1 -b .empty-credstore
-%patch159 -p1 -b .credstoretest
-%patch160 -p1 -b .rcache-acquirecred-test
+%patch136 -p1 -b .rcache-internal-const
+%patch137 -p1 -b .rcache-acquirecred-cleanup
+%patch139 -p1 -b .rcache-acquirecred-source
+%patch141 -p1 -b .rcache-acquirecred-test
+%patch142 -p1 -b .move-otp-sockets
+%patch145 -p1 -b .master-mechd
+%patch146 -p1 -b .master-strdupcheck
+%patch147 -p1 -b .master-compatible-keys
+%patch148 -p1 -b .system-exts
+%patch319 -p1 -b .krb5-kadm5clntmit_libsoname_version_downgrade
+%patch320 -p1 -b .krb5-ksu_not_working_with_default_principal
+%patch321 -p1 -b .krb5-cve_2014_5353_fix_ldap_misused_policy_name_crash
+%patch322 -p1 -b .krb5-cve_2014_5354_support_keyless_principals_in_ldap
+%patch323 -p1 -b .krb5_cve_2014_9421_2014_9422_2014_9423_2014_5352_krb5-1.12.2-final
+%patch324 -p1 -b .krb5_1_13_kinit_C_loop_krb5bug243
 
-%patch161 -p1 -b .spnego-preserve-oid
-%patch162 -p1 -b .pwdch-fast
-%patch163 -p1 -b .nodelete-pkinit
-%patch164 -p1 -b .Don-t-leak-the-creds-we-don-t-plan-to-copy-over
-%patch165 -p1 -b .Handlers-won-t-take-care-of-initializing-err
-%patch166 -p1 -b .Don-t-leak-the-per-request-preauth-context
-
-%patch201 -p1 -b .keycheck
-%patch202 -p1 -b .otp
-%patch203 -p1 -b .otp2
-%patch204 -p1 -b .move-otp-sockets
 
 # Take the execute bit off of documentation.
-chmod -x doc/krb5-protocol/*.txt
+chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
 
 # Generate an FDS-compatible LDIF file.
 inldif=src/plugins/kdb/ldap/libkdb_ldap/kerberos.ldif
@@ -464,8 +426,9 @@ pushd src
 ./util/reconf --verbose
 popd
 
-# Create build space for the test wrapper.
+# Create build spaces for the test wrappers.
 mkdir -p nss_wrapper/build
+mkdir -p socket_wrapper/build
 
 # Mess with some of the default ports that we use for testing, so that multiple
 # builds going on the same host don't step on each other.
@@ -473,7 +436,6 @@ cfg="src/kadmin/testing/proto/kdc.conf.proto \
      src/kadmin/testing/proto/krb5.conf.proto \
      src/lib/kadm5/unit-test/api.current/init-v2.exp \
      src/util/k5test.py \
-     src/tests/kdc_realm/input_conf/*.conf \
      src/tests/mk_migr/ldap_backend/input_conf/*.conf \
      src/tests/mk_migr/db2_backend/input_conf/*.conf"
 LONG_BIT=`getconf LONG_BIT`
@@ -556,7 +518,7 @@ popd
 configured_kdcrundir=`grep KDC_RUN_DIR src/include/osconf.h | awk '{print $NF}'`
 configured_kdcrundir=`eval echo $configured_kdcrundir`
 if test "$configured_kdcrundir" != %{_localstatedir}/run/krb5kdc ; then
-       exit 1
+	exit 1
 fi
 
 # Build the docs.
@@ -572,8 +534,12 @@ for pdf in admin appdev basic build plugindev user ; do
 	test -s build-pdf/$pdf.pdf || make -C build-pdf
 done
 
-# Build the test wrapper.
+# Build the test wrappers.
 pushd nss_wrapper/build
+cmake ..
+make
+popd
+pushd socket_wrapper/build
 cmake ..
 make
 popd
@@ -592,9 +558,10 @@ fi
 # Set things up to use the test wrappers.
 NSS_WRAPPER_HOSTNAME=test.example.com ; export NSS_WRAPPER_HOSTNAME
 NSS_WRAPPER_HOSTS="`pwd`/nss_wrapper/fakehosts" ; export NSS_WRAPPER_HOSTS
-echo 127.0.0.1 $NSS_WRAPPER_HOSTNAME $NSS_WRAPPER_HOSTNAME >"$NSS_WRAPPER_HOSTS"
+echo 127.0.0.1 $NSS_WRAPPER_HOSTNAME $NSS_WRAPPER_HOSTNAME localhost localhost >"$NSS_WRAPPER_HOSTS"
 NOPORT=53,111; export NOPORT
-LD_PRELOAD=`pwd`/noport.so:`pwd`/nss_wrapper/build/src/libnss_wrapper.so ; export LD_PRELOAD
+SOCKET_WRAPPER_DIR=`pwd`/sockets; mkdir -p $SOCKET_WRAPPER_DIR; export SOCKET_WRAPPER_DIR
+LD_PRELOAD=`pwd`/noport.so:`pwd`/nss_wrapper/build/src/libnss_wrapper.so:`pwd`/socket_wrapper/build/src/libsocket_wrapper.so ; export LD_PRELOAD
 
 # Run the test suite. We can't actually run the whole thing in the build
 # system, but we can at least run more than we used to.  The build system may
@@ -625,6 +592,10 @@ install -pm 644 %{SOURCE6} $RPM_BUILD_ROOT/etc/krb5.conf
 # Parent of configuration file for list of loadable GSS mechs ("mechs").  This
 # location is not relative to sysconfdir, but is hard-coded in g_initialize.c.
 mkdir -m 755 -p $RPM_BUILD_ROOT/etc/gss
+# Parent of groups of configuration files for a list of loadable GSS mechs
+# ("mechs").  This location is not relative to sysconfdir, and is also
+# hard-coded in g_initialize.c.
+mkdir -m 755 -p $RPM_BUILD_ROOT/etc/gss/mech.d
 
 # If the default configuration needs to start specifying a default cache
 # location, add it now, then fixup the timestamp so that it looks the same.
@@ -709,6 +680,7 @@ done
 # Plug-in directories.
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/preauth
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/kdb
+install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/tls
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/authdata
 
 # The rest of the binaries, headers, libraries, and docs.
@@ -805,8 +777,8 @@ fi
 # Remove the init script for older servers.
 [ -x /etc/rc.d/init.d/krb5server ] && /sbin/chkconfig --del krb5server
 %if %{WITH_SYSTEMD}
-if [ $1 -eq 1 ] ; then 
-    # Initial installation 
+if [ $1 -eq 1 ] ; then
+    # Initial installation
     /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 fi
 %else
@@ -857,7 +829,7 @@ exit 0
 %if %{WITH_SYSTEMD}
 %triggerun server -- krb5-server < 1.9.1-13
 # Save the current service runlevel info
-# User must manually run 
+# User must manually run
 #  systemd-sysv-convert --apply krb5kdc
 #  systemd-sysv-convert --apply kadmin
 #  systemd-sysv-convert --apply kprop
@@ -984,7 +956,7 @@ exit 0
 %{_sbindir}/krb5kdc
 %{_mandir}/man8/krb5kdc.8*
 
-# This is here for people who want to test their server, and also 
+# This is here for people who want to test their server, and also
 # included in devel package for similar reasons.
 %{_bindir}/sclient
 %{_mandir}/man1/sclient.1*
@@ -1010,10 +982,13 @@ exit 0
 
 %files libs -f %{gettext_domain}.lang
 %defattr(-,root,root,-)
-%doc README NOTICE LICENSE
+%doc README NOTICE
+%{!?_licensedir:%global license %%doc}
+%license LICENSE
 %docdir %{_mandir}
-# This is a hard-coded, not-dependent-on-the-configure-script path.
+# These are hard-coded, not-dependent-on-the-configure-script paths.
 %dir /etc/gss
+%dir /etc/gss/mech.d
 %verify(not md5 size mtime) %config(noreplace) /etc/krb5.conf
 /%{_mandir}/man5/.k5identity.5*
 /%{_mandir}/man5/.k5login.5*
@@ -1043,6 +1018,7 @@ exit 0
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/*
+%{_libdir}/krb5/plugins/tls/k5tls.so
 %{_libdir}/krb5/plugins/kdb/db2.so
 %dir %{_var}/kerberos
 %dir %{_var}/kerberos/krb5
@@ -1086,6 +1062,7 @@ exit 0
 %{_libdir}/libkrad.so
 %{_libdir}/libkrb5.so
 %{_libdir}/libkrb5support.so
+%{_libdir}/pkgconfig/*
 
 %{_bindir}/krb5-config
 %{_bindir}/sclient
@@ -1104,32 +1081,146 @@ exit 0
 %{_sbindir}/gss-server
 %{_sbindir}/uuserver
 
+
 %changelog
-* Tue Mar 11 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-49
-- mark the pkinit module "nodelete" so that applications which cause it
-  to be loaded and unloaded repeatedly don't suffer from memory loss when
-  libcrypto is initialized, allocating memory in the process, and then
-  unloaded along with the module (most of #1063732)
-- when copying creds from one ccache to another, if we single out one
-  server for which creds shouldn't be copied, don't leak the memory
-  that those creds use (a bit more of #1063732)
-- fix an uninitialized variable warning that could, rarely, cause a
-  service-unavailable error to be reported when a server was merely
-  unreachable (spotted while chasing #1063732)
-- don't leak the per-request context allocated by preauth modules (a
-  bit more of #1063732)
+* Mon Jan 26 2015 Roland Mainz <rmainz@redhat.com> - 1.12.2-14
+- fix for kinit -C loops (#1184629, MIT/krb5 issue 243, "Do not
+  loop on principal unknown errors").
 
-* Wed Mar  5 2014 Nathaniel McCallum <npmccallum@redhat.com> - 1.11.3-48
-- add Nathaniel's backported fix for to make password changes work properly
-  when performed while obtaining creds over FAST (RT#7868, #1072579)
+* Mon Jan 12 2015 Roland Mainz <rmainz@redhat.com> - 1.12.2-13
+- fix for CVE-2014-5352 (#1179856) "gss_process_context_token()
+  incorrectly frees context (MITKRB5-SA-2015-001)"
+- fix for CVE-2014-9421 (#1179857) "kadmind doubly frees partial
+  deserialization results (MITKRB5-SA-2015-001)"
+- fix for CVE-2014-9422 (#1179861) "kadmind incorrectly
+  validates server principal name (MITKRB5-SA-2015-001)"
+- fix for CVE-2014-9423 (#1179863) "libgssrpc server applications
+  leak uninitialized bytes (MITKRB5-SA-2015-001)"
 
-* Tue Feb 18 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-47
+* Mon Dec 22 2014 Roland Mainz <rmainz@redhat.com> - 1.12.2-12
+- fix for CVE-2014-5354 (#1174546) "krb5: NULL pointer
+  dereference when using keyless entries"
+
+* Mon Dec 22 2014 Roland Mainz <rmainz@redhat.com> - 1.12.2-11
+- fix for CVE-2014-5353 (#1174543) "Fix LDAP misused policy
+  name crash"
+
+* Sun Dec 7 2014 Roland Mainz <rmainz@redhat.com> - 1.12.2-10
+- In ksu, without the -e flag, also check .k5users (#1105489)
+  When ksu was explicitly told to spawn a shell, a line in .k5users which
+  listed "*" as the allowed command would cause the principal named on the
+  line to be considered as a candidate for authentication.
+  When ksu was not passed a command to run, which implicitly meant that
+  the invoking user wanted to run the target user's login shell, knowledge
+  that the principal was a valid candidate was ignored, which could cause
+  a less optimal choice of the default target principal.
+  This doesn't impact the authorization checks which we perform later.
+  Patch by Nalin Dahyabhai <nalin@redhat.com>
+
+* Wed Dec 3 2014 Roland Mainz <rmainz@redhat.com> - 1.12.2-9
+- Undo libkadmclnt SONAME change (from 8 to 9) which originally
+  happened in the krb5 1.12 rebase (#1166012) but broke
+  rubygem-rkerberos (sort of ruby language bindings for
+  libkadmclnt&co.) dependicies, as side effect of
+  rubygem-rkerberos using private interfaces in libkadmclnt.
+
+* Mon Sep  8 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-8
+- fix the problem where the %%license file has been a dangling symlink
+- ksu: pull in fix from pull #206 to avoid breakage when the
+  default_ccache_name doesn't include a cache type as a prefix
+- ksu: pull in a proposed fix for pull #207 to avoid breakage when the
+  invoking user doesn't already have a ccache
+
+* Sat Sep  6 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-7
+- pull in patch from master to load plugins with RTLD_NODELETE, when
+  defined (RT#7947)
+
+* Fri Sep  5 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-6
+- backport patch to make the client skip checking the server's reply
+  address when processing responses to password-change requests, which
+  between NAT and upcoming HTTPS support, can cause us to erroneously
+  report an error to the user when the server actually reported success
+  (RT#7886)
+- backport support for accessing KDCs and kpasswd services via HTTPS
+  proxies (marked by being specified as https URIs instead as hostnames
+  or hostname-and-port), such as the one implemented in python-kdcproxy
+  (RT#7929, #109919), and pick up a subsequent patch to build HTTPS
+  as a plugin
+
+* Thu Aug 28 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-5
+- backport fix for trying all compatible keys when not being strict about
+  acceptor names while reading AP-REQs (RT#7883, #1078888)
+- define _GNU_SOURCE in files where we use EAI_NODATA, to make sure that
+  it's declared (#1059730,#1084068,#1109102)
+
+* Tue Aug 26 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-4
+- kpropd hasn't bothered with -S since 1.11; stop trying to use that flag
+  in the systemd unit file
+
+* Wed Aug 20 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-3
+- pull in upstream fix for an incorrect check on the value returned by a
+  strdup() call (#1132062)
+
+* Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.12.1-15
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
+* Sun Aug 17 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.12.2-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
+* Fri Aug 15 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.2-1
+- update to 1.12.2
+  - drop patch for RT#7820, fixed in 1.12.2
+  - drop patch for #231147, fixed as RT#3277 in 1.12.2
+  - drop patch for RT#7818, fixed in 1.12.2
+  - drop patch for RT#7836, fixed in 1.12.2
+  - drop patch for RT#7858, fixed in 1.12.2
+  - drop patch for RT#7924, fixed in 1.12.2
+  - drop patch for RT#7926, fixed in 1.12.2
+  - drop patches for CVE-2014-4341/CVE-2014-4342, included in 1.12.2
+  - drop patch for CVE-2014-4343, included in 1.12.2
+  - drop patch for CVE-2014-4344, included in 1.12.2
+  - drop patch for CVE-2014-4345, included in 1.12.2
+- replace older proposed changes for ksu with backports of the changes
+  after review and merging upstream (#1015559, #1026099, #1118347)
+
+* Thu Aug  7 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-14
+- incorporate fix for MITKRB5-SA-2014-001 (CVE-2014-4345)
+
+* Mon Jul 21 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-13
+- gssapi: pull in upstream fix for a possible NULL dereference
+  in spnego (CVE-2014-4344)
+
+* Wed Jul 16 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-12
+- gssapi: pull in proposed fix for a double free in initiators (David
+  Woodhouse, CVE-2014-4343, #1117963)
+
+* Sat Jul 12 2014 Tom Callaway <spot@fedoraproject.org> - 1.12.1-11
+- fix license handling
+
+* Mon Jul  7 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-10
+- pull in fix for denial of service by injection of malformed GSSAPI tokens
+  (CVE-2014-4341, CVE-2014-4342, #1116181)
+
+* Tue Jun 24 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-9
+- pull in changes from upstream which add processing of the contents of
+  /etc/gss/mech.d/*.conf when loading GSS modules (#1102839)
+
+* Thu Jun 12 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-8
+- pull in fix for building against tcl 8.6 (#1107061)
+
+* Sun Jun 08 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 1.12.1-7
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
+* Tue Mar 04 2014 Nathaniel McCallum <npmccallum@redhat.com> - 1.12.1-6
+- Backport fix for change password requests when using FAST (RT#7868)
+
+* Mon Feb 17 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-5
 - spnego: pull in patch from master to restore preserving the OID of the
   mechanism the initiator requested when we have multiple OIDs for the same
   mechanism, so that we reply using the same mechanism OID and the initiator
-  doesn't get confused (#1066002, RT#7858)
+  doesn't get confused (#1066000, RT#7858)
 
-* Mon Feb 10 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-46
+* Fri Feb  7 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-4
 - pull in patch from master to move the default directory which the KDC uses
   when computing the socket path for a local OTP daemon from the database
   directory (/var/kerberos/krb5kdc) to the newly-added run directory
@@ -1139,33 +1230,78 @@ exit 0
   boot-time
 - own /var/run/krb5kdc
 
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.11.3-45
-- Mass rebuild 2014-01-24
+* Fri Jan 31 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-3
+- refresh nss_wrapper and add socket_wrapper to the %%check environment
 
-* Tue Jan 21 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-44
-- pull in and backport multiple changes to allow replay caches to be added to
-  a GSS credential store as "rcache"-type credentials (RT#7818/#7819/#7836,
+* Fri Jan 31 2014 Nalin Dahyabhai <nalin@redhat.com>
+- add currently-proposed changes to teach ksu about credential cache
+  collections and the default_ccache_name setting (#1015559,#1026099)
+
+* Tue Jan 21 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-2
+- pull in multiple changes to allow replay caches to be added to a GSS
+  credential store as "rcache"-type credentials (RT#7818/#7819/#7836,
   #1056078/#1056080)
 
-* Fri Jan 17 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-43
-- switch to upstream's fix for #1030607
+* Fri Jan 17 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12.1-1
+- update to 1.12.1
+  - drop patch for RT#7794, included now
+  - drop patch for RT#7797, included now
+  - drop patch for RT#7803, included now
+  - drop patch for RT#7805, included now
+  - drop patch for RT#7807, included now
+  - drop patch for RT#7045, included now
+  - drop patches for RT#7813 and RT#7815, included now
+  - add patch to always retrieve the KDC time offsets from keyring caches,
+    so that we don't mistakenly interpret creds as expired before their
+    time when our clock is ahead of the KDC's (RT#7820, #1030607)
 
-* Wed Jan 15 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-42
-- add proposed patch to fix the GSSAPI library's checks for expired
-  client creds in gss_init_sec_context() so that they work with keyring
-  caches (RT#7820, #1030607)
+* Mon Jan 13 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12-11
+- update the PIC patch for iaesx86.s to not use ELF relocations to the version
+  that landed upstream (RT#7815, #1045699)
 
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.11.3-41
-- Mass rebuild 2013-12-27
+* Thu Jan  9 2014 Nalin Dahyabhai <nalin@redhat.com>
+- pass -Wl,--warn-shared-textrel to the compiler when we're creating shared
+  libraries
 
-* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-40
+* Thu Jan  9 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12-10
+- amend the PIC patch for iaesx86.s to also save/restore ebx in the
+  functions where we modify it, because the ELF spec says we need to
+
+* Mon Jan  6 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12-9
+- grab a more-commented version of the most recent patch from upstream
+  master
+- make a guess at making the 32-bit AES-NI implementation sufficiently
+  position-independent to not require execmod permissions for libk5crypto
+  (more of #1045699)
+
+* Thu Jan  2 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12-8
+- add patch from Dhiru Kholia for the AES-NI implementations to allow
+  libk5crypto to be properly marked as not needing an executable stack
+  on arches where they're used (#1045699, and so many others)
+
+* Thu Jan  2 2014 Nalin Dahyabhai <nalin@redhat.com> - 1.12-7
+- revert that last change for a bit while sorting out execstack when we
+  use AES-NI (#1045699)
+
+* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-6
+- add yasm as a build requirement for AES-NI support, on arches that have
+  yasm and AES-NI
+
+* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-5
 - pull in fix from master to make reporting of errors encountered by
   the SPNEGO mechanism work better (RT#7045, part of #1043962)
 
-* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-39
+* Thu Dec 19 2013 Nalin Dahyabhai <nalin@redhat.com>
+- update a test wrapper to properly handle things that the new libkrad does,
+  and add python-pyrad as a build requirement so that we can run its tests
+
+* Wed Dec 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-4
+- revise previous patch to initialize one more element
+
+* Wed Dec 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-3
 - backport fixes to krb5_copy_context (RT#7807, #1044735/#1044739)
 
-* Wed Dec 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-38
+* Wed Dec 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-2
 - pull in fix from master to return a NULL pointer rather than allocating
   zero bytes of memory if we read a zero-length input token (RT#7794, part of
   #1043962)
@@ -1177,60 +1313,73 @@ exit 0
   cases which could occur while obtaining acceptor credentials (RT#7805, part
   of #1043962)
 
-* Tue Dec 17 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-37
-- backport additional changes to libkrad to make it function more like
-  the version in upstream 1.12, and a few things in the OTP plugin as
-  well (most visibly, that the secret that's shared with the RADIUS server
-  is read from a file rather than used directly) (#1040056)
+* Wed Dec 11 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-1
+- update to 1.12 final
 
-* Thu Dec  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-36
-- backport fix to avoid double-freeing in the client when we're configured
-  to use a clpreauth module that isn't actually a clpreauth module (#1035203)
-- implement checks for the keyring ccache not existing in the keyring
-  get/set-flags methods, and set an error message if we fail to read
-  the principal name from a kernel ccache (#1034690)
+* Mon Dec  2 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-beta2.0
+- update to beta2
+  - drop obsolete backports for storing KDC time offsets and expiration times
+    in keyring credential caches
 
-* Mon Nov 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-35
-- backport fix to not spin on a short read when reading the length of a
-  response over TCP (RT#7508, #1029674)
+* Tue Nov 19 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-beta1.0
+- rebase to master
+- update to beta1
+  - drop obsolete backport of fix for RT#7706
+
+* Mon Nov 18 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.4-2
 - pull in fix to store KDC time offsets in keyring credential caches (RT#7768,
   #1030607)
 - pull in fix to set expiration times on credentials stored in keyring
   credential caches (RT#7769, #1031724)
 
-* Fri Nov 15 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-34
-- incorporate fix for a KDC NULL pointer dereference while handling referrals
-  (CVE-2013-1417, #1030745)
+* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.4-1
+- update to 1.11.4
+  - drop patch for RT#7650, obsoleted
+  - drop patch for RT#7706, obsoleted as RT#7723
+  - drop patch for CVE-2013-1418/CVE-2013-6800, included in 1.11.4
 
-* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-33
-- also handle cache collections when performing heuristics to determine a
-  target principal name (#1030002, actually more of #1015559)
+* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-31
+- switch to the simplified version of the patch for #1029110 (RT#7764)
 
-* Tue Nov 12 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-32
+* Mon Nov 11 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-30
 - check more thoroughly for errors when resolving KEYRING ccache names of type
   "persistent", which should only have a numeric UID as the next part of the
   name (#1029110)
 
-* Fri Nov  8 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-31
-- revise proposed changes for ksu to handle dropping privileges and cases
-  where we didn't pick up creds from the source ccache
-
-* Tue Nov  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-30
-- add currently-proposed changes to teach ksu about credential cache
-  collections and the default_ccache_name setting (#1015559)
-
 * Tue Nov  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-29
 - incorporate upstream patch for remote crash of KDCs which serve multiple
-  realms simultaneously (#1026981, RT#7756, CVE-2013-1418/CVE-2013-6800)
+  realms simultaneously (RT#7756, CVE-2013-1418/CVE-2013-6800,
+  #1026997/#1031501)
 
-* Tue Nov  5 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-28
+* Mon Nov  4 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-28
 - drop patch to add additional access() checks to ksu - they add to breakage
-  when non-FILE: caches are in use (#1015559), shouldn't be resulting in any
+  when non-FILE: caches are in use (#1026099), shouldn't be resulting in any
   benefit, and clash with proposed changes to fix its cache handling
 
 * Tue Oct 22 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-27
 - add some minimal description to the top of the wrapper scripts we use
   when starting krb5kdc and kadmind to describe why they exist (tooling)
+
+* Thu Oct 17 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.12-alpha1.0
+- initial update to alpha1
+  - drop backport of persistent keyring support
+  - drop backport for RT#7689
+  - drop obsolete patch for fixing a use-before-init in a test program
+  - drop obsolete patch teaching config.guess/config.sub about aarch64-linux
+  - drop backport for RT#7598
+  - drop backport for RT#7172
+  - drop backport for RT#7642
+  - drop backport for RT#7643
+  - drop patches from master to not test GSSRPC-over-UDP and to not
+    depend on the portmapper, which are areas where our build systems
+    often give us trouble, too; obsolete
+  - drop backports for RT#7682
+  - drop backport for RT#7709
+  - drop backport for RT#7590 and partial backport for RT#7680
+  - drop OTP backport
+  - drop backports for RT#7656 and RT#7657
+- BuildRequires: libedit-devel to prefer it
+- BuildRequires: pkgconfig, since configure uses it
 
 * Wed Oct 16 2013 Nalin Dahyabhai <nalin@redhat.com> - 1.11.3-26
 - create and own /etc/gss (#1019937)
@@ -2538,7 +2687,7 @@ exit 0
 * Wed Oct 18 2006 Nalin Dahyabhai <nalin@redhat.com> - 1.5-10
 - rename krb5.sh and krb5.csh so that they don't overlap (#210623)
 - way-late application of added error info in kadmind.init (#65853)
- 
+
 * Wed Oct 18 2006 Nalin Dahyabhai <nalin@redhat.com> - 1.5-9.pal_18695
 - add backport of in-development preauth module interface (#208643)
 
