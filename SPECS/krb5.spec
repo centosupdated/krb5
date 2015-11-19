@@ -40,16 +40,19 @@
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.12.2
-Release: 15%{?dist}
-# Maybe we should explode from the now-available-to-everybody tarball instead?
-# http://web.mit.edu/kerberos/dist/krb5/1.12/krb5-1.12.2-signed.tar
+Version: 1.13.2
+Release: 10%{?dist}
+# - Maybe we should explode from the now-available-to-everybody tarball instead?
+# http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
+# - The sources below are stored in a lookaside cache. Upload with
+# $ rhpkg upload krb5-1.13.2.tar.gz krb5-1.13.2.tar.gz.asc # (and don't
+# remove, otherwise you can't go back or branch from a previous point)
 Source0: krb5-%{version}.tar.gz
 Source1: krb5-%{version}.tar.gz.asc
-# Use a dummy krb5-%{version}-pdf.tar.xz the first time through, then
-#  tar cvJf $RPM_SOURCE_DIR/krb5-%%{version}-pdf.tar.xz build-pdf/*.pdf
+# Use a dummy krb5-%{version}-pdf.pax.xz the first time through, then
+# $ pax -wv -x ustar build-pdf/*.pdf | xz -9 >"krb5-%{version}-pdf.pax.xz.new" #
 # after the build phase finishes.
-Source3: krb5-%{version}-pdf.tar.xz
+Source3: krb5-%{version}-pdf.pax.xz
 Source2: kprop.service
 Source4: kadmin.service
 Source5: krb5kdc.service
@@ -70,70 +73,34 @@ Source37: kadmind.init
 Source38: krb5kdc.init
 Source39: krb5-krb5kdc.conf
 
-BuildRequires: cmake
+BuildRequires: cmake pax xz
 # Carry this locally until it's available in a packaged form.
 Source100: nss_wrapper-0.0-20140204195100.git3d58327.tar.xz
 Source101: noport.c
 Source102: socket_wrapper-0.0-20140204194748.gitf3b2ece.tar.xz
 
-Patch1: krb5-1.12-pwdch-fast.patch
 Patch6: krb5-1.12-ksu-path.patch
 Patch12: krb5-1.12-ktany.patch
 Patch16: krb5-1.12-buildconf.patch
 Patch23: krb5-1.3.1-dns.patch
-Patch29: krb5-1.10-kprop-mktemp.patch
-Patch30: krb5-1.3.4-send-pr-tempfile.patch
 Patch39: krb5-1.12-api.patch
-Patch59: krb5-1.12ish-kpasswd_tcp.patch
 Patch60: krb5-1.12.1-pam.patch
-Patch63: krb5-1.12-selinux-label.patch
-Patch71: krb5-1.11-dirsrv-accountlock.patch
+Patch63: krb5-1.13-selinux-label.patch
+Patch71: krb5-1.13-dirsrv-accountlock.patch
 Patch86: krb5-1.9-debuginfo.patch
 Patch105: krb5-kvno-230379.patch
 Patch129: krb5-1.11-run_user_0.patch
 Patch134: krb5-1.11-kpasswdtest.patch
-Patch136: krb5-master-rcache-internal-const.patch
-Patch137: krb5-master-rcache-acquirecred-cleanup.patch
-Patch139: krb5-master-rcache-acquirecred-source.patch
-Patch141: krb5-master-rcache-acquirecred-test.patch
-Patch142: krb5-master-move-otp-sockets.patch
-Patch145: krb5-master-mechd.patch
-Patch146: krb5-master-strdupcheck.patch
-Patch147: krb5-master-compatible-keys.patch
-Patch148: krb5-1.12-system-exts.patch
-Patch201: 0001-In-ksu-merge-krb5_ccache_copy-and-_restricted.patch
-Patch202: 0002-In-ksu-don-t-stat-not-on-disk-ccache-residuals.patch
-Patch203: 0003-Use-an-intermediate-memory-cache-in-ksu.patch
-Patch204: 0004-Make-ksu-respect-the-default_ccache_name-setting.patch
-Patch205: 0005-Copy-config-entries-to-the-ksu-target-ccache.patch
-Patch206: 0006-Use-more-randomness-for-ksu-secondary-cache-names.patch
-Patch207: 0007-Make-krb5_cc_new_unique-create-DIR-directories.patch
-Patch300: krb5-1.12-kpasswd-skip-address-check.patch
-Patch301: 0000-Refactor-cm-functions-in-sendto_kdc.c.patch
-Patch302: 0001-Simplify-sendto_kdc.c.patch
-Patch303: 0002-Add-helper-to-determine-if-a-KDC-is-the-master.patch
-Patch304: 0003-Use-k5_transport-_strategy-enums-for-k5_sendto.patch
-Patch305: 0004-Build-support-for-TLS-used-by-HTTPS-proxy-support.patch
-Patch306: 0005-Add-ASN.1-codec-for-KKDCP-s-KDC-PROXY-MESSAGE.patch
-Patch307: 0006-Dispatch-style-protocol-switching-for-transport.patch
-Patch308: 0007-HTTPS-transport-Microsoft-KKDCPP-implementation.patch
-Patch309: 0008-Load-custom-anchors-when-using-KKDCP.patch
-Patch310: 0009-Check-names-in-the-server-s-cert-when-using-KKDCP.patch
-Patch311: 0010-Add-some-longer-form-docs-for-HTTPS.patch
-Patch312: 0011-Have-k5test.py-provide-runenv-to-python-tests.patch
-Patch313: 0012-Add-a-simple-KDC-proxy-test-server.patch
-Patch314: 0013-Add-tests-for-MS-KKDCP-client-support.patch
-Patch315: krb5-1.12ish-tls-plugins.patch
-Patch316: krb5-1.12-nodelete-plugins.patch
-Patch317: krb5-1.12-ksu-untyped-default-ccache-name.patch
-Patch318: krb5-1.12-ksu-no-ccache.patch
 Patch319: krb5-kadm5clntmit_libsoname_version_downgrade.patch
-Patch320: krb5-ksu_not_working_with_default_principal.patch
-Patch321: krb5-CVE_2014_5353_fix_LDAP_misused_policy_name_crash.patch
-Patch322: krb5-CVE_2014_5354_support_keyless_principals_in_LDAP.patch
-Patch323: krb5_cve_2014_9421_2014_9422_2014_9423_2014_5352_krb5-1.12.2-final.patch
-Patch324: krb5-1.13_kinit_C_loop_krb5bug243.patch
-Patch325: krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad.patch
+
+Patch140: krb5-1.14-Support-KDC_ERR_MORE_PREAUTH_DATA_REQUIRED.patch
+Patch143: krb5-tests_use_libs_from_build.patch
+Patch144: krb5-1.13.3-bindresvport_sa_port_byte_swap_bug_triggering_selinux_avc_denial.patch
+Patch145: krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad.patch
+Patch146: krb5-1.14-resolve_krb5_GSS_creds_if_time_rec_is_requested.patch
+Patch147: krb5-1.14-kadmind_defunct_on_platforms_where_char_is_signed_char.patch
+Patch148: krb5-1.13.3-client_referrals.patch
+Patch149: krb5-1.13.3-client_referrals_test.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -143,7 +110,7 @@ BuildRequires: autoconf, bison, flex, gawk, gettext, pkgconfig, sed
 %if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
 BuildRequires: libcom_err-devel, libedit-devel, libss-devel
 %endif
-BuildRequires: gzip, ncurses-devel, tar
+BuildRequires: gzip, ncurses-devel
 BuildRequires: python-sphinx, texlive-pdftex
 # The texlive package got a lot more complicated here.
 %if 0%{?fedora} > 17 || 0%{?rhel} > 6
@@ -266,14 +233,21 @@ Requires: chkconfig
 # we drop files in its directory, but we don't want to own that directory
 Requires: logrotate
 Requires(preun): initscripts
-# mktemp is used by krb5-send-pr
-Requires: coreutils
 # we specify /usr/share/dict/words as the default dict_file in kdc.conf
 Requires: /usr/share/dict/words
 %if %{WITH_SYSVERTO}
 # for run-time, and for parts of the test suite
 BuildRequires: libverto-module-base
 Requires: libverto-module-base
+%endif
+%ifarch x86_64
+Obsoletes: krb5-server-1.11.3-49.el7.i686
+%endif
+%ifarch ppc64
+Obsoletes: krb5-server-1.11.3-49.el7.ppc
+%endif
+%ifarch s390x
+Obsoletes: krb5-server-1.11.3-49.el7.s390
 %endif
 
 %description server
@@ -288,6 +262,15 @@ Group: System Environment/Daemons
 Summary: The LDAP storage plugin for the Kerberos 5 KDC
 Requires: %{name}-server%{?_isa} = %{version}-%{release}
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+%ifarch x86_64
+Obsoletes: krb5-server-ldap-1.11.3-49.el7.i686
+%endif
+%ifarch ppc64
+Obsoletes: krb5-server-ldap-1.11.3-49.el7.ppc
+%endif
+%ifarch s390x
+Obsoletes: krb5-server-ldap-1.11.3-49.el7.s390
+%endif
 
 %description server-ldap
 Kerberos is a network authentication system. The krb5-server package
@@ -336,36 +319,7 @@ certificate.
 %setup -q -a 3 -a 100 -a 102
 ln NOTICE LICENSE
 
-%patch201 -p1 -b .In-ksu-merge-krb5_ccache_copy-and-_restricted
-%patch202 -p1 -b .In-ksu-don-t-stat-not-on-disk-ccache-residuals
-%patch203 -p1 -b .Use-an-intermediate-memory-cache-in-ksu
-%patch204 -p1 -b .Make-ksu-respect-the-default_ccache_name-setting
-%patch205 -p1 -b .Copy-config-entries-to-the-ksu-target-ccache
-%patch206 -p1 -b .Use-more-randomness-for-ksu-secondary-cache-names
-%patch207 -p1 -b .Make-krb5_cc_new_unique-create-DIR-directories
-
-%patch300 -p1 -b .kpasswd-skip-address-check
-%patch301 -p1 -b .Refactor-cm-functions-in-sendto_kdc.c
-%patch302 -p1 -b .Simplify-sendto_kdc.c
-%patch303 -p1 -b .Add-helper-to-determine-if-a-KDC-is-the-master
-%patch304 -p1 -b .Use-k5_transport-_strategy-enums-for-k5_sendto
-%patch305 -p1 -b .Build-support-for-TLS-used-by-HTTPS-proxy-support
-%patch306 -p1 -b .Add-ASN.1-codec-for-KKDCP-s-KDC-PROXY-MESSAGE
-%patch307 -p1 -b .Dispatch-style-protocol-switching-for-transport
-%patch308 -p1 -b .HTTPS-transport-Microsoft-KKDCPP-implementation
-%patch309 -p1 -b .Load-custom-anchors-when-using-KKDCP
-%patch310 -p1 -b .Check-names-in-the-server-s-cert-when-using-KKDCP
-%patch311 -p1 -b .Add-some-longer-form-docs-for-HTTPS
-%patch312 -p1 -b .Have-k5test.py-provide-runenv-to-python-tests
-%patch313 -p1 -b .Add-a-simple-KDC-proxy-test-server
-%patch314 -p1 -b .Add-tests-for-MS-KKDCP-client-support
-%patch315 -p1 -b .tls-plugins
-%patch316 -p1 -b .nodelete-plugins
-%patch317 -p1 -b .ksu-untyped-default-ccache-name
-%patch318 -p1 -b .ksu-no-ccache
 chmod u+x src/util/paste-kdcproxy.py
-
-%patch1 -p1 -b .pwdch-fast
 
 %patch60 -p1 -b .pam
 
@@ -375,10 +329,7 @@ chmod u+x src/util/paste-kdcproxy.py
 %patch12 -p1 -b .ktany
 %patch16 -p1 -b .buildconf %{?_rawbuild}
 %patch23 -p1 -b .dns %{?_rawbuild}
-%patch29 -p1 -b .kprop-mktemp
-%patch30 -p1 -b .send-pr-tempfile
 %patch39 -p1 -b .api
-%patch59 -p1 -b .kpasswd_tcp
 %patch71 -p1 -b .dirsrv-accountlock %{?_rawbuild}
 %patch86 -p0 -b .debuginfo
 %patch105 -p1 -b .kvno
@@ -389,30 +340,24 @@ chmod u+x src/util/paste-kdcproxy.py
 
 %patch134 -p1 -b .kpasswdtest
 
-%patch136 -p1 -b .rcache-internal-const
-%patch137 -p1 -b .rcache-acquirecred-cleanup
-%patch139 -p1 -b .rcache-acquirecred-source
-%patch141 -p1 -b .rcache-acquirecred-test
-%patch142 -p1 -b .move-otp-sockets
-%patch145 -p1 -b .master-mechd
-%patch146 -p1 -b .master-strdupcheck
-%patch147 -p1 -b .master-compatible-keys
-%patch148 -p1 -b .system-exts
 %patch319 -p1 -b .krb5-kadm5clntmit_libsoname_version_downgrade
-%patch320 -p1 -b .krb5-ksu_not_working_with_default_principal
-%patch321 -p1 -b .krb5-cve_2014_5353_fix_ldap_misused_policy_name_crash
-%patch322 -p1 -b .krb5-cve_2014_5354_support_keyless_principals_in_ldap
-%patch323 -p1 -b .krb5_cve_2014_9421_2014_9422_2014_9423_2014_5352_krb5-1.12.2-final
-%patch324 -p1 -b .krb5_1_13_kinit_C_loop_krb5bug243
-%patch325 -p1 -b .krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad
- 
+
+%patch140 -p1 -b .krb5-1.14-support-kdc_err_more_preauth_data_required
+%patch143 -p1 -b .krb5-tests_use_libs_from_build
+%patch144 -p1 -b .krb5-1.13.3-bindresvport_sa_port_byte_swap_bug_triggering_selinux_avc_denial
+%patch145 -p1 -b .krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad
+%patch146 -p1 -b .krb5-1.14-resolve_krb5_gss_creds_if_time_rec_is_requested
+%patch147 -p1 -b .krb5-1.14-kadmind_defunct_on_platforms_where_char_is_signed_char
+
+%patch148 -p1 -b .krb5-1.13.3-client_referrals
+%patch149 -p1 -b .krb5-1.13.3-client_referrals_test
 
 # Take the execute bit off of documentation.
 chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
 
 # Generate an FDS-compatible LDIF file.
 inldif=src/plugins/kdb/ldap/libkdb_ldap/kerberos.ldif
-cat > 60kerberos.ldif << EOF
+cat > '60kerberos.ldif' << EOF
 # This is a variation on kerberos.ldif which 389 Directory Server will like.
 dn: cn=schema
 EOF
@@ -437,9 +382,7 @@ mkdir -p socket_wrapper/build
 cfg="src/kadmin/testing/proto/kdc.conf.proto \
      src/kadmin/testing/proto/krb5.conf.proto \
      src/lib/kadm5/unit-test/api.current/init-v2.exp \
-     src/util/k5test.py \
-     src/tests/mk_migr/ldap_backend/input_conf/*.conf \
-     src/tests/mk_migr/db2_backend/input_conf/*.conf"
+     src/util/k5test.py"
 LONG_BIT=`getconf LONG_BIT`
 PORT=`expr 61000 + $LONG_BIT - 48`
 sed -i -e s,61000,`expr "$PORT" + 0`,g $cfg
@@ -457,7 +400,7 @@ sed -i -e s,7778,`expr "$PORT" + 1`,g $cfg
 
 %build
 # Go ahead and supply tcl info, because configure doesn't know how to find it.
-. %{_libdir}/tclConfig.sh
+source %{_libdir}/tclConfig.sh
 pushd src
 # Keep the old default if the package is built against older releases.
 %if 0%{?compile_default_ccache_name}
@@ -501,9 +444,11 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
 %endif
 %if %{WITH_OPENSSL}
 	--with-pkinit-crypto-impl=openssl \
+	--with-tls-impl=openssl \
 %endif
 %if %{WITH_NSS}
 	--with-crypto-impl=nss \
+	--without-tls-impl \
 %endif
 %if %{WITH_SYSVERTO}
 	--with-system-verto \
@@ -535,6 +480,9 @@ sphinx-build -a -b latex -t pathsubs doc build-pdf
 for pdf in admin appdev basic build plugindev user ; do
 	test -s build-pdf/$pdf.pdf || make -C build-pdf
 done
+# new krb5-%{version}-pdf.pax.xz, see above
+pax -wv -x ustar build-pdf/*.pdf | xz -9 >"krb5-%{version}-pdf.pax.xz.new"
+# false
 
 # Build the test wrappers.
 pushd nss_wrapper/build
@@ -577,7 +525,7 @@ make -C src/clients check TMPDIR=%{_tmppath}
 keyctl session - make -C src/util check TMPDIR=%{_tmppath}
 
 %install
-[ "$RPM_BUILD_ROOT" != "/" ] && rm -rf $RPM_BUILD_ROOT
+[ "$RPM_BUILD_ROOT" != '/' ] && rm -rf -- $RPM_BUILD_ROOT
 
 # Sample KDC config files (bundled kdc.conf and kadm5.acl).
 mkdir -p $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc
@@ -682,7 +630,6 @@ done
 # Plug-in directories.
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/preauth
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/kdb
-install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/tls
 install -pdm 755 $RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/authdata
 
 # The rest of the binaries, headers, libraries, and docs.
@@ -693,6 +640,16 @@ make -C src DESTDIR=$RPM_BUILD_ROOT EXAMPLEDIR=%{libsdocdir}/examples install
 # list of link flags, and it helps prevent file conflicts on multilib systems.
 sed -r -i -e 's|^libdir=/usr/lib(64)?$|libdir=/usr/lib|g' $RPM_BUILD_ROOT%{_bindir}/krb5-config
 
+# FIXME: Temporay workaround for RH bug #1204646 ("krb5-config
+# returns wrong -specs path") so that development of krb5
+# dependicies gets unstuck.
+sed -r -i -e "s/-specs=\/.+?\/redhat-hardened-ld//g" $RPM_BUILD_ROOT%{_bindir}/krb5-config
+
+if [[ "$(< $RPM_BUILD_ROOT%{_bindir}/krb5-config )" == *redhat-hardened-ld* ]] ; then
+       printf '# redhat-hardened-ld for krb5-config failed' 1>&2
+       exit 1
+fi
+
 %if %{separate_usr}
 # Move specific libraries from %%{_libdir} to /%%{_lib}, and fixup the symlinks.
 touch $RPM_BUILD_ROOT/rootfile
@@ -700,7 +657,7 @@ rellibdir=..
 while ! test -r $RPM_BUILD_ROOT/%{_libdir}/${rellibdir}/rootfile ; do
 	rellibdir=../${rellibdir}
 done
-rm -f $RPM_BUILD_ROOT/rootfile
+rm -f -- $RPM_BUILD_ROOT/rootfile
 mkdir -p $RPM_BUILD_ROOT/%{_lib}
 for library in libgssapi_krb5 libgssrpc libk5crypto libkrb5 libkrb5support ; do
 	mv $RPM_BUILD_ROOT/%{_libdir}/${library}.so.* $RPM_BUILD_ROOT/%{_lib}/
@@ -716,10 +673,14 @@ for section in 1 5 8 ; do
 		       $RPM_BUILD_ROOT/%{_mandir}/man${section}/
 done
 
+# This script just tells you to send bug reports to krb5-bugs@mit.edu, but
+# since we don't have a man page for it, just drop it.
+rm -- $RPM_BUILD_ROOT/%{_sbindir}/krb5-send-pr
+
 %find_lang %{gettext_domain}
 
 %clean
-[ "$RPM_BUILD_ROOT" != "/" ] && rm -rf $RPM_BUILD_ROOT
+[ "$RPM_BUILD_ROOT" != '/' ] && rm -rf -- $RPM_BUILD_ROOT
 
 %post libs -p /sbin/ldconfig
 
@@ -765,7 +726,7 @@ if ! grep -q default_ccache_name /etc/krb5.conf ; then
 	fi
 fi
 if test -n "$tmpfile" ; then
-	rm -f "$tmpfile"
+	rm -f -- "$tmpfile"
 fi
 %endif
 
@@ -891,12 +852,6 @@ exit 0
 %{_mandir}/man1/ksu.1*
 %config(noreplace) /etc/pam.d/ksu
 
-# Problem-reporting tool.
-%{_sbindir}/krb5-send-pr
-%dir %{_datadir}/gnats
-%{_datadir}/gnats/mit
-%{_mandir}/man1/krb5-send-pr.1*
-
 %files server
 %defattr(-,root,root,-)
 %docdir %{_mandir}
@@ -930,13 +885,6 @@ exit 0
 %dir %{_libdir}/krb5/plugins/preauth
 %dir %{_libdir}/krb5/plugins/authdata
 %{_libdir}/krb5/plugins/preauth/otp.so
-
-
-# Problem-reporting tool.
-%{_sbindir}/krb5-send-pr
-%dir %{_datadir}/gnats
-%{_datadir}/gnats/mit
-%{_mandir}/man1/krb5-send-pr.1*
 
 # KDC binaries and configuration.
 %{_mandir}/man5/kadm5.acl.5*
@@ -1085,11 +1033,146 @@ exit 0
 
 
 %changelog
-* Wed Aug 26 2015 Roland Mainz <rmainz@redhat.com> - 1.12.2-15
-- Add a patch to fix RedHat bug #1256870 ("KDC sends multiple
+* Fri Sep 04 2015 Robbie Harwood <rharwood@redhat.com> 1.13.2-9
+- Add patch and test case for "KDC does not return proper
+  client principal for client referrals"
+- Resolves: #1259846
+
+* Mon Aug 31 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-9
+- Ammend patch for RedHat bug #1252454 ('testsuite complains
+  "Lifetime has increased by 32436 sec while 0 sec passed!",
+  while rhel5-libkrb5 passes') to handle the newly introduced
+  valgrind hits.
+
+* Wed Aug 19 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-8
+- Add a patch to fix RH Bug #1250154 ("[s390x, ppc64, ppc64le]:
+  kadmind does not accept ACL if kadm5.acl does not end with EOL")
+  The code "accidently" works on x86/AMD64 because declaring a
+  variable |char| results in an |unsigned char| by default while
+  most other platforms (e.g. { s390x, ppc64, ppc64le, ...})
+  default to |signed char| (still have to use lint(1) to clean
+  up 38 more instances of this kind of bug).
+
+* Wed Aug 19 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-7
+- Obsolete multilib versions of server packages to fix RH
+  bug #1251913 ("krb5 should obsolete the multilib versions
+  of krb5-server and krb5-server-ldap").
+  The following packages are declared obsolete:
+  - krb5-server-1.11.3-49.el7.i686
+  - krb5-server-1.11.3-49.el7.ppc
+  - krb5-server-1.11.3-49.el7.s390
+  - krb5-server-ldap-1.11.3-49.el7.i686
+  - krb5-server-ldap-1.11.3-49.el7.ppc
+  - krb5-server-ldap-1.11.3-49.el7.s390
+
+* Wed Aug 19 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-6
+- Add a patch to fix RedHat bug #1252454 ('testsuite complains
+  "Lifetime has increased by 32436 sec while 0 sec passed!",
+  while rhel5-libkrb5 passes') so that krb5 resolves GSS creds
+  if |time_rec| is requested.
+
+* Fri Aug 7 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-5
+- Add a patch to fix RedHat bug #1251586 ("KDC sends multiple
   requests to ipa-otpd for the same authentication") which causes
   the KDC to send multiple retries to ipa-otpd for TCP transports
   while it should only be done for UDP.
+
+* Tue Jul 28 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-4
+- the rebase to krb5 1.13.2 in vers 1.13.2-0 also fixed:
+  - Redhat Bug #1247761 ("RFE: Minor krb5 spec file cleanup and sync
+    with recent Fedora 22/23 changes")
+  - Redhat Bug #1247751 ("krb5-config returns wrong -specs path")
+  - Redhat Bug #1247608 ('Add support for multi-hop preauth mechs
+    via |KDC_ERR_MORE_PREAUTH_DATA_REQUIRED| for RFC 6113 ("A
+    Generalized Framework for Kerberos Pre-Authentication")')
+- Removed "krb5-1.10-kprop-mktemp.patch" and
+  "krb5-1.3.4-send-pr-tempfile.patch", both are no longer used since
+  the rebase to krb5 1.13.1
+
+* Fri May 29 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-3
+- Add patch to fix Redhat Bug #1222903 ("[SELinux] AVC denials may appear
+  when kadmind starts"). The issue was caused by an unneeded |htons()|
+  which triggered SELinux AVC denials due to the "random" port usage.
+
+* Thu May 21 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-2
+- Add fix for RedHat Bug #1164304 ("Upstream unit tests loads
+  the installed shared libraries instead the ones from the build")
+
+* Fri May 15 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-1
+- the rebase to krb5 1.13.1 in vers 1.13.1-0 also fixed:
+  - Bug 1144498 ("Fix the race condition in the libkrb5 replay cache")
+  - Bug 1163402 ("kdb5_ldap_util view_policy does not shows ticket flags on s390x and ppc64")
+  - Bug 1185770 ("Missing upstream test in krb5-1.12.2: src/tests/gssapi/t_invalid.c")
+  - Bug 1204211 ("CVE-2014-5355 krb5: unauthenticated denial of service in recvauth_common() and other")
+
+* Fri May 15 2015 Roland Mainz <rmainz@redhat.com> - 1.13.2-0
+- Update to krb5-1.13.2
+  - drop patch for krb5-1.13.2-CVE_2015_2694_requires_preauth_bypass_in_PKINIT_enabled_KDC, fixed in krb5-1.13.2
+  - drop patch for krb5-1.12.1-CVE_2014_5355_fix_krb5_read_message_handling, fixed in krb5-1.13.2
+
+* Thu May 14 2015 Roland Mainz <rmainz@redhat.com> - 1.13.1-2
+- the rebase to krb5 1.13.1 in vers 1.13.1-0 also fixed RH
+  bug #1156144 ("krb5 upstream test t_kdb.py failure")
+
+* Mon May 4 2015 Roland Mainz <rmainz@redhat.com> - 1.13.1-1
+- fix for CVE-2015-2694 (#1218020) "requires_preauth bypass
+  in PKINIT-enabled KDC".
+  In MIT krb5 1.12 and later, when the KDC is configured with
+  PKINIT support, an unauthenticated remote attacker can
+  bypass the requires_preauth flag on a client principal and
+  obtain a ciphertext encrypted in the principal's long-term
+  key.  This ciphertext could be used to conduct an off-line
+  dictionary attack against the user's password.
+
+* Fri Apr 24 2015 Roland Mainz <rmainz@redhat.com> - 1.13.1-0
+- Update to krb5-1.13.1
+  - patch krb5-1.12-selinux-label was updated and renamed to krb5-1.13-selinux-label
+  - patch krb5-1.11-dirsrv-accountlock was updated and renamed to krb5-1.13-dirsrv-accountlock
+  - drop patch for krb5-1.12-pwdch-fast, fixed in krb5-1.13
+  - drop patch for krb5-1.12ish-kpasswd_tcp, fixed in krb5-1.13
+  - drop patch for krb5-master-rcache-internal-const, no longer needed
+  - drop patch for krb5-master-rcache-acquirecred-cleanup, no longer needed
+  - drop patch for krb5-master-rcache-acquirecred-source, no longer needed
+  - drop patch for krb5-master-rcache-acquirecred-test, no longer needed
+  - drop patch for krb5-master-move-otp-sockets, no longer needed
+  - drop patch for krb5-master-mechd, no longer needed
+  - drop patch for krb5-master-strdupcheck, no longer needed
+  - drop patch for krb5-master-compatible-keys, no longer needed
+  - drop patch for krb5-1.12-system-exts, fixed in krb5-1.13
+  - drop patch for 0001-In-ksu-merge-krb5_ccache_copy-and-_restricted, no longer needed
+  - drop patch for 0002-In-ksu-don-t-stat-not-on-disk-ccache-residuals, no longer needed
+  - drop patch for 0003-Use-an-intermediate-memory-cache-in-ksu, no longer needed
+  - drop patch for 0004-Make-ksu-respect-the-default_ccache_name-setting, no longer needed
+  - drop patch for 0005-Copy-config-entries-to-the-ksu-target-ccache, no longer needed
+  - drop patch for 0006-Use-more-randomness-for-ksu-secondary-cache-names, no longer needed
+  - drop patch for 0007-Make-krb5_cc_new_unique-create-DIR-directories, no longer needed
+  - drop patch for krb5-1.12-kpasswd-skip-address-check, fixed in krb5-1.13
+  - drop patch for 0000-Refactor-cm-functions-in-sendto_kdc.c, no longer needed
+  - drop patch for 0001-Simplify-sendto_kdc.c, no longer needed
+  - drop patch for 0002-Add-helper-to-determine-if-a-KDC-is-the-master, no longer needed
+  - drop patch for 0003-Use-k5_transport-_strategy-enums-for-k5_sendto, no longer needed
+  - drop patch for 0004-Build-support-for-TLS-used-by-HTTPS-proxy-support, no longer needed
+  - drop patch for 0005-Add-ASN.1-codec-for-KKDCP-s-KDC-PROXY-MESSAGE, no longer needed
+  - drop patch for 0006-Dispatch-style-protocol-switching-for-transport, no longer needed
+  - drop patch for 0007-HTTPS-transport-Microsoft-KKDCPP-implementation, no longer needed
+  - drop patch for 0008-Load-custom-anchors-when-using-KKDCP, no longer needed
+  - drop patch for 0009-Check-names-in-the-server-s-cert-when-using-KKDCP, no longer needed
+  - drop patch for 0010-Add-some-longer-form-docs-for-HTTPS, no longer needed
+  - drop patch for 0011-Have-k5test.py-provide-runenv-to-python-tests, no longer needed
+  - drop patch for 0012-Add-a-simple-KDC-proxy-test-server, no longer needed
+  - drop patch for 0013-Add-tests-for-MS-KKDCP-client-support, no longer needed
+  - drop patch for krb5-1.12ish-tls-plugins, fixed in krb5-1.13.1
+  - drop patch for krb5-1.12-nodelete-plugins, fixed in krb5-1.13.1
+  - drop patch for krb5-1.12-ksu-untyped-default-ccache-name, fixed in krb5-1.13.1
+  - drop patch for krb5-1.12-ksu-no-ccache, fixed in krb5-1.13.1
+  - drop patch for krb5-ksu_not_working_with_default_principal, fixed in krb5-1.13.1
+  - drop patch for CVE_2014_5353_fix_LDAP_misused_policy_name_crash, fixed in krb5-1.13.1
+  - drop patch for CVE_2014_5354_support_keyless_principals_in_ldap, fixed in krb5-1.13.1
+  - drop patch for kinit -C loops (MIT/krb5 bug #243), fixed in krb5-1.13.1
+  - drop patch for CVEs { 2014-9421, 2014-9422, 2014-9423, 2014-5352 }, fixed in krb5-1.13.1
+  - added patch krb5-1.14-Support-KDC_ERR_MORE_PREAUTH_DATA_REQUIRED
+  - added patch krb5-1.12.1-CVE_2014_5355_fix_krb5_read_message_handling
+- Minor spec cleanup
 
 * Mon Jan 26 2015 Roland Mainz <rmainz@redhat.com> - 1.12.2-14
 - fix for kinit -C loops (#1184629, MIT/krb5 issue 243, "Do not
