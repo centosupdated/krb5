@@ -41,7 +41,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.13.2
-Release: 10%{?dist}
+Release: 12%{?dist}
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
 # - The sources below are stored in a lookaside cache. Upload with
@@ -101,6 +101,9 @@ Patch146: krb5-1.14-resolve_krb5_GSS_creds_if_time_rec_is_requested.patch
 Patch147: krb5-1.14-kadmind_defunct_on_platforms_where_char_is_signed_char.patch
 Patch148: krb5-1.13.3-client_referrals.patch
 Patch149: krb5-1.13.3-client_referrals_test.patch
+Patch150: krb5-CVE-2015-8629.patch
+Patch151: krb5-CVE-2015-8630.patch
+Patch152: krb5-CVE-2015-8631.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -351,6 +354,10 @@ chmod u+x src/util/paste-kdcproxy.py
 
 %patch148 -p1 -b .krb5-1.13.3-client_referrals
 %patch149 -p1 -b .krb5-1.13.3-client_referrals_test
+
+%patch150 -p1 -b .CVE-2015-8629
+%patch151 -p1 -b .CVE-2015-8630
+%patch152 -p1 -b .CVE-2015-8631
 
 # Take the execute bit off of documentation.
 chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
@@ -810,14 +817,6 @@ exit 0
 /bin/systemctl try-restart kprop.service >/dev/null 2>&1 || :
 %endif
 
-%triggerun server -- krb5-server < 1.6.3-100
-if [ "$2" -eq "0" ] ; then
-	/sbin/install-info --delete %{_infodir}/krb425.info.gz %{_infodir}/dir
-	/sbin/service krb524 stop > /dev/null 2>&1 || :
-	/sbin/chkconfig --del krb524 > /dev/null 2>&1 || :
-fi
-exit 0
-
 %files workstation
 %defattr(-,root,root,-)
 %doc src/config-files/services.append
@@ -1033,6 +1032,11 @@ exit 0
 
 
 %changelog
+* Fri Feb 12 2016 Robbie Harwood <rharwood@redhat.com> - 1.13.2-12
+- Fix CVE-2015-8631, CVE-2015-8630, and CVE-2015-8629
+- Remove obsolete trigger to enable building of package
+- Resolves: #1306969
+
 * Fri Sep 04 2015 Robbie Harwood <rharwood@redhat.com> 1.13.2-9
 - Add patch and test case for "KDC does not return proper
   client principal for client referrals"
