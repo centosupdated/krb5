@@ -1,47 +1,20 @@
-%global WITH_LDAP 1
 %global WITH_DIRSRV 1
-%if 0%{?fedora} >= 17 || 0%{?rhel} > 6
-# These next two *will* change.
-%global WITH_OPENSSL 1
-%global WITH_NSS 0
-%global WITH_SYSVERTO 1
-%else
-%global WITH_OPENSSL 1
-%global WITH_NSS 0
-%global WITH_SYSVERTO 0
-%endif
-# The "move everything to /usr" feature landed in Fedora 17, but we didn't
-# catch up until the Fedora 18 development cycle, at which point we found
-# that some packages were hard-coding paths.
-%if 0%{?fedora} > 17 || 0%{?rhel} > 6
-%global separate_usr 0
-%else
-%global separate_usr 1
-%endif
-# Systemd landed in Fedora 15, but this package was cut over for Fedora 16.
-%if 0%{?fedora} >= 16 || 0%{?rhel} > 6
-%global WITH_SYSTEMD 1
-%else
-%global WITH_SYSTEMD 0
-%endif
+
 # Set this so that find-lang.sh will recognize the .po files.
 %global gettext_domain mit-krb5
+
 # Guess where the -libs subpackage's docs are going to go.
 %define libsdocdir %{?_pkgdocdir:%(echo %{_pkgdocdir} | sed -e s,krb5,krb5-libs,g)}%{!?_pkgdocdir:%{_docdir}/%{name}-libs-%{version}}
+
 # Figure out where the default ccache lives and how we set it.
-%if 0%{?fedora} > 18 && 0%{?fedora} < 20
-%global compile_default_ccache_name 1
-%global compiled_default_ccache_name DIR:/run/user/%%{uid}/krb5cc
-%endif
-%if 0%{?fedora} >= 20 || 0%{?rhel} > 6
 %global configure_default_ccache_name 1
 %global configured_default_ccache_name KEYRING:persistent:%%{uid}
-%endif
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.13.2
-Release: 12%{?dist}
+Version: 1.14.1
+Release: 26%{?dist}
+
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
 # - The sources below are stored in a lookaside cache. Upload with
@@ -49,10 +22,7 @@ Release: 12%{?dist}
 # remove, otherwise you can't go back or branch from a previous point)
 Source0: krb5-%{version}.tar.gz
 Source1: krb5-%{version}.tar.gz.asc
-# Use a dummy krb5-%{version}-pdf.pax.xz the first time through, then
-# $ pax -wv -x ustar build-pdf/*.pdf | xz -9 >"krb5-%{version}-pdf.pax.xz.new" #
-# after the build phase finishes.
-Source3: krb5-%{version}-pdf.pax.xz
+Source3: krb5-%{version}-pdfs.tar
 Source2: kprop.service
 Source4: kadmin.service
 Source5: krb5kdc.service
@@ -73,7 +43,7 @@ Source37: kadmind.init
 Source38: krb5kdc.init
 Source39: krb5-krb5kdc.conf
 
-BuildRequires: cmake pax xz
+BuildRequires: cmake xz
 # Carry this locally until it's available in a packaged form.
 Source100: nss_wrapper-0.0-20140204195100.git3d58327.tar.xz
 Source101: noport.c
@@ -85,38 +55,41 @@ Patch16: krb5-1.12-buildconf.patch
 Patch23: krb5-1.3.1-dns.patch
 Patch39: krb5-1.12-api.patch
 Patch60: krb5-1.12.1-pam.patch
-Patch63: krb5-1.13-selinux-label.patch
+Patch63: krb5-1.14.1-selinux-label.patch
 Patch71: krb5-1.13-dirsrv-accountlock.patch
 Patch86: krb5-1.9-debuginfo.patch
 Patch105: krb5-kvno-230379.patch
 Patch129: krb5-1.11-run_user_0.patch
 Patch134: krb5-1.11-kpasswdtest.patch
-Patch319: krb5-kadm5clntmit_libsoname_version_downgrade.patch
-
-Patch140: krb5-1.14-Support-KDC_ERR_MORE_PREAUTH_DATA_REQUIRED.patch
-Patch143: krb5-tests_use_libs_from_build.patch
-Patch144: krb5-1.13.3-bindresvport_sa_port_byte_swap_bug_triggering_selinux_avc_denial.patch
-Patch145: krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad.patch
-Patch146: krb5-1.14-resolve_krb5_GSS_creds_if_time_rec_is_requested.patch
-Patch147: krb5-1.14-kadmind_defunct_on_platforms_where_char_is_signed_char.patch
-Patch148: krb5-1.13.3-client_referrals.patch
-Patch149: krb5-1.13.3-client_referrals_test.patch
-Patch150: krb5-CVE-2015-8629.patch
-Patch151: krb5-CVE-2015-8630.patch
-Patch152: krb5-CVE-2015-8631.patch
+Patch139: krb5-kadm5clntmit_libsoname_version_downgrade.patch
+Patch135: krb5-1.14.2-log_file_mode.patch
+Patch136: krb5-acquire_cred_interposer.patch
+Patch137: krb5-1.14.2-skip_unnecessary_mech_inquire_cred.patch
+Patch138: krb5-1.14.3-ksu_root_prompt.patch
+Patch140: krb5-CVE-2016-3119.patch
+Patch141: krb5-1.14.3-fix_otp_as_key.patch
+Patch142: krb5-1.15-hide_deperecated_on_indicate.patch
+Patch143: krb5-1.15-NTLM_SPNEGO.patch
+Patch144: krb5-1.15-fix_t_kprop.patch
+Patch145: krb5-1.15-kprop-kpropd-realm.patch
+Patch146: krb5-1.15-kprop-iprop-default_realm-tests.patch
+Patch147: krb5-1.14.3-krad-recv.patch
+Patch148: krb5-1.15-kprop-debug-argument-order.patch
+Patch149: krb5-1.15-kadmin-kprop-port.patch
+Patch150: krb5-1.15-kadmin-kprop-port-test.patch
+Patch151: krb5-1.14.4-CVE-2016-3120.patch
+Patch152: krb5-1.14.4-SNI-HTTP-Host.patch
+Patch153: krb5-1.14.4-Fix-responder-without-preauth.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
 Group: System Environment/Libraries
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: autoconf, bison, flex, gawk, gettext, pkgconfig, sed
-%if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
 BuildRequires: libcom_err-devel, libedit-devel, libss-devel
-%endif
 BuildRequires: gzip, ncurses-devel
 BuildRequires: python-sphinx, texlive-pdftex
-# The texlive package got a lot more complicated here.
-%if 0%{?fedora} > 17 || 0%{?rhel} > 6
+
 # Taken from \usepackage directives produced by sphinx:
 BuildRequires: tex(babel.sty)
 BuildRequires: tex(bookmark.sty)
@@ -134,25 +107,21 @@ BuildRequires: tex(titlesec.sty)
 BuildRequires: tex(threeparttable.sty)
 BuildRequires: tex(wrapfig.sty)
 BuildRequires: tex(report.cls)
-%else
-BuildRequires: texlive-texmf, texlive-texmf-latex
-%endif
+
 # Typical fonts, and the commands which we need to have present.
 BuildRequires: texlive, texlive-latex, texlive-texmf-fonts
 BuildRequires: /usr/bin/pdflatex /usr/bin/makeindex
 BuildRequires: keyutils, keyutils-libs-devel >= 1.5.8
 BuildRequires: libselinux-devel
 BuildRequires: pam-devel
-%if %{WITH_SYSTEMD}
 BuildRequires: systemd-units
-%endif
 # For the test framework.
 BuildRequires: perl, dejagnu, tcl-devel
 BuildRequires: net-tools, rpcbind
-%if 0%{?fedora} >= 13 || 0%{?rhel} > 6
 BuildRequires: hostname
 BuildRequires: iproute
-%endif
+
+# someday...
 %if 0%{?fedora} >= 9
 BuildRequires: python-pyrad
 %endif
@@ -162,18 +131,9 @@ BuildRequires: yasm
 %endif
 %endif
 
-%if %{WITH_LDAP}
 BuildRequires: openldap-devel
-%endif
-%if %{WITH_OPENSSL} || %{WITH_NSS}
 BuildRequires: openssl-devel >= 0.9.8
-%endif
-%if %{WITH_NSS}
-BuildRequires: nss-devel >= 3.13
-%endif
-%if %{WITH_SYSVERTO}
 BuildRequires: libverto-devel
-%endif
 
 %description
 Kerberos V5 is a trusted-third-party network authentication system,
@@ -184,9 +144,8 @@ practice of sending passwords over the network in unencrypted form.
 Summary: Development files needed to compile Kerberos 5 programs
 Group: Development/Libraries
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-%if 0%{?fedora} >= 12 || 0%{?rhel} >= 6
+Requires: libkadm5%{?_isa} = %{version}-%{release}
 Requires: libcom_err-devel
-%endif
 Requires: keyutils-libs-devel, libselinux-devel
 Requires: libverto-devel
 
@@ -197,13 +156,8 @@ contains the header files and libraries needed for compiling Kerberos
 to install this package.
 
 %package libs
-Summary: The shared libraries used by Kerberos 5
+Summary: The non-admin shared libraries used by Kerberos 5
 Group: System Environment/Libraries
-%if 0%{?rhel} == 6
-# Some of the older libsmbclient builds here incorrectly called
-# krb5_locate_kdc(), which was mistakenly exported in 1.9.
-Conflicts: libsmbclient < 3.5.10-124
-%endif
 Requires: coreutils, gawk, grep, sed
 Requires: keyutils-libs >= 1.5.8
 
@@ -216,33 +170,16 @@ Kerberos, you need to install this package.
 Group: System Environment/Daemons
 Summary: The KDC and related programs for Kerberos 5
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-Requires(post): chkconfig
-%if %{WITH_SYSTEMD}
-Requires(post): systemd-sysv
 Requires(post): systemd-units
 Requires(preun): systemd-units
 Requires(postun): systemd-units
-%else
-Requires(preun): chkconfig
-# portreserve is used by init scripts for kadmind, kpropd, and krb5kdc
-Requires: portreserve
-%endif
-Requires(post): initscripts
-Requires(postun): initscripts
-# we need 'status -l' to work, and that option was added in 8.99
-Requires: initscripts >= 8.99-1
-# used by the triggers
-Requires: chkconfig
 # we drop files in its directory, but we don't want to own that directory
 Requires: logrotate
-Requires(preun): initscripts
 # we specify /usr/share/dict/words as the default dict_file in kdc.conf
 Requires: /usr/share/dict/words
-%if %{WITH_SYSVERTO}
 # for run-time, and for parts of the test suite
 BuildRequires: libverto-module-base
 Requires: libverto-module-base
-%endif
 %ifarch x86_64
 Obsoletes: krb5-server-1.11.3-49.el7.i686
 %endif
@@ -252,6 +189,7 @@ Obsoletes: krb5-server-1.11.3-49.el7.ppc
 %ifarch s390x
 Obsoletes: krb5-server-1.11.3-49.el7.s390
 %endif
+Requires: libkadm5%{?_isa} = %{version}-%{release}
 
 %description server
 Kerberos is a network authentication system. The krb5-server package
@@ -265,6 +203,7 @@ Group: System Environment/Daemons
 Summary: The LDAP storage plugin for the Kerberos 5 KDC
 Requires: %{name}-server%{?_isa} = %{version}-%{release}
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+Requires: libkadm5%{?_isa} = %{version}-%{release}
 %ifarch x86_64
 Obsoletes: krb5-server-ldap-1.11.3-49.el7.i686
 %endif
@@ -286,6 +225,7 @@ realm, you need to install this package.
 Summary: Kerberos 5 programs for use on workstations
 Group: System Environment/Base
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+Requires: libkadm5%{?_isa} = %{version}-%{release}
 # mktemp is used by krb5-send-pr
 Requires: coreutils
 
@@ -295,28 +235,28 @@ package contains the basic Kerberos programs (kinit, klist, kdestroy,
 kpasswd). If your network uses Kerberos, this package should be
 installed on every workstation.
 
-%if 0%{?fedora} >= 17 || 0%{?rhel} > 6
 %package pkinit
-%else
-%package pkinit-openssl
-%endif
 Summary: The PKINIT module for Kerberos 5
 Group: System Environment/Libraries
 Requires: %{name}-libs%{?_isa} = %{version}-%{release}
-%if 0%{?fedora} >= 17 || 0%{?rhel} >= 6
 Obsoletes: krb5-pkinit-openssl < %{version}-%{release}
 Provides: krb5-pkinit-openssl = %{version}-%{release}
-%endif
 
-%if 0%{?fedora} >= 17 || 0%{?rhel} > 6
 %description pkinit
-%else
-%description pkinit-openssl
-%endif
 Kerberos is a network authentication system. The krb5-pkinit
 package contains the PKINIT plugin, which allows clients
 to obtain initial credentials from a KDC using a private key and a
 certificate.
+
+%package -n libkadm5
+Summary: Kerberos 5 Administrative libraries
+Group: System Environment/Base
+Requires: %{name}-libs%{?_isa} = %{version}-%{release}
+
+%description -n libkadm5
+Kerberos is a network authentication system. The libkadm5 package
+contains the libkadm5clnt and libkadm5serv shared objects, for use
+ONLY by kerberos itself. Do not depend on this package.
 
 %prep
 %setup -q -a 3 -a 100 -a 102
@@ -342,22 +282,28 @@ chmod u+x src/util/paste-kdcproxy.py
 %patch129 -p1 -b .run_user_0
 
 %patch134 -p1 -b .kpasswdtest
+%patch139 -p1 -b .kadm5clntmit_libsoname_version_downgrade
+%patch135 -p1 -b .log_file_mode
+%patch136 -p1 -b .acquire_cred_interposer
+%patch137 -p1 -b .skip_unnecessary_mech_inquire_cred
+%patch138 -p1 -b .ksu_root_prompt
+%patch140 -p1 -b .CVE-2016-3119
+%patch141 -p1 -b .fix_otp_as_key
+%patch142 -p1 -b .hide_deperecated_on_indicate
+%patch143 -p1 -b .NTLM_SPNEGO
 
-%patch319 -p1 -b .krb5-kadm5clntmit_libsoname_version_downgrade
+%patch144 -p1 -b .fix_t_kprop
+%patch145 -p1 -b .kprop-kpropd-realm
+%patch146 -p1 -b .kprop-iprop-default_realm-tests
 
-%patch140 -p1 -b .krb5-1.14-support-kdc_err_more_preauth_data_required
-%patch143 -p1 -b .krb5-tests_use_libs_from_build
-%patch144 -p1 -b .krb5-1.13.3-bindresvport_sa_port_byte_swap_bug_triggering_selinux_avc_denial
-%patch145 -p1 -b .krb5-1.13.3-do_not_allow_stream_socket_retries_in_libkrad
-%patch146 -p1 -b .krb5-1.14-resolve_krb5_gss_creds_if_time_rec_is_requested
-%patch147 -p1 -b .krb5-1.14-kadmind_defunct_on_platforms_where_char_is_signed_char
+%patch147 -p1 -b .krad-recv
 
-%patch148 -p1 -b .krb5-1.13.3-client_referrals
-%patch149 -p1 -b .krb5-1.13.3-client_referrals_test
-
-%patch150 -p1 -b .CVE-2015-8629
-%patch151 -p1 -b .CVE-2015-8630
-%patch152 -p1 -b .CVE-2015-8631
+%patch148 -p1 -b .kprop-debug-argument-order
+%patch149 -p1 -b .kadmin-kprop-port
+%patch150 -p1 -b .kadmin-kprop-port-test
+%patch151 -p1 -b .CVE-2016-3120
+%patch152 -p1 -b .SNI-HTTP-Host
+%patch153 -p1 -b .Fix-responder-without-preauth
 
 # Take the execute bit off of documentation.
 chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
@@ -409,10 +355,7 @@ sed -i -e s,7778,`expr "$PORT" + 1`,g $cfg
 # Go ahead and supply tcl info, because configure doesn't know how to find it.
 source %{_libdir}/tclConfig.sh
 pushd src
-# Keep the old default if the package is built against older releases.
-%if 0%{?compile_default_ccache_name}
-DEFCCNAME=%{compiled_default_ccache_name}; export DEFCCNAME
-%endif
+
 # Set this so that configure will have a value even if the current version of
 # autoconf doesn't set one.
 runstatedir=%{_localstatedir}/run; export runstatedir
@@ -438,30 +381,14 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
 	--with-netlib=-lresolv \
 	--with-tcl \
 	--enable-dns-for-realm \
-%if %{WITH_LDAP}
 	--with-ldap \
 %if %{WITH_DIRSRV}
 	--with-dirsrv-account-locking \
 %endif
-%endif
-%if %{WITH_OPENSSL} || %{WITH_NSS}
 	--enable-pkinit \
-%else
-	--disable-pkinit \
-%endif
-%if %{WITH_OPENSSL}
 	--with-pkinit-crypto-impl=openssl \
 	--with-tls-impl=openssl \
-%endif
-%if %{WITH_NSS}
-	--with-crypto-impl=nss \
-	--without-tls-impl \
-%endif
-%if %{WITH_SYSVERTO}
 	--with-system-verto \
-%else
-	--without-system-verto \
-%endif
 	--with-pam \
 	--with-selinux
 # Now build it.
@@ -487,9 +414,8 @@ sphinx-build -a -b latex -t pathsubs doc build-pdf
 for pdf in admin appdev basic build plugindev user ; do
 	test -s build-pdf/$pdf.pdf || make -C build-pdf
 done
-# new krb5-%{version}-pdf.pax.xz, see above
-pax -wv -x ustar build-pdf/*.pdf | xz -9 >"krb5-%{version}-pdf.pax.xz.new"
-# false
+# new krb5-%{version}-pdf
+tar -cf "krb5-%{version}-pdfs.tar.new" build-pdf/*.pdf
 
 # Build the test wrappers.
 pushd nss_wrapper/build
@@ -546,6 +472,9 @@ mkdir -p $RPM_BUILD_ROOT%{_var}/kerberos/krb5/user
 mkdir -p $RPM_BUILD_ROOT/etc
 install -pm 644 %{SOURCE6} $RPM_BUILD_ROOT/etc/krb5.conf
 
+# Default include on this directory
+mkdir -p $RPM_BUILD_ROOT/etc/krb5.conf.d
+
 # Parent of configuration file for list of loadable GSS mechs ("mechs").  This
 # location is not relative to sysconfdir, but is hard-coded in g_initialize.c.
 mkdir -m 755 -p $RPM_BUILD_ROOT/etc/gss
@@ -566,7 +495,6 @@ grep default_ccache_name $RPM_BUILD_ROOT/etc/krb5.conf
 %endif
 
 # Server init scripts (krb5kdc,kadmind,kpropd) and their sysconfig files.
-%if %{WITH_SYSTEMD}
 mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 for unit in \
 	%{SOURCE5}\
@@ -586,28 +514,6 @@ done
 mkdir -p $RPM_BUILD_ROOT/%{_tmpfilesdir}
 install -pm 644 %{SOURCE39} $RPM_BUILD_ROOT/%{_tmpfilesdir}/
 mkdir -p $RPM_BUILD_ROOT/%{_localstatedir}/run/krb5kdc
-%else
-mkdir -p $RPM_BUILD_ROOT/etc/rc.d/init.d
-for init in \
-	%{SOURCE36}\
-	%{SOURCE37} \
-	%{SOURCE38} ; do
-	# In the past, the init script was supposed to be named after the
-	# service that the started daemon provided.  Changing their names
-	# is an upgrade-time problem I'm in no hurry to deal with.
-	service=`basename ${init} .init`
-	install -pm 755 ${init} \
-	$RPM_BUILD_ROOT/etc/rc.d/init.d/${service%d}
-done
-# portreserve configuration files.
-mkdir -p $RPM_BUILD_ROOT/etc/portreserve
-for portreserve in \
-	%{SOURCE31} \
-	%{SOURCE32} ; do
-	install -pm 644 ${portreserve} \
-	$RPM_BUILD_ROOT/etc/portreserve/`basename ${portreserve} .portreserve`
-done
-%endif
 
 mkdir -p $RPM_BUILD_ROOT/etc/sysconfig
 for sysconfig in \
@@ -657,23 +563,6 @@ if [[ "$(< $RPM_BUILD_ROOT%{_bindir}/krb5-config )" == *redhat-hardened-ld* ]] ;
        exit 1
 fi
 
-%if %{separate_usr}
-# Move specific libraries from %%{_libdir} to /%%{_lib}, and fixup the symlinks.
-touch $RPM_BUILD_ROOT/rootfile
-rellibdir=..
-while ! test -r $RPM_BUILD_ROOT/%{_libdir}/${rellibdir}/rootfile ; do
-	rellibdir=../${rellibdir}
-done
-rm -f -- $RPM_BUILD_ROOT/rootfile
-mkdir -p $RPM_BUILD_ROOT/%{_lib}
-for library in libgssapi_krb5 libgssrpc libk5crypto libkrb5 libkrb5support ; do
-	mv $RPM_BUILD_ROOT/%{_libdir}/${library}.so.* $RPM_BUILD_ROOT/%{_lib}/
-	pushd $RPM_BUILD_ROOT/%{_libdir}
-	ln -fs ${rellibdir}/%{_lib}/${library}.so.*.* ${library}.so
-	popd
-done
-%endif
-
 # Install processed man pages.
 for section in 1 5 8 ; do
 	install -m 644 build-man/*.${section} \
@@ -683,6 +572,14 @@ done
 # This script just tells you to send bug reports to krb5-bugs@mit.edu, but
 # since we don't have a man page for it, just drop it.
 rm -- $RPM_BUILD_ROOT/%{_sbindir}/krb5-send-pr
+
+# These files are already packaged elsewhere
+rm -f -- "$RPM_BUILD_ROOT/%{_docdir}/krb5-libs/examples/kdc.conf"
+rm -f -- "$RPM_BUILD_ROOT/%{_docdir}/krb5-libs/examples/krb5.conf"
+rm -f -- "$RPM_BUILD_ROOT/%{_docdir}/krb5-libs/examples/services.append"
+
+# This is only needed for tests
+rm -- "$RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/preauth/test.so"
 
 %find_lang %{gettext_domain}
 
@@ -744,78 +641,33 @@ fi
 %postun server-ldap -p /sbin/ldconfig
 
 %post server
-# Remove the init script for older servers.
-[ -x /etc/rc.d/init.d/krb5server ] && /sbin/chkconfig --del krb5server
-%if %{WITH_SYSTEMD}
-if [ $1 -eq 1 ] ; then
-    # Initial installation
-    /bin/systemctl daemon-reload >/dev/null 2>&1 || :
-fi
-%else
-# Install the new ones.
-/sbin/chkconfig --add krb5kdc
-/sbin/chkconfig --add kadmin
-/sbin/chkconfig --add kprop
-%endif
+# assert sanity.  A cleaner solution probably exists but it is opaque.
+/bin/systemctl daemon-reload
 exit 0
 
 %preun server
 if [ "$1" -eq "0" ] ; then
-%if %{WITH_SYSTEMD}
 	/bin/systemctl --no-reload disable krb5kdc.service > /dev/null 2>&1 || :
 	/bin/systemctl --no-reload disable kadmin.service > /dev/null 2>&1 || :
 	/bin/systemctl --no-reload disable kprop.service > /dev/null 2>&1 || :
 	/bin/systemctl stop krb5kdc.service > /dev/null 2>&1 || :
 	/bin/systemctl stop kadmin.service > /dev/null 2>&1 || :
 	/bin/systemctl stop kprop.service > /dev/null 2>&1 || :
-%else
-	/sbin/chkconfig --del krb5kdc
-	/sbin/chkconfig --del kadmin
-	/sbin/chkconfig --del kprop
-	/sbin/service krb5kdc stop > /dev/null 2>&1 || :
-	/sbin/service kadmin stop > /dev/null 2>&1 || :
-	/sbin/service kprop stop > /dev/null 2>&1 || :
-%endif
 fi
 exit 0
 
 %postun server
-%if %{WITH_SYSTEMD}
 /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 if [ "$1" -ge 1 ] ; then
 	/bin/systemctl try-restart krb5kdc.service >/dev/null 2>&1 || :
 	/bin/systemctl try-restart kadmin.service >/dev/null 2>&1 || :
 	/bin/systemctl try-restart kprop.service >/dev/null 2>&1 || :
 fi
-%else
-if [ "$1" -ge 1 ] ; then
-	/sbin/service krb5kdc condrestart > /dev/null 2>&1 || :
-	/sbin/service kadmin condrestart > /dev/null 2>&1 || :
-	/sbin/service kprop condrestart > /dev/null 2>&1 || :
-fi
-%endif
 exit 0
 
-%if %{WITH_SYSTEMD}
-%triggerun server -- krb5-server < 1.9.1-13
-# Save the current service runlevel info
-# User must manually run
-#  systemd-sysv-convert --apply krb5kdc
-#  systemd-sysv-convert --apply kadmin
-#  systemd-sysv-convert --apply kprop
-# to migrate them to systemd targets
-/usr/bin/systemd-sysv-convert --save krb5kdc >/dev/null 2>&1 ||:
-/usr/bin/systemd-sysv-convert --save kadmin >/dev/null 2>&1 ||:
-/usr/bin/systemd-sysv-convert --save kprop >/dev/null 2>&1 ||:
+%post -n libkadm5 -p /sbin/ldconfig
 
-# Run these because the SysV package being removed won't do them
-/sbin/chkconfig --del krb5kdc >/dev/null 2>&1 || :
-/sbin/chkconfig --del kadmin >/dev/null 2>&1 || :
-/sbin/chkconfig --del kprop >/dev/null 2>&1 || :
-/bin/systemctl try-restart krb5kdc.service >/dev/null 2>&1 || :
-/bin/systemctl try-restart kadmin.service >/dev/null 2>&1 || :
-/bin/systemctl try-restart kprop.service >/dev/null 2>&1 || :
-%endif
+%postun -n libkadm5 -p /sbin/ldconfig
 
 %files workstation
 %defattr(-,root,root,-)
@@ -855,19 +707,11 @@ exit 0
 %defattr(-,root,root,-)
 %docdir %{_mandir}
 %doc build-pdf/admin.pdf build-pdf/build.pdf
-%if %{WITH_SYSTEMD}
 %{_unitdir}/krb5kdc.service
 %{_unitdir}/kadmin.service
 %{_unitdir}/kprop.service
 %{_tmpfilesdir}/krb5-krb5kdc.conf
 %dir %{_localstatedir}/run/krb5kdc
-%else
-/etc/rc.d/init.d/krb5kdc
-/etc/rc.d/init.d/kadmin
-/etc/rc.d/init.d/kprop
-%config(noreplace) /etc/portreserve/kerberos-adm
-%config(noreplace) /etc/portreserve/krb5_prop
-%endif
 %config(noreplace) /etc/sysconfig/krb5kdc
 %config(noreplace) /etc/sysconfig/kadmin
 %config(noreplace) /etc/logrotate.d/krb5kdc
@@ -884,6 +728,7 @@ exit 0
 %dir %{_libdir}/krb5/plugins/preauth
 %dir %{_libdir}/krb5/plugins/authdata
 %{_libdir}/krb5/plugins/preauth/otp.so
+%{_libdir}/krb5/plugins/kdb/db2.so
 
 # KDC binaries and configuration.
 %{_mandir}/man5/kadm5.acl.5*
@@ -912,7 +757,6 @@ exit 0
 %{_sbindir}/sserver
 %{_mandir}/man8/sserver.8*
 
-%if %{WITH_LDAP}
 %files server-ldap
 %defattr(-,root,root,-)
 %docdir %{_mandir}
@@ -927,7 +771,6 @@ exit 0
 %{_libdir}/libkdb_ldap.so.*
 %{_mandir}/man8/kdb5_ldap_util.8.gz
 %{_sbindir}/kdb5_ldap_util
-%endif
 
 %files libs -f %{gettext_domain}.lang
 %defattr(-,root,root,-)
@@ -938,55 +781,29 @@ exit 0
 # These are hard-coded, not-dependent-on-the-configure-script paths.
 %dir /etc/gss
 %dir /etc/gss/mech.d
-%verify(not md5 size mtime) %config(noreplace) /etc/krb5.conf
+%dir /etc/krb5.conf.d
+%config(noreplace) /etc/krb5.conf
 /%{_mandir}/man5/.k5identity.5*
 /%{_mandir}/man5/.k5login.5*
 /%{_mandir}/man5/k5identity.5*
 /%{_mandir}/man5/k5login.5*
 /%{_mandir}/man5/krb5.conf.5*
-%if %{separate_usr}
-/%{_lib}/libgssapi_krb5.so.*
-/%{_lib}/libgssrpc.so.*
-/%{_lib}/libk5crypto.so.*
-%else
 %{_libdir}/libgssapi_krb5.so.*
 %{_libdir}/libgssrpc.so.*
 %{_libdir}/libk5crypto.so.*
-%endif
-%{_libdir}/libkadm5clnt_mit.so.*
-%{_libdir}/libkadm5srv_mit.so.*
 %{_libdir}/libkdb5.so.*
 %{_libdir}/libkrad.so.*
-%if %{separate_usr}
-/%{_lib}/libkrb5.so.*
-/%{_lib}/libkrb5support.so.*
-%else
 %{_libdir}/libkrb5.so.*
 %{_libdir}/libkrb5support.so.*
-%endif
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
 %dir %{_libdir}/krb5/plugins/*
 %{_libdir}/krb5/plugins/tls/k5tls.so
-%{_libdir}/krb5/plugins/kdb/db2.so
 %dir %{_var}/kerberos
 %dir %{_var}/kerberos/krb5
 %dir %{_var}/kerberos/krb5/user
-%if ! %{WITH_SYSVERTO}
-%{_libdir}/libverto-k5ev.so
-%{_libdir}/libverto-k5ev.so.*
-# These really shouldn't be here, but until we have a system copy of libverto,
-# don't force people who are using libverto to install the KDC just to get the
-# shared library.  Not that there are any development headers, but anyway.
-%{_libdir}/libverto.so
-%{_libdir}/libverto.so.*
-%endif
 
-%if 0%{?fedora} >= 17 || 0%{?rhel} > 6
 %files pkinit
-%else
-%files pkinit-openssl
-%endif
 %defattr(-,root,root,-)
 %dir %{_libdir}/krb5
 %dir %{_libdir}/krb5/plugins
@@ -1003,10 +820,6 @@ exit 0
 %{_libdir}/libgssapi_krb5.so
 %{_libdir}/libgssrpc.so
 %{_libdir}/libk5crypto.so
-%{_libdir}/libkadm5clnt.so
-%{_libdir}/libkadm5clnt_mit.so
-%{_libdir}/libkadm5srv.so
-%{_libdir}/libkadm5srv_mit.so
 %{_libdir}/libkdb5.so
 %{_libdir}/libkrad.so
 %{_libdir}/libkrb5.so
@@ -1030,12 +843,136 @@ exit 0
 %{_sbindir}/gss-server
 %{_sbindir}/uuserver
 
+%files -n libkadm5
+%defattr(-,root,root,-)
+%{_libdir}/libkadm5clnt.so
+%{_libdir}/libkadm5clnt_mit.so
+%{_libdir}/libkadm5srv.so
+%{_libdir}/libkadm5srv_mit.so
+%{_libdir}/libkadm5clnt_mit.so.*
+%{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Aug 17 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-26
+- Use responder in non-preauth AS reqs
+- Resolves: #1363690
+
+* Wed Aug 17 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-25
+- Fix bad debug_log() call in selinux handling
+- Resolves: #1292153
+
+* Wed Aug 10 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-24
+- Fix KKDCPP with TLS SNI by always presenting "Host:" header
+- Resolves: #1364993
+
+* Fri Aug 05 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-23
+- Add dependency on libkadm5 to krb5-devel
+- Resolves: #1347403
+
+* Fri Jul 29 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-22
+- Builders have new version of mock; adapt.
+- Resolves: #1290239
+
+* Fri Jul 29 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-21
+- Fix CVE-2016-3120
+- Resolves: #1361504
+
+* Wed Jul 20 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-20
+- Make version dependencies on libkadm5 more explicit to appease rpmdiff
+- Resolves: #1347403
+
+* Wed Jul 20 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-19
+- Add in upstream version of kprop port and tests
+- Resolves: #1292795
+
+* Wed Jun 29 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-18
+- Fix incorrect recv() size calculation in libkrad
+- Resolves: #1349042
+
+* Wed Jun 15 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-17
+- Separate out the kadm5 libs
+- Resolves: #1347403
+
+* Mon Jun 13 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-16
+- Fix kprop/iprop handling of default realm
+- Fix t_kprop.py
+- Resolves: #1290561
+- Resolves: #1302967
+- Resolves: #1292795
+
+* Thu Jun 02 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-15
+- Fix SPNEGO with NTLM to conform to MS-SPNG section 3.3.5.1
+- Resolves: #1341726
+
+* Sat May 28 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-14
+- Do not indicate depricated mechanisms when requested
+- Resolves: #1293908
+
+* Fri May 27 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-13
+- Fix OTP module incorrectly overwriting as_key
+- Resolves: #1340304
+
+* Wed May 25 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-12
+- Fix CVE-2016-3119 (LDAP NULL dereference)
+- Resolves: #1339562
+
+* Thu Apr 28 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-11
+- Make ksu not ask for password without -n
+- Resolves: #1247261
+
+* Wed Apr 20 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-10
+- Frob kadm5 soname version so that the rebase does not break things
+- Resolves: #1292153
+
+* Tue Apr 19 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-9
+- Revamp selinux patch to not leak memory
+- Resolves: #1313457
+
+* Mon Apr 11 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-8
+- Add snippet support in /etc/krb5.conf.d
+- Resolves: #1146945
+
+* Fri Apr 08 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-7
+- Skip unnecessary mech calls in gss_inquire_cred
+- Resolves: #1314493
+
+* Thu Apr 07 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-6
+- Fix impersonate_name to work with interposers
+- Resolves: #1284987
+
+* Thu Apr 07 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-5
+- Fix change tracking of krb5.conf
+- Resolves: #1208243
+
+* Tue Apr 05 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-4
+- Ensure log files are not world-readable
+- Resolves: #1256735
+
+* Wed Mar 30 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-3
+- Clean up initscript handling in spec file
+- Resolves: #1283902
+- Resolves: #1183058
+
+* Wed Mar 30 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-2
+- Backport spec file changes from Fedora
+- Resolves: #1290239
+
+* Thu Mar 10 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-1
+- Rebase to new upstream version 1.14.1
+- Remove pax logic
+- Resolves: #1292153
+- Resolves: #1135427
+- Resolves: #1265509
+- Resolves: #1265510
+- Resolves: #1296241
+
 * Fri Feb 12 2016 Robbie Harwood <rharwood@redhat.com> - 1.13.2-12
-- Fix CVE-2015-8631, CVE-2015-8630, and CVE-2015-8629
 - Remove obsolete trigger to enable building of package
-- Resolves: #1306969
+- Resolves: #1306970
+
+* Fri Feb 12 2016 Robbie Harwood <rharwood@redhat.com> - 1.13.2-11
+- Fix CVE-2015-8631, CVE-2015-8630, and CVE-2015-8629
+- Resolves: #1306970
 
 * Fri Sep 04 2015 Robbie Harwood <rharwood@redhat.com> 1.13.2-9
 - Add patch and test case for "KDC does not return proper
