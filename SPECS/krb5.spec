@@ -13,7 +13,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.14.1
-Release: 26%{?dist}
+Release: 27%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -80,6 +80,7 @@ Patch150: krb5-1.15-kadmin-kprop-port-test.patch
 Patch151: krb5-1.14.4-CVE-2016-3120.patch
 Patch152: krb5-1.14.4-SNI-HTTP-Host.patch
 Patch153: krb5-1.14.4-Fix-responder-without-preauth.patch
+Patch154: krb5-1.15-krad-eof.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -304,6 +305,7 @@ chmod u+x src/util/paste-kdcproxy.py
 %patch151 -p1 -b .CVE-2016-3120
 %patch152 -p1 -b .SNI-HTTP-Host
 %patch153 -p1 -b .Fix-responder-without-preauth
+%patch154 -p1 -b .krad-eof
 
 # Take the execute bit off of documentation.
 chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
@@ -853,6 +855,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Nov 02 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-27
+- Properly handle EOF on libkrad sockets
+- Resolves: #1382449
+
 * Wed Aug 17 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-26
 - Use responder in non-preauth AS reqs
 - Resolves: #1363690
