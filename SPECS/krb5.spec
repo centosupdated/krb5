@@ -12,8 +12,8 @@
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.14.1
-Release: 27%{?dist}
+Version: 1.15.1
+Release: 8%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -33,6 +33,7 @@ Source10: kdc.conf
 Source11: kadm5.acl
 Source19: krb5kdc.sysconfig
 Source20: kadmin.sysconfig
+Source21: kprop.sysconfig
 Source29: ksu.pamd
 Source31: kerberos-adm.portreserve
 Source32: krb5_prop.portreserve
@@ -49,38 +50,25 @@ Source100: nss_wrapper-0.0-20140204195100.git3d58327.tar.xz
 Source101: noport.c
 Source102: socket_wrapper-0.0-20140204194748.gitf3b2ece.tar.xz
 
-Patch6: krb5-1.12-ksu-path.patch
-Patch12: krb5-1.12-ktany.patch
-Patch16: krb5-1.12-buildconf.patch
-Patch23: krb5-1.3.1-dns.patch
-Patch39: krb5-1.12-api.patch
-Patch60: krb5-1.12.1-pam.patch
-Patch63: krb5-1.14.1-selinux-label.patch
-Patch71: krb5-1.13-dirsrv-accountlock.patch
-Patch86: krb5-1.9-debuginfo.patch
-Patch105: krb5-kvno-230379.patch
-Patch129: krb5-1.11-run_user_0.patch
-Patch134: krb5-1.11-kpasswdtest.patch
-Patch139: krb5-kadm5clntmit_libsoname_version_downgrade.patch
-Patch135: krb5-1.14.2-log_file_mode.patch
-Patch136: krb5-acquire_cred_interposer.patch
-Patch137: krb5-1.14.2-skip_unnecessary_mech_inquire_cred.patch
-Patch138: krb5-1.14.3-ksu_root_prompt.patch
-Patch140: krb5-CVE-2016-3119.patch
-Patch141: krb5-1.14.3-fix_otp_as_key.patch
-Patch142: krb5-1.15-hide_deperecated_on_indicate.patch
-Patch143: krb5-1.15-NTLM_SPNEGO.patch
-Patch144: krb5-1.15-fix_t_kprop.patch
-Patch145: krb5-1.15-kprop-kpropd-realm.patch
-Patch146: krb5-1.15-kprop-iprop-default_realm-tests.patch
-Patch147: krb5-1.14.3-krad-recv.patch
-Patch148: krb5-1.15-kprop-debug-argument-order.patch
-Patch149: krb5-1.15-kadmin-kprop-port.patch
-Patch150: krb5-1.15-kadmin-kprop-port-test.patch
-Patch151: krb5-1.14.4-CVE-2016-3120.patch
-Patch152: krb5-1.14.4-SNI-HTTP-Host.patch
-Patch153: krb5-1.14.4-Fix-responder-without-preauth.patch
-Patch154: krb5-1.15-krad-eof.patch
+Patch136: krb5-1.12.1-pam.patch
+Patch137: krb5-1.15-beta1-selinux-label.patch
+Patch138: krb5-1.12-ksu-path.patch
+Patch139: krb5-1.12-ktany.patch
+Patch140: krb5-1.15-beta1-buildconf.patch
+Patch141: krb5-1.3.1-dns.patch
+Patch142: krb5-1.12-api.patch
+Patch143: krb5-1.13-dirsrv-accountlock.patch
+Patch144: krb5-1.9-debuginfo.patch
+Patch145: krb5-kvno-230379.patch
+Patch146: krb5-1.11-run_user_0.patch
+Patch147: krb5-1.11-kpasswdtest.patch
+Patch148: Improve-PKINIT-UPN-SAN-matching.patch
+Patch149: Deindent-crypto_retrieve_X509_sans.patch
+Patch151: krb5-kadm5clntmit_libsoname_version_downgrade.patch
+Patch152: Add-certauth-pluggable-interface.patch
+Patch153: Correct-error-handling-bug-in-prior-commit.patch
+Patch154: Add-the-client_name-kdcpreauth-callback.patch
+Patch155: Use-the-canonical-client-principal-name-for-OTP.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -260,55 +248,34 @@ contains the libkadm5clnt and libkadm5serv shared objects, for use
 ONLY by kerberos itself. Do not depend on this package.
 
 %prep
+# Apply run_user_0 when the hard-wired or configured default location is
+# DIR:/run/user/%%{uid}/krb5cc.
 %setup -q -a 3 -a 100 -a 102
+%patch136 -p1 -b .krb5-1.12.1-pam
+%patch137 -p1 -b .krb5-1.15-beta1-selinux-label
+%patch138 -p1 -b .krb5-1.12-ksu-path
+%patch139 -p1 -b .krb5-1.12-ktany
+%patch140 -p1 -b .krb5-1.15-beta1-buildconf
+%patch141 -p1 -b .krb5-1.3.1-dns
+%patch142 -p1 -b .krb5-1.12-api
+%patch143 -p1 -b .krb5-1.13-dirsrv-accountlock
+%patch144 -p1 -b .krb5-1.9-debuginfo
+%patch145 -p1 -b .krb5-kvno-230379
+%patch146 -p1 -b .krb5-1.11-run_user_0
+%patch147 -p1 -b .krb5-1.11-kpasswdtest
+%patch148 -p1 -b .Improve-PKINIT-UPN-SAN-matching
+%patch149 -p1 -b .Deindent-crypto_retrieve_X509_sans
+%patch151 -p1 -b .krb5-kadm5clntmit_libsoname_version_downgrade
+%patch152 -p1 -b .Add-certauth-pluggable-interface
+%patch153 -p1 -b .Correct-error-handling-bug-in-prior-commit
+%patch154 -p1 -b .Add-the-client_name-kdcpreauth-callback
+%patch155 -p1 -b .Use-the-canonical-client-principal-name-for-OTP
+
 ln NOTICE LICENSE
 
 chmod u+x src/util/paste-kdcproxy.py
-
-%patch60 -p1 -b .pam
-
-%patch63 -p1 -b .selinux-label
-
-%patch6  -p1 -b .ksu-path
-%patch12 -p1 -b .ktany
-%patch16 -p1 -b .buildconf %{?_rawbuild}
-%patch23 -p1 -b .dns %{?_rawbuild}
-%patch39 -p1 -b .api
-%patch71 -p1 -b .dirsrv-accountlock %{?_rawbuild}
-%patch86 -p0 -b .debuginfo
-%patch105 -p1 -b .kvno
-
-# Apply when the hard-wired or configured default location is
-# DIR:/run/user/%%{uid}/krb5cc.
-%patch129 -p1 -b .run_user_0
-
-%patch134 -p1 -b .kpasswdtest
-%patch139 -p1 -b .kadm5clntmit_libsoname_version_downgrade
-%patch135 -p1 -b .log_file_mode
-%patch136 -p1 -b .acquire_cred_interposer
-%patch137 -p1 -b .skip_unnecessary_mech_inquire_cred
-%patch138 -p1 -b .ksu_root_prompt
-%patch140 -p1 -b .CVE-2016-3119
-%patch141 -p1 -b .fix_otp_as_key
-%patch142 -p1 -b .hide_deperecated_on_indicate
-%patch143 -p1 -b .NTLM_SPNEGO
-
-%patch144 -p1 -b .fix_t_kprop
-%patch145 -p1 -b .kprop-kpropd-realm
-%patch146 -p1 -b .kprop-iprop-default_realm-tests
-
-%patch147 -p1 -b .krad-recv
-
-%patch148 -p1 -b .kprop-debug-argument-order
-%patch149 -p1 -b .kadmin-kprop-port
-%patch150 -p1 -b .kadmin-kprop-port-test
-%patch151 -p1 -b .CVE-2016-3120
-%patch152 -p1 -b .SNI-HTTP-Host
-%patch153 -p1 -b .Fix-responder-without-preauth
-%patch154 -p1 -b .krad-eof
-
 # Take the execute bit off of documentation.
-chmod -x doc/krb5-protocol/*.txt doc/ccapi/*.html
+chmod -x doc/ccapi/*.html
 
 # Generate an FDS-compatible LDIF file.
 inldif=src/plugins/kdb/ldap/libkdb_ldap/kerberos.ldif
@@ -323,9 +290,7 @@ touch -r $inldif 60kerberos.ldif
 
 # Rebuild the configure scripts.
 pushd src
-#autoheader
-#autoconf
-./util/reconf --verbose
+autoreconf -fiv
 popd
 
 # Create build spaces for the test wrappers.
@@ -392,7 +357,8 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
 	--with-tls-impl=openssl \
 	--with-system-verto \
 	--with-pam \
-	--with-selinux
+	--with-selinux \
+        --with-prng-alg=os
 # Now build it.
 make
 popd
@@ -520,7 +486,8 @@ mkdir -p $RPM_BUILD_ROOT/%{_localstatedir}/run/krb5kdc
 mkdir -p $RPM_BUILD_ROOT/etc/sysconfig
 for sysconfig in \
 	%{SOURCE19}\
-	%{SOURCE20} ; do
+	%{SOURCE20}\
+	%{SOURCE21} ; do
 	install -pm 644 ${sysconfig} \
 	$RPM_BUILD_ROOT/etc/sysconfig/`basename ${sysconfig} .sysconfig`
 done
@@ -716,6 +683,7 @@ exit 0
 %dir %{_localstatedir}/run/krb5kdc
 %config(noreplace) /etc/sysconfig/krb5kdc
 %config(noreplace) /etc/sysconfig/kadmin
+%config(noreplace) /etc/sysconfig/kprop
 %config(noreplace) /etc/logrotate.d/krb5kdc
 %config(noreplace) /etc/logrotate.d/kadmind
 
@@ -752,8 +720,8 @@ exit 0
 %{_sbindir}/krb5kdc
 %{_mandir}/man8/krb5kdc.8*
 
-# This is here for people who want to test their server, and also
-# included in devel package for similar reasons.
+# This is here for people who want to test their server.  It was formerly also
+# in -devel.
 %{_bindir}/sclient
 %{_mandir}/man1/sclient.1*
 %{_sbindir}/sserver
@@ -815,8 +783,6 @@ exit 0
 %files devel
 %defattr(-,root,root,-)
 %docdir %{_mandir}
-%doc doc/krb5-protocol
-%doc build-pdf/appdev.pdf build-pdf/plugindev.pdf
 
 %{_includedir}/*
 %{_libdir}/libgssapi_krb5.so
@@ -829,11 +795,7 @@ exit 0
 %{_libdir}/pkgconfig/*
 
 %{_bindir}/krb5-config
-%{_bindir}/sclient
 %{_mandir}/man1/krb5-config.1*
-%{_mandir}/man1/sclient.1*
-%{_mandir}/man8/sserver.8*
-%{_sbindir}/sserver
 
 # Protocol test clients.
 %{_bindir}/sim_client
@@ -855,6 +817,52 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Fri Apr 28 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-8
+- Add kprop.service argument file
+- Resolves: #1389073
+
+* Fri Apr 07 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-7
+- Fix enterprise principal forwarding
+- Resolves: #1378440
+
+* Thu Apr 06 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-6
+- Fix bug in certauth backport
+- Resolves: #1428484
+
+* Wed Mar 22 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-5
+- rubygem-rkerberos still needs us to lie about soname
+- Resolves: #1389073
+
+* Wed Mar 22 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-4
+- Backport certauth plugin and related pkinit changes
+- Note: related changes cannot be tested because RHEL does not allow
+  binary git diffs
+- Resolves: #1428484
+
+* Tue Mar 07 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-3
+- Remove duplication between subpackages
+- Resolves: #1254640
+
+* Mon Mar 06 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-2
+- Add back deleted sources
+- Resolves: #1389073
+
+* Mon Mar 06 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-1
+- Bump to krb5-1.15.1 (very small change)
+- Apply some sanity to our patches and ordering
+- Resolves: #1389073
+
+* Mon Jan 23 2017 Robbie Harwood <rharwood@redhat.com> - 1.15-2
+- Reinstate e_data free method; bumps KDB to 6.1
+- Resolves: #1389073
+
+* Wed Jan 04 2017 Robbie Harwood <rharwood@redhat.com> - 1.15-1
+- Rebase to 1.15-final
+- Resolves: #1389073
+- Resolves: #1367169
+- Resolves: #1389072
+- Resolves: #1366863
+
 * Wed Nov 02 2016 Robbie Harwood <rharwood@redhat.com> - 1.14.1-27
 - Properly handle EOF on libkrad sockets
 - Resolves: #1382449

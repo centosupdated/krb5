@@ -1,20 +1,18 @@
-From patch attached to http://krbdev.mit.edu/rt/Ticket/Display.html?id=3349,
-at http://krbdev.mit.edu/rt/Ticket/Attachment/23851/13214/kvno.diff, adjusted
-as needed to apply to 1.10.  FIXME: I'd like to better handle cases where we
-have a new key with the right version stored later in the keytab file.
-Currently, we're setting up to overlook that possibility.
+From 16c9dd3d2f8d74958495674f4906626a74ef8c12 Mon Sep 17 00:00:00 2001
+From: Robbie Harwood <rharwood@redhat.com>
+Date: Fri, 22 Apr 2016 10:03:07 -0400
+Subject: [PATCH] krb5-kvno-230379.patch
 
-Note that this only affects the path taken when krb5_rd_rep() is passed a
-server principal name, as without a server principal name it already tries
-all of the keys it finds in the keytab, regardless of version numbers.
+---
+ src/kadmin/ktutil/ktutil.c    | 5 +++--
+ src/lib/krb5/keytab/kt_file.c | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-[rharwood@redhat.com Modify patch to apply to 1.14.1]
-
-Index: krb5/src/kadmin/ktutil/ktutil.c
-===================================================================
---- krb5/src/kadmin/ktutil/ktutil.c	(revision 3367)
-+++ krb5/src/kadmin/ktutil/ktutil.c	(working copy)
-@@ -155,7 +155,7 @@
+diff --git a/src/kadmin/ktutil/ktutil.c b/src/kadmin/ktutil/ktutil.c
+index ef16d37a5..64a6d6ab1 100644
+--- a/src/kadmin/ktutil/ktutil.c
++++ b/src/kadmin/ktutil/ktutil.c
+@@ -140,7 +140,7 @@ void ktutil_add_entry(argc, argv)
      char *princ = NULL;
      char *enctype = NULL;
      krb5_kvno kvno = 0;
@@ -23,7 +21,7 @@ Index: krb5/src/kadmin/ktutil/ktutil.c
  
      for (i = 1; i < argc; i++) {
          if ((strlen(argv[i]) == 2) && !strncmp(argv[i], "-p", 2)) {
-@@ -164,6 +164,7 @@
+@@ -149,6 +149,7 @@ void ktutil_add_entry(argc, argv)
          }
          if ((strlen(argv[i]) == 2) && !strncmp(argv[i], "-k", 2)) {
              kvno = (krb5_kvno) atoi(argv[++i]);
@@ -31,7 +29,7 @@ Index: krb5/src/kadmin/ktutil/ktutil.c
              continue;
          }
          if ((strlen(argv[i]) == 2) && !strncmp(argv[i], "-e", 2)) {
-@@ -180,7 +181,7 @@
+@@ -165,7 +166,7 @@ void ktutil_add_entry(argc, argv)
          }
      }
  
@@ -40,11 +38,11 @@ Index: krb5/src/kadmin/ktutil/ktutil.c
          fprintf(stderr, _("usage: %s (-key | -password) -p principal "
                            "-k kvno -e enctype\n"), argv[0]);
          return;
-Index: krb5/src/lib/krb5/keytab/kt_file.c
-===================================================================
---- krb5/src/lib/krb5/keytab/kt_file.c	(revision 3367)
-+++ krb5/src/lib/krb5/keytab/kt_file.c	(working copy)
-@@ -349,7 +349,7 @@
+diff --git a/src/lib/krb5/keytab/kt_file.c b/src/lib/krb5/keytab/kt_file.c
+index 674d88bab..131549ffe 100644
+--- a/src/lib/krb5/keytab/kt_file.c
++++ b/src/lib/krb5/keytab/kt_file.c
+@@ -377,7 +377,7 @@ krb5_ktfile_get_entry(krb5_context context, krb5_keytab id,
               * Otherwise, remember that we were here so we can return the right
               * error, and free the new.
               */

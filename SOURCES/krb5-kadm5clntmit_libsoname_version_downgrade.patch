@@ -1,13 +1,22 @@
-This patch is a hack so that we can rebase krb5 without breaking all
-of our stricter dependents.
+From 6fbda5af22095ed1b8ca690bc8269cad04e25034 Mon Sep 17 00:00:00 2001
+From: Robbie Harwood <rharwood@redhat.com>
+Date: Fri, 22 Apr 2016 10:03:56 -0400
+Subject: [PATCH] krb5-kadm5clntmit_libsoname_version_downgrade.patch
 
+[rharwood@redhat.com: Adjust for 1.15]
+---
+ src/lib/kadm5/clnt/Makefile.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/lib/kadm5/clnt/Makefile.in b/src/lib/kadm5/clnt/Makefile.in
+index a180e85cd..b9aa7aa49 100644
 --- a/src/lib/kadm5/clnt/Makefile.in
 +++ b/src/lib/kadm5/clnt/Makefile.in
-@@ -3,7 +3,7 @@
+@@ -3,7 +3,7 @@ BUILDTOP=$(REL)..$(S)..$(S)..
  LOCALINCLUDES = -I$(BUILDTOP)/include/kadm5
  
  LIBBASE=kadm5clnt_mit
--LIBMAJOR=10
+-LIBMAJOR=11
 +LIBMAJOR=8
  LIBMINOR=0
  STOBJLISTS=../OBJS.ST OBJS.ST
