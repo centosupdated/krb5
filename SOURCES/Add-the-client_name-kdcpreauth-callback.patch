@@ -1,4 +1,4 @@
-From b0f389ad69cbd68f2825fe32556e4b4a599a0ac3 Mon Sep 17 00:00:00 2001
+From aa153bb60c4fdc05adbc88cca578612fce6c8ce0 Mon Sep 17 00:00:00 2001
 From: Matt Rogers <mrogers@redhat.com>
 Date: Tue, 4 Apr 2017 16:54:56 -0400
 Subject: [PATCH] Add the client_name() kdcpreauth callback
@@ -7,6 +7,7 @@ Add a kdcpreauth callback to returns the canonicalized client principal.
 
 ticket: 8570 (new)
 (cherry picked from commit a84f39ec30f3deeda7836da6e8b3d8dcf7a045b1)
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/include/krb5/kdcpreauth_plugin.h | 6 ++++++
  src/kdc/kdc_preauth.c                | 9 ++++++++-

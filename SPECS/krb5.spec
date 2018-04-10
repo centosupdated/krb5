@@ -7,13 +7,12 @@
 %define libsdocdir %{?_pkgdocdir:%(echo %{_pkgdocdir} | sed -e s,krb5,krb5-libs,g)}%{!?_pkgdocdir:%{_docdir}/%{name}-libs-%{version}}
 
 # Figure out where the default ccache lives and how we set it.
-%global configure_default_ccache_name 1
 %global configured_default_ccache_name KEYRING:persistent:%%{uid}
 
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 8%{?dist}
+Release: 18%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -64,11 +63,31 @@ Patch146: krb5-1.11-run_user_0.patch
 Patch147: krb5-1.11-kpasswdtest.patch
 Patch148: Improve-PKINIT-UPN-SAN-matching.patch
 Patch149: Deindent-crypto_retrieve_X509_sans.patch
-Patch151: krb5-kadm5clntmit_libsoname_version_downgrade.patch
 Patch152: Add-certauth-pluggable-interface.patch
 Patch153: Correct-error-handling-bug-in-prior-commit.patch
 Patch154: Add-the-client_name-kdcpreauth-callback.patch
 Patch155: Use-the-canonical-client-principal-name-for-OTP.patch
+Patch156: Remove-incomplete-PKINIT-OCSP-support.patch
+Patch157: Add-support-to-query-the-SSF-of-a-GSS-context.patch
+Patch158: Add-k5test-expected_msg-expected_trace.patch
+Patch159: Add-PKINIT-UPN-tests-to-t_pkinit.py.patch
+Patch160: Add-test-cert-generation-to-make-certs.sh.patch
+Patch161: Fix-make-certs.sh-for-OpenSSL-1.1.patch
+Patch162: Allow-clock-skew-in-krb5-gss_context_time.patch
+Patch163: Fix-in_clock_skew-and-use-it-in-AS-client-code.patch
+Patch164: Add-timestamp-helper-functions.patch
+Patch165: Make-timestamp-manipulations-y2038-safe.patch
+Patch166: Add-timestamp-tests.patch
+Patch167: Add-y2038-documentation.patch
+Patch168: Fix-more-time-manipulations-for-y2038.patch
+Patch169: Use-krb5_timestamp-where-appropriate.patch
+Patch170: Add-KDC-policy-pluggable-interface.patch
+Patch171: Fix-bugs-in-kdcpolicy-commit.patch
+Patch172: Prevent-KDC-unset-status-assertion-failures.patch
+Patch173: Convert-some-pkiDebug-messages-to-TRACE-macros.patch
+Patch174: Fix-certauth-built-in-module-returns.patch
+Patch175: Add-test-cert-with-no-extensions.patch
+Patch176: Expose-context-errors-in-pkinit_server_plugin_init.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -265,11 +284,31 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch147 -p1 -b .krb5-1.11-kpasswdtest
 %patch148 -p1 -b .Improve-PKINIT-UPN-SAN-matching
 %patch149 -p1 -b .Deindent-crypto_retrieve_X509_sans
-%patch151 -p1 -b .krb5-kadm5clntmit_libsoname_version_downgrade
 %patch152 -p1 -b .Add-certauth-pluggable-interface
 %patch153 -p1 -b .Correct-error-handling-bug-in-prior-commit
 %patch154 -p1 -b .Add-the-client_name-kdcpreauth-callback
 %patch155 -p1 -b .Use-the-canonical-client-principal-name-for-OTP
+%patch156 -p1 -b .Remove-incomplete-PKINIT-OCSP-support
+%patch157 -p1 -b .Add-support-to-query-the-SSF-of-a-GSS-context
+%patch158 -p1 -b .Add-k5test-expected_msg-expected_trace
+%patch159 -p1 -b .Add-PKINIT-UPN-tests-to-t_pkinit.py
+%patch160 -p1 -b .Add-test-cert-generation-to-make-certs.sh
+%patch161 -p1 -b .Fix-make-certs.sh-for-OpenSSL-1.1
+%patch162 -p1 -b .Allow-clock-skew-in-krb5-gss_context_time
+%patch163 -p1 -b .Fix-in_clock_skew-and-use-it-in-AS-client-code
+%patch164 -p1 -b .Add-timestamp-helper-functions
+%patch165 -p1 -b .Make-timestamp-manipulations-y2038-safe
+%patch166 -p1 -b .Add-timestamp-tests
+%patch167 -p1 -b .Add-y2038-documentation
+%patch168 -p1 -b .Fix-more-time-manipulations-for-y2038
+%patch169 -p1 -b .Use-krb5_timestamp-where-appropriate
+%patch170 -p1 -b .Add-KDC-policy-pluggable-interface
+%patch171 -p1 -b .Fix-bugs-in-kdcpolicy-commit
+%patch172 -p1 -b .Prevent-KDC-unset-status-assertion-failures
+%patch173 -p1 -b .Convert-some-pkiDebug-messages-to-TRACE-macros
+%patch174 -p1 -b .Fix-certauth-built-in-module-returns
+%patch175 -p1 -b .Add-test-cert-with-no-extensions
+%patch176 -p1 -b .Expose-context-errors-in-pkinit_server_plugin_init
 
 ln NOTICE LICENSE
 
@@ -453,14 +492,12 @@ mkdir -m 755 -p $RPM_BUILD_ROOT/etc/gss/mech.d
 
 # If the default configuration needs to start specifying a default cache
 # location, add it now, then fixup the timestamp so that it looks the same.
-%if 0%{?configure_default_ccache_name}
 DEFCCNAME="%{configured_default_ccache_name}"; export DEFCCNAME
 awk '{print}
      /^# default_realm/{print " default_ccache_name =", ENVIRON["DEFCCNAME"]}' \
      %{SOURCE6} > $RPM_BUILD_ROOT/etc/krb5.conf
 touch -r %{SOURCE6} $RPM_BUILD_ROOT/etc/krb5.conf
 grep default_ccache_name $RPM_BUILD_ROOT/etc/krb5.conf
-%endif
 
 # Server init scripts (krb5kdc,kadmind,kpropd) and their sysconfig files.
 mkdir -p $RPM_BUILD_ROOT%{_unitdir}
@@ -557,51 +594,10 @@ rm -- "$RPM_BUILD_ROOT/%{_libdir}/krb5/plugins/preauth/test.so"
 
 %post libs -p /sbin/ldconfig
 
-%if 0%{?configure_default_ccache_name}
-%triggerun libs -- krb5-libs < 1.11.3-16
-# Triggered roughly on the version where this logic was introduced.
-# Try to add a default_ccache_name to /etc/krb5.conf, removing the previous
-# default which we configured, if we find it.
-DEFCCNAME="%{configured_default_ccache_name}"; export DEFCCNAME
-tmpfile=`mktemp /etc/krb5.conf.XXXXXX`
-if test -z "$tmpfile" ; then
-	# Give up.
-	exit 0
+%triggerun libs -- krb5-libs < 1.15.1-13
+if ! grep -q 'includedir /etc/krb5.conf.d' /etc/krb5.conf ; then
+    sed -i '1i # Other applications require this directory to perform krb5 configuration.\nincludedir /etc/krb5.conf.d/\n' /etc/krb5.conf
 fi
-# Remove the default value we previously set.  Be very exact about it.
-if grep -q default_ccache_name /etc/krb5.conf ; then
-	sed -r '/^ default_ccache_name = DIR:\/run\/user\/%%\{uid\}\/krb5cc$/d' /etc/krb5.conf > "$tmpfile"
-	if test -s "$tmpfile" ; then
-		if touch -r /etc/krb5.conf "$tmpfile" ; then
-			cat "$tmpfile" > /etc/krb5.conf
-			touch -r "$tmpfile" /etc/krb5.conf
-		fi
-	fi
-fi
-# Add the new default value, unless there's one set.  Don't be too particular
-# about it.
-if ! grep -q default_ccache_name /etc/krb5.conf ; then
-	awk '
-	/^\[.*\]$/ {
-		if (libdefaults) {
-			print " default_ccache_name =", ENVIRON["DEFCCNAME"]
-			print ""
-		}
-		libdefaults=0;
-	}
-	/^\[libdefaults\]$/ { libdefaults=1; }
-	{ print }' /etc/krb5.conf > "$tmpfile"
-	if test -s "$tmpfile" ; then
-		if touch -r /etc/krb5.conf "$tmpfile" ; then
-			cat "$tmpfile" > /etc/krb5.conf
-			touch -r "$tmpfile" /etc/krb5.conf
-		fi
-	fi
-fi
-if test -n "$tmpfile" ; then
-	rm -f -- "$tmpfile"
-fi
-%endif
 
 %postun libs -p /sbin/ldconfig
 
@@ -817,6 +813,47 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Nov 28 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-18
+- Expose context errors in pkinit_server_plugin_init
+- Resolves: #1460089
+
+* Thu Nov 02 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-17
+- Drop certauth test changes that prevented runnig it
+- Resolves: #1498767
+
+* Thu Nov 02 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-16
+- Drop irrelevant DIR trigger logic
+- Resolves: #1431198
+
+* Thu Oct 05 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-15
+- Fix CVE-2017-7562 (certauth eku bypass)
+- Resolves: #1498767
+
+* Thu Oct 05 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-14
+- Fix CVE-2017-11368 (s4u2 request assertion failures)
+- Resolves: #1498768
+
+* Tue Oct 03 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-13
+- Force-add /etc/krb5.conf.d so we can guarantee it exists
+- Resolves: #1431198
+
+* Tue Sep 26 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-12
+- Add krb5 policy plugin interface
+- Remove soname downgrade
+- Resolves: #1462982
+
+* Wed Sep 06 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-11
+- Make t_certauth.py runnable
+- Resolves: #1443388
+
+* Tue Sep 05 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-10
+- Add context SSF query support
+- Resolves: #1472956
+
+* Thu Aug 17 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-9
+- Remove incomplete PKINIT OCSP support
+- Resolves: #1460089
+
 * Fri Apr 28 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-8
 - Add kprop.service argument file
 - Resolves: #1389073

@@ -1,4 +1,4 @@
-From e9a48c7c89def99b0e60a8b83646a345966c077c Mon Sep 17 00:00:00 2001
+From ca3e61600f1400974c63b2abb30b44f0c94d550b Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Thu, 23 Mar 2017 13:42:55 -0400
 Subject: [PATCH] Correct error handling bug in prior commit
@@ -9,6 +9,7 @@ possibly-modified alias.
 
 ticket: 8561
 (cherry picked from commit 7fdaef7c3280c86b5df25ae061fb04cc56d8620c)
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/plugins/preauth/pkinit/pkinit_crypto_openssl.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
