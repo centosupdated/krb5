@@ -6,7 +6,6 @@ Subject: [PATCH] Convert some pkiDebug messages to TRACE macros
 ticket: 8568 (new)
 (cherry picked from commit 9852862a83952a94300adfafa3e333f43396ec33)
 (cherry picked from commit 686fa6476eb759532d566794fa8d430774d44cf7)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/plugins/preauth/pkinit/pkinit_crypto_openssl.c | 46 ++++++---------
  src/plugins/preauth/pkinit/pkinit_identity.c       |  3 -

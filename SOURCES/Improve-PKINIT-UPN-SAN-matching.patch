@@ -14,7 +14,6 @@ parse UPN values as enterprise principals.
 
 ticket: 8528 (new)
 (cherry picked from commit 46ff765e1fb8cbec2bb602b43311269e695dbedc)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/include/krb5/kdcpreauth_plugin.h               | 13 ++++++++++
  src/kdc/kdc_preauth.c                              | 28 ++++++++++++++++++++--

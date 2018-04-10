@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 18%{?dist}
+Release: 19%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -88,6 +88,7 @@ Patch173: Convert-some-pkiDebug-messages-to-TRACE-macros.patch
 Patch174: Fix-certauth-built-in-module-returns.patch
 Patch175: Add-test-cert-with-no-extensions.patch
 Patch176: Expose-context-errors-in-pkinit_server_plugin_init.patch
+Patch177: Limit-ticket-lifetime-to-2-31-1-seconds.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -309,6 +310,7 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch174 -p1 -b .Fix-certauth-built-in-module-returns
 %patch175 -p1 -b .Add-test-cert-with-no-extensions
 %patch176 -p1 -b .Expose-context-errors-in-pkinit_server_plugin_init
+%patch177 -p1 -b .Limit-ticket-lifetime-to-2-31-1-seconds
 
 ln NOTICE LICENSE
 
@@ -813,6 +815,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Fri Mar 02 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-19
+- Limit ticket lifetime to 2^31-1 seconds
+- Resolves: #1554723
+
 * Tue Nov 28 2017 Robbie Harwood <rharwood@redhat.com> - 1.15.1-18
 - Expose context errors in pkinit_server_plugin_init
 - Resolves: #1460089
