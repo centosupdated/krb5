@@ -24,7 +24,6 @@ safely convert from libkrb5 timestamp values.
 
 ticket: 8352
 (cherry picked from commit a9cbbf0899f270fbb14f63ffbed1b6d542333641)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/clients/kinit/kinit.c                          |  2 +-
  src/clients/klist/klist.c                          | 20 ++++-------

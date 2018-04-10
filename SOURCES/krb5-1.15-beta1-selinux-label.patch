@@ -3,7 +3,6 @@ From: Robbie Harwood <rharwood@redhat.com>
 Date: Wed, 4 Jan 2017 13:17:28 -0500
 Subject: [PATCH] krb5-1.15-beta1-selinux-label.patch
 
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/aclocal.m4                                     |  49 +++
  src/build-tools/krb5-config.in                     |   3 +-

@@ -19,7 +19,6 @@ Also authored by Matt Rogers <mrogers@redhat.com>.
 ticket: 8606 (new)
 (cherry picked from commit d0969f6a8170344031ef58fd2a161190f1edfb96)
 [rharwood@redhat.com: mention but do not use kadm_auth]
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  doc/plugindev/index.rst                        |   1 +
  doc/plugindev/kdcpolicy.rst                    |  24 +++

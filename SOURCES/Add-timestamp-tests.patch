@@ -14,7 +14,6 @@ timestamps.
 ticket: 8352
 (cherry picked from commit 8ca62e54e89e2fbd6a089e8ab20b4e374a486003)
 [rharwood@redhat.com: prune gitignore]
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/Makefile.in                  |   1 +
  src/config/pre.in                |   2 +

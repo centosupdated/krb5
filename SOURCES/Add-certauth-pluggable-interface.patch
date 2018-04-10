@@ -22,7 +22,6 @@ doc/plugindev/certauth.rst and doc/admin/krb5_conf.rst.
 
 ticket: 8561 (new)
 (cherry picked from commit b619ce84470519bea65470be3263cd85fba94f57)
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  doc/admin/conf_files/krb5_conf.rst                 |  21 ++
  doc/plugindev/certauth.rst                         |  27 ++

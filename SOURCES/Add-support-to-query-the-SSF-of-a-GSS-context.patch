@@ -14,7 +14,6 @@ enctype of the session key.
 ticket: 8569 (new)
 (cherry picked from commit 7feb7da54c0321b5a3eeb6c3797846a3cf7eda28)
 [rharwood@redhat.com: stub out GSS_KRB5_GET_CRED_IMPERSONATOR]
-Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
  src/include/k5-int.h                    |  1 +
  src/lib/crypto/krb/crypto_int.h         |  1 +
