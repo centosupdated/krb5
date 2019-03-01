@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 37%{?dist}
+Release: 37%{?dist}.0.1
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -127,6 +127,8 @@ Patch213: Don-t-include-all-MEMORY-ccaches-in-collection.patch
 Patch214: Add-libkrb5support-hex-functions-and-tests.patch
 Patch215: Add-a-hash-table-implementation-to-libkrb5support.patch
 Patch216: Use-a-hash-table-for-MEMORY-ccache-resolution.patch
+
+Patch10000: krb5-cve-2018-20217.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -387,6 +389,8 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch214 -p1 -b .Add-libkrb5support-hex-functions-and-tests
 %patch215 -p1 -b .Add-a-hash-table-implementation-to-libkrb5support
 %patch216 -p1 -b .Use-a-hash-table-for-MEMORY-ccache-resolution
+
+%patch10000 -p1 -b .cve-2018-20217
 
 ln NOTICE LICENSE
 
@@ -892,6 +896,9 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Fri Mar  1 2019 Pablo Greco <pablo@fliagreco.com.ar> - 1.15.1-37.0.1
+- Backport fix for CVE-2018-20217
+
 * Tue Dec 18 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37
 - Bring back builtin crypto (openssl broke too many FIPS setups)
 - Resolves: #1657890
