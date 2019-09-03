@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 37%{?dist}
+Release: 37%{?dist}.2
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -127,6 +127,8 @@ Patch213: Don-t-include-all-MEMORY-ccaches-in-collection.patch
 Patch214: Add-libkrb5support-hex-functions-and-tests.patch
 Patch215: Add-a-hash-table-implementation-to-libkrb5support.patch
 Patch216: Use-a-hash-table-for-MEMORY-ccache-resolution.patch
+Patch217: Remove-incorrect-KDC-assertion.patch
+Patch218: Prefer-TCP-to-UDP-for-password-changes.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -387,6 +389,8 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch214 -p1 -b .Add-libkrb5support-hex-functions-and-tests
 %patch215 -p1 -b .Add-a-hash-table-implementation-to-libkrb5support
 %patch216 -p1 -b .Use-a-hash-table-for-MEMORY-ccache-resolution
+%patch217 -p1 -b .Remove-incorrect-KDC-assertion
+%patch218 -p1 -b .Prefer-TCP-to-UDP-for-password-changes
 
 ln NOTICE LICENSE
 
@@ -892,17 +896,25 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Thu Jul 25 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37.el_7_7.2
+- Prefer TCP to UDP for password changes
+- Resolves: #1732743
+
+* Thu Jul 25 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37.el7_7.1
+- Remove incorrect KDC assertion
+- Resolves: #1732339
+
 * Tue Dec 18 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37
 - Bring back builtin crypto (openssl broke too many FIPS setups)
-- Resolves: #1657890
+- Resolves: #1645711
 
 * Mon Dec 17 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-36
 - Clean up MEMORY ccache behavior to match upstream more closely
-- Resolves: #1657890
+- Resolves: #1605756
 
 * Tue Dec 11 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-35
 - Fix bugs with concurrent use of MEMORY ccaches
-- Resolves: #1657890
+- Resolves: #1605756
 
 * Wed Aug 01 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-34
 - In FIPS mode, add plaintext fallback for RC4 usages and taint
