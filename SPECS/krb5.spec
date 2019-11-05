@@ -16,9 +16,9 @@
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.16.1
+Version: 1.17
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 22%{?dist}
+Release: 9%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.16/krb5-%{version}%{prerelease}.tar.gz
@@ -46,11 +46,8 @@ Source33: krb5kdc.logrotate
 Source34: kadmind.logrotate
 Source39: krb5-krb5kdc.conf
 
-# Carry this locally until it's available in a packaged form.
-Source100: noport.c
-
 Patch26: krb5-1.12.1-pam.patch
-Patch27: krb5-1.15.1-selinux-label.patch
+Patch27: krb5-1.17-beta1-selinux-label.patch
 Patch28: krb5-1.12-ksu-path.patch
 Patch29: krb5-1.12-ktany.patch
 Patch30: krb5-1.15-beta1-buildconf.patch
@@ -60,60 +57,38 @@ Patch33: krb5-1.13-dirsrv-accountlock.patch
 Patch34: krb5-1.9-debuginfo.patch
 Patch35: krb5-1.11-run_user_0.patch
 Patch36: krb5-1.11-kpasswdtest.patch
-Patch40: Fix-hex-conversion-of-PKINIT-certid-strings.patch
-Patch41: Exit-with-status-0-from-kadmind.patch
-Patch42: Include-etype-info-in-for-hardware-preauth-hints.patch
-Patch43: Fix-securid_sam2-preauth-for-non-default-salt.patch
-Patch44: Refactor-KDC-krb5_pa_data-utility-functions.patch
-Patch45: Simplify-kdc_preauth.c-systems-table.patch
-Patch46: Add-PKINIT-client-support-for-freshness-token.patch
-Patch47: Add-PKINIT-KDC-support-for-freshness-token.patch
-Patch49: Fix-read-overflow-in-KDC-sort_pa_data.patch
-Patch50: Include-preauth-name-in-trace-output-if-possible.patch
-Patch51: Report-extended-errors-in-kinit-k-t-KDB.patch
-Patch52: Add-libkrb5support-hex-functions-and-tests.patch
-Patch53: Use-libkrb5support-hex-functions-where-appropriate.patch
-Patch54: Add-ASN.1-encoders-and-decoders-for-SPAKE-types.patch
-Patch55: Add-k5_buf_add_vfmt-to-k5buf-interface.patch
-Patch56: Add-vector-support-to-k5_sha256.patch
-Patch57: Move-zap-definition-to-k5-platform.h.patch
-Patch58: Implement-k5_buf_init_dynamic_zap.patch
-Patch59: Use-k5_buf_init_dynamic_zap-where-appropriate.patch
-Patch60: Add-SPAKE-preauth-support.patch
-Patch61: Add-doc-index-entries-for-SPAKE-constants.patch
-Patch62: Fix-SPAKE-memory-leak.patch
-Patch64: Zap-data-when-freeing-krb5_spake_factor.patch
-Patch65: Be-more-careful-asking-for-AS-key-in-SPAKE-client.patch
-Patch68: Restrict-pre-authentication-fallback-cases.patch
-Patch69: Remove-nodes-option-from-make-certs-scripts.patch
-Patch70: Fix-segfault-in-finish_dispatch.patch
-Patch71: Log-when-non-root-ksu-authorization-fails.patch
-Patch72: Add-k5_dir_filenames-to-libkrb5support.patch
-Patch73: Process-profile-includedir-in-sorted-order.patch
-Patch74: Make-docs-build-python3-compatible.patch
-Patch75: Add-flag-to-disable-encrypted-timestamp-on-client.patch
-Patch76: Explicitly-look-for-python2-in-configure.in.patch
-Patch77: Use-SHA-256-instead-of-MD5-for-audit-ticket-IDs.patch
-Patch78: Add-k5test-mark-function.patch
-Patch79: Convert-Python-tests-to-Python-3.patch
-Patch80: Zap-copy-of-secret-in-RC4-string-to-key.patch
-Patch81: Fix-some-broken-tests-for-Python-3.patch
-Patch82: Eliminate-preprocessor-disabled-dead-code.patch
-Patch83: Make-krb5kdc-p-affect-TCP-ports.patch
-Patch84: Remove-outdated-note-in-krb5kdc-man-page.patch
-Patch85: Fix-k5test-prompts-for-Python-3.patch
-Patch86: Become-FIPS-aware.patch
 Patch87: In-FIPS-mode-add-plaintext-fallback-for-RC4-usages-a.patch
-Patch88: Remove-incorrect-KDC-assertion.patch
+Patch88: Add-tests-for-KCM-ccache-type.patch
+Patch89: Properly-size-ifdef-in-k5_cccol_lock.patch
+Patch90: Fix-memory-leak-in-none-replay-cache-type.patch
+Patch91: Address-some-optimized-out-memset-calls.patch
+Patch92: Use-openssl-s-PRNG-in-FIPS-mode.patch
+Patch93: Become-FIPS-aware-with-3DES.patch
+Patch94: FIPS-aware-SPAKE-group-negotiation.patch
+Patch95: In-rd_req_dec-always-log-non-permitted-enctypes.patch
+Patch96: In-kpropd-debug-log-proper-ticket-enctype-names.patch
+Patch97: Make-etype-names-in-KDC-logs-human-readable.patch
+Patch98: Mark-deprecated-enctypes-when-used.patch
+Patch99: Add-function-and-enctype-flag-for-deprecations.patch
+Patch100: Fix-argument-order-on-strlcpy-in-enctype_name.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
 Group: System Environment/Libraries
+
 BuildRequires: autoconf, bison, cmake, flex, gawk, gettext, pkgconfig, sed
 BuildRequires: gcc
 BuildRequires: libcom_err-devel, libedit-devel, libss-devel
 BuildRequires: gzip, ncurses-devel
 BuildRequires: python3-sphinx, texlive-pdftex, latexmk
+BuildRequires: libverto-devel
+BuildRequires: openldap-devel
+BuildRequires: openssl-devel >= 0.9.8
+BuildRequires: python3
+BuildRequires: keyutils, keyutils-libs-devel >= 1.5.8
+BuildRequires: libselinux-devel
+BuildRequires: pam-devel
+BuildRequires: tcl-devel
 
 # For autosetup
 BuildRequires: git
@@ -144,26 +119,11 @@ BuildRequires: tex(wrapfig.sty)
 # Typical fonts, and the commands which we need to have present.
 BuildRequires: texlive, texlive-latex, texlive-texmf-fonts
 BuildRequires: /usr/bin/pdflatex /usr/bin/makeindex
-BuildRequires: keyutils, keyutils-libs-devel >= 1.5.8
-BuildRequires: libselinux-devel
-BuildRequires: pam-devel
 BuildRequires: systemd-units
-
-# For the test framework.
-BuildRequires: perl-interpreter, dejagnu, tcl-devel, python3
-BuildRequires: net-tools, rpcbind
-BuildRequires: hostname
-BuildRequires: iproute
-BuildRequires: libverto-devel
-BuildRequires: openldap-devel
-BuildRequires: openssl-devel >= 0.9.8
 
 %ifarch %{ix86} x86_64
 BuildRequires: yasm
 %endif
-
-BuildRequires: nss_wrapper
-BuildRequires: socket_wrapper
 
 %description
 Kerberos V5 is a trusted-third-party network authentication system,
@@ -178,7 +138,9 @@ Requires: libkadm5%{?_isa} = %{version}-%{release}
 Requires: libcom_err-devel
 Requires: keyutils-libs-devel, libselinux-devel
 Requires: libverto-devel
-Provides: krb5-kdb-version = %{kdbversion}
+Provides: krb5-kdb-devel-version = %{kdbversion}
+# IPA wants ^ to be a separate symbol because they don't trust package
+# managers to match -server and -devel in version.  Just go with it.
 
 %description devel
 Kerberos is a network authentication system. The krb5-devel package
@@ -222,6 +184,7 @@ Obsoletes: %{name}-server-%{version}-%{release}.ppc
 Obsoletes: %{name}-server-%{version}-%{release}.s390
 %endif
 Requires: libkadm5%{?_isa} = %{version}-%{release}
+Provides: krb5-kdb-version = %{kdbversion}
 
 %description server
 Kerberos is a network authentication system. The krb5-server package
@@ -396,45 +359,6 @@ for pdf in admin appdev basic build plugindev user ; do
 done
 # new krb5-%{version}-pdf
 tar -cf "krb5-%{version}%{prerelease}-pdfs.tar.new" build-pdf/*.pdf
-
-# We need to cut off any access to locally-running nameservers, too.
-%{__cc} -fPIC -shared -o noport.so -Wall -Wextra $RPM_SOURCE_DIR/noport.c
-
-%check
-%ifarch i686
-# i686 isn't an installable arch - it's only for multilib.  So don't
-# bother testing the client or server code.  (Library code is already
-# not testable in brew/koji/copr.)
-exit 0
-%endif
-
-mkdir nss_wrapper
-
-# Set things up to use the test wrappers.
-export NSS_WRAPPER_HOSTNAME=test.example.com
-export NSS_WRAPPER_HOSTS="$PWD/nss_wrapper/fakehosts"
-echo "127.0.0.1 $NSS_WRAPPER_HOSTNAME localhost" > $NSS_WRAPPER_HOSTS
-export NOPORT='53,111'
-export SOCKET_WRAPPER_DIR="$PWD/sockets" ; mkdir -p $SOCKET_WRAPPER_DIR
-export LD_PRELOAD="$PWD/noport.so:libnss_wrapper.so:libsocket_wrapper.so"
-
-# ugh.  COPR doesn't expose the keyring, so try to cope.
-%if 0%{?copr_username:1}
-%global keyctl :
-%else
-%global keyctl keyctl
-%endif
-
-# Run the test suite. We can't actually run the whole thing in the build
-# system, but we can at least run more than we used to.  The build system may
-# give us a revoked session keyring, so run affected tests with a new one.
-make -C src runenv.py
-: make -C src check TMPDIR=%{_tmppath}
-%{keyctl} session - make -C src/lib check TMPDIR=%{_tmppath} OFFLINE=yes
-make -C src/kdc check TMPDIR=%{_tmppath}
-%{keyctl} session - make -C src/appl check TMPDIR=%{_tmppath}
-make -C src/clients check TMPDIR=%{_tmppath}
-%{keyctl} session - make -C src/util check TMPDIR=%{_tmppath}
 
 %install
 [ "$RPM_BUILD_ROOT" != '/' ] && rm -rf -- "$RPM_BUILD_ROOT"
@@ -700,6 +624,7 @@ exit 0
 /%{_mandir}/man5/k5identity.5*
 /%{_mandir}/man5/k5login.5*
 /%{_mandir}/man5/krb5.conf.5*
+/%{_mandir}/man7/kerberos.7*
 %{_libdir}/libgssapi_krb5.so.*
 %{_libdir}/libgssrpc.so.*
 %{_libdir}/libk5crypto.so.*
@@ -758,6 +683,42 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Sep 17 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-9
+- Fix argument order on strlcpy() in enctype_name()
+- Resolves: #1754369
+
+* Wed Aug 07 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-8
+- Clean up etype display on KDC
+- Resolves: #1664157
+
+* Tue Jun 04 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-7
+- Fix pkinit_anchors path
+- Resolves: #1661339
+
+* Wed May 15 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-6
+- Re-provide krb5-kdb-version in -devel as well (IPA wants it)
+- Resolves: #1645594
+
+* Thu Apr 18 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-5
+- Move kdbversion info into -server for IPA (so we can rebase)
+- Resolves: #1645594
+
+* Mon Apr 01 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-4
+- FIPS: disable 3DES and ed25519
+- Resolves: #1616326
+
+* Tue Mar 19 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-3
+- Use openssl's PRNG in FIPS mode
+- Resolves: #1663571
+
+* Tue Mar 19 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-2
+- Address some optimized-out memset() calls
+- Resolves: #1663503
+
+* Mon Mar 18 2019 Robbie Harwood <rharwood@redhat.com> - 1.17-1
+- New upstream version (1.17)
+- Resolves: #1645594
+
 * Thu Feb 07 2019 Robbie Harwood <rharwood@redhat.com> - 1.16.1-22
 - Remove incorrect KDC assertion
 - Resolves: #1673016
