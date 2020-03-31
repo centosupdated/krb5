@@ -1,4 +1,4 @@
-From 7e2b7bb44c4996c425a93f6aacf151480cd08595 Mon Sep 17 00:00:00 2001
+From a19917522862f26bc711fd8271940906284ff55d Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 10 Apr 2018 15:55:41 -0400
 Subject: [PATCH] Merge duplicate subsections in profile library

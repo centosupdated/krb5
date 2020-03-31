@@ -1,4 +1,4 @@
-From f77de343e052ad66324eda13cf8dd9b9e131590c Mon Sep 17 00:00:00 2001
+From 987d80aba6a59dae5242cb544864e23785098106 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Wed, 14 Mar 2018 14:31:22 -0400
 Subject: [PATCH] Exit with status 0 from kadmind

@@ -1,4 +1,4 @@
-From 868cbb573b512eac4561046fe7540c37406637fb Mon Sep 17 00:00:00 2001
+From 795c3972220e97bf7bb6557a424c9d246132ac84 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Mon, 19 Feb 2018 00:51:44 -0500
 Subject: [PATCH] Add libkrb5support hex functions and tests

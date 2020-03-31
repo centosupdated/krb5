@@ -1,4 +1,4 @@
-From 9ff3ed399f9a5bb0c6101a986798d80ecc7a1b92 Mon Sep 17 00:00:00 2001
+From 771f85f6d84f1cce95c5246b700bd950295d8fb3 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Mon, 31 Jul 2017 16:03:41 -0400
 Subject: [PATCH] Remove incomplete PKINIT OCSP support

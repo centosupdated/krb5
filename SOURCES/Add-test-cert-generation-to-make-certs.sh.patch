@@ -1,4 +1,4 @@
-From fd8ce9e1ed7a8d6cf5ac7d27d6acf40b0453c45e Mon Sep 17 00:00:00 2001
+From c1bda7ba15f8dcf04b6ca24d9f1c7bcf842e4feb Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 5 Sep 2017 15:54:31 -0400
 Subject: [PATCH] Add test cert generation to make-certs.sh

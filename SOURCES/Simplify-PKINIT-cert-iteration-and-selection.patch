@@ -1,4 +1,4 @@
-From 68c478bbc5a130bf4cc800b856da73b2fd5e83ed Mon Sep 17 00:00:00 2001
+From 5bca501af5e28e0a8f5194088fdaea53f5fa419f Mon Sep 17 00:00:00 2001
 From: Matt Rogers <mrogers@redhat.com>
 Date: Tue, 21 Mar 2017 21:24:14 -0400
 Subject: [PATCH] Simplify PKINIT cert iteration and selection
@@ -124,7 +124,7 @@ index 49b96b8ee..a0176acad 100644
  /*
   * Select the default certificate as "the chosen one"
 diff --git a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
-index 6a95f8035..b243dca30 100644
+index 6098acc6a..f70aab5b3 100644
 --- a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 +++ b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 @@ -4974,136 +4974,16 @@ cleanup:

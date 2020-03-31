@@ -1,4 +1,4 @@
-From 89c5f21992e055955c752aba4a207810aa201e9f Mon Sep 17 00:00:00 2001
+From c9b74036064b7f3aebbd3c482703ce97ff868bb6 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Thu, 15 Mar 2018 14:37:28 -0400
 Subject: [PATCH] Include preauth name in trace output if possible

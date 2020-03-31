@@ -1,4 +1,4 @@
-From e427a9c2027446f1d0883ced077caf3515116b10 Mon Sep 17 00:00:00 2001
+From 73c156f998e848c5e383ddd715193d84d95e5c39 Mon Sep 17 00:00:00 2001
 From: Sumit Bose <sbose@redhat.com>
 Date: Fri, 26 Jan 2018 11:47:50 -0500
 Subject: [PATCH] Fix hex conversion of PKINIT certid strings
@@ -17,7 +17,7 @@ ticket: 8636
  1 file changed, 44 insertions(+), 11 deletions(-)
 
 diff --git a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
-index 7fa2efd21..6a95f8035 100644
+index 85ca8885d..6098acc6a 100644
 --- a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 +++ b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 @@ -4640,6 +4640,43 @@ reassemble_pkcs11_name(pkinit_identity_opts *idopts)

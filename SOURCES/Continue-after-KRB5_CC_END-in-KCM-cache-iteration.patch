@@ -1,4 +1,4 @@
-From 0890a832accffe4ddfb882528346b3d9c65b351c Mon Sep 17 00:00:00 2001
+From c66f120e6eba811ba1417ce67b49a01958b1c9d1 Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Fabiano=20Fid=C3=AAncio?= <fidencio@redhat.com>
 Date: Wed, 28 Mar 2018 18:27:06 +0200
 Subject: [PATCH] Continue after KRB5_CC_END in KCM cache iteration

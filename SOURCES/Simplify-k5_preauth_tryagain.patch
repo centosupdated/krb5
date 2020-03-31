@@ -1,4 +1,4 @@
-From 9b525f2406da57eb7a064fc56398a41e2680999a Mon Sep 17 00:00:00 2001
+From e443dfe315a38607e7c9dcba219f73253d17032b Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Fri, 13 Jan 2017 20:45:48 -0500
 Subject: [PATCH] Simplify k5_preauth_tryagain()

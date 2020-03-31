@@ -1,4 +1,4 @@
-From 763420ead602d5b17b27f6bad07fdb1cc2f61119 Mon Sep 17 00:00:00 2001
+From 7c50ae9787c2fbfb479fbc513a2aeb2aff039d43 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Wed, 1 Aug 2018 15:53:12 -0400
 Subject: [PATCH] Don't include all MEMORY ccaches in collection

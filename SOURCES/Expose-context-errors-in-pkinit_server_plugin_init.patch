@@ -1,4 +1,4 @@
-From 9c0a06f38189d255575acdae5efb22b76b4c33b3 Mon Sep 17 00:00:00 2001
+From 97a39c0048344c43af4006a4b9e7da609095510d Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Mon, 13 Nov 2017 13:32:37 -0500
 Subject: [PATCH] Expose context errors in pkinit_server_plugin_init

@@ -1,4 +1,4 @@
-From 7e914206a676fb8f972c8021e97fab86a155488b Mon Sep 17 00:00:00 2001
+From 4d42f950965f16a9eb77444a99abe76a8b4ac12c Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Mon, 24 Apr 2017 02:02:36 -0400
 Subject: [PATCH] Fix in_clock_skew() and use it in AS client code

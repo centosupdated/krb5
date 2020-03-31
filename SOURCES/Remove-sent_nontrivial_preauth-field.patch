@@ -1,4 +1,4 @@
-From 34acacec560fa0bb1beeaf1f54d50e580747d731 Mon Sep 17 00:00:00 2001
+From fd44fa60948a58634a3757be7c5c52fc671e48c7 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Mon, 16 Jan 2017 13:42:18 -0500
 Subject: [PATCH] Remove sent_nontrivial_preauth field

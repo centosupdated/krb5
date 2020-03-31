@@ -1,4 +1,4 @@
-From f0eae5a57bf6904d9d64abd450f195a7ddfd897f Mon Sep 17 00:00:00 2001
+From df09bfffaf5a8e5a3c646838f7d87b16a2680cfe Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Fri, 24 Mar 2017 11:07:21 -0400
 Subject: [PATCH] Ignore dotfiles in profile includedir

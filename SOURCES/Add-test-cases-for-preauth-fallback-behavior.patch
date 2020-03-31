@@ -1,4 +1,4 @@
-From 6909a4e3aa5c41cfd896b91cc8f9560481dddfd1 Mon Sep 17 00:00:00 2001
+From e1448b09ac4e94ff8e66a7cf0315841c38c48c37 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Fri, 20 Jan 2017 12:44:12 -0500
 Subject: [PATCH] Add test cases for preauth fallback behavior

@@ -1,4 +1,4 @@
-From d59b00fd1fdcc473739f3033c0f67eb402f20d9c Mon Sep 17 00:00:00 2001
+From ffd715b98da026a6a9b3aac48de42e4f19860ce4 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Sat, 19 Aug 2017 19:09:24 -0400
 Subject: [PATCH] Fix bugs in kdcpolicy commit

@@ -1,4 +1,4 @@
-From 7221a9f695016d3e4873bb799f06665ec74387f8 Mon Sep 17 00:00:00 2001
+From 7113cdfa8b06d1f2a9512a1a69c5313a79509298 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Wed, 6 Sep 2017 12:56:37 -0400
 Subject: [PATCH] Fix make-certs.sh for OpenSSL 1.1

@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 37%{?dist}.2
+Release: 46%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -64,7 +64,6 @@ Patch147: krb5-1.11-kpasswdtest.patch
 Patch148: Improve-PKINIT-UPN-SAN-matching.patch
 Patch149: Deindent-crypto_retrieve_X509_sans.patch
 Patch152: Add-certauth-pluggable-interface.patch
-Patch153: Correct-error-handling-bug-in-prior-commit.patch
 Patch154: Add-the-client_name-kdcpreauth-callback.patch
 Patch155: Use-the-canonical-client-principal-name-for-OTP.patch
 Patch156: Remove-incomplete-PKINIT-OCSP-support.patch
@@ -129,6 +128,15 @@ Patch215: Add-a-hash-table-implementation-to-libkrb5support.patch
 Patch216: Use-a-hash-table-for-MEMORY-ccache-resolution.patch
 Patch217: Remove-incorrect-KDC-assertion.patch
 Patch218: Prefer-TCP-to-UDP-for-password-changes.patch
+Patch219: Bring-back-general-kerberos-man-page.patch
+Patch220: Modernize-kerberos-7.patch
+Patch221: Update-man-pages-to-reference-kerberos-7.patch
+Patch222: Log-when-non-root-ksu-authorization-fails.patch
+Patch223: Correct-kpasswd_server-description-in-krb5.conf-5.patch
+Patch224: Address-some-optimized-out-memset-calls.patch
+Patch225: Add-the-certauth-dbmatch-module.patch
+Patch226: Correct-error-handling-bug-in-prior-commit.patch
+Patch227: Add-PKINIT-test-case-for-generic-client-cert.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -326,7 +334,6 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch148 -p1 -b .Improve-PKINIT-UPN-SAN-matching
 %patch149 -p1 -b .Deindent-crypto_retrieve_X509_sans
 %patch152 -p1 -b .Add-certauth-pluggable-interface
-%patch153 -p1 -b .Correct-error-handling-bug-in-prior-commit
 %patch154 -p1 -b .Add-the-client_name-kdcpreauth-callback
 %patch155 -p1 -b .Use-the-canonical-client-principal-name-for-OTP
 %patch156 -p1 -b .Remove-incomplete-PKINIT-OCSP-support
@@ -391,6 +398,15 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch216 -p1 -b .Use-a-hash-table-for-MEMORY-ccache-resolution
 %patch217 -p1 -b .Remove-incorrect-KDC-assertion
 %patch218 -p1 -b .Prefer-TCP-to-UDP-for-password-changes
+%patch219 -p1 -b .Bring-back-general-kerberos-man-page
+%patch220 -p1 -b .Modernize-kerberos-7
+%patch221 -p1 -b .Update-man-pages-to-reference-kerberos-7
+%patch222 -p1 -b .Log-when-non-root-ksu-authorization-fails
+%patch223 -p1 -b .Correct-kpasswd_server-description-in-krb5.conf-5
+%patch224 -p1 -b .Address-some-optimized-out-memset-calls
+%patch225 -p1 -b .Add-the-certauth-dbmatch-module
+%patch226 -p1 -b .Correct-error-handling-bug-in-prior-commit
+%patch227 -p1 -b .Add-PKINIT-test-case-for-generic-client-cert
 
 ln NOTICE LICENSE
 
@@ -837,6 +853,7 @@ exit 0
 /%{_mandir}/man5/k5identity.5*
 /%{_mandir}/man5/k5login.5*
 /%{_mandir}/man5/krb5.conf.5*
+/%{_mandir}/man7/kerberos.7*
 %{_libdir}/libgssapi_krb5.so.*
 %{_libdir}/libgssrpc.so.*
 %{_libdir}/libk5crypto.so.*
@@ -896,13 +913,41 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
-* Thu Jul 25 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37.el_7_7.2
-- Prefer TCP to UDP for password changes
-- Resolves: #1732743
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-46
+- Add pkinit_cert_match support
+- Resolves: #1656126
 
-* Thu Jul 25 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37.el7_7.1
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-45
+- Install kerberos(7)
+- Resolves: #1704726
+
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-44
+- Address some optimized-out memset() calls
+- Resolves: #1663506
+
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-43
+- Correct kpasswd_server description in krb5.conf(5)
+- Resolves: #1498347
+
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-42
+- Log when non-root ksu authorization fails
+- Resolves: #1270927
+
+* Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-41
+- Update man pages to reference kerberos(7)
+- Resolves: #1704726
+
+* Wed Jul 24 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-40
+- Prefer TCP to UDP for password changes
+- Resolves: #1637349
+
+* Mon Jul 22 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-39
 - Remove incorrect KDC assertion
-- Resolves: #1732339
+- Resolves: #1673017
+
+* Mon Jul 22 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-38
+- Add FILE prefix to pkinit_anchors field
+- Resolves: #1661338
 
 * Tue Dec 18 2018 Robbie Harwood <rharwood@redhat.com> - 1.15.1-37
 - Bring back builtin crypto (openssl broke too many FIPS setups)

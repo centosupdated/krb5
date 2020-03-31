@@ -1,4 +1,4 @@
-From dd189f46b9e43392b842c4309c95dc7e71963261 Mon Sep 17 00:00:00 2001
+From 728d567d1c7445e89edad046d8aac5344143d51d Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Thu, 5 Oct 2017 12:54:13 -0400
 Subject: [PATCH] Add test cert with no extensions

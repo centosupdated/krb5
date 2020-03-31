@@ -1,4 +1,4 @@
-From cf528eaa89db56d5825f2b04e8d46b50bd52bd08 Mon Sep 17 00:00:00 2001
+From ba85fb83677b6e46cf35e090fbb58129adbc048b Mon Sep 17 00:00:00 2001
 From: Isaac Boukris <iboukris@gmail.com>
 Date: Sat, 15 Dec 2018 11:56:36 +0200
 Subject: [PATCH] Remove incorrect KDC assertion
@@ -23,7 +23,6 @@ version_fixed: 1.16.3
 
 (cherry picked from commit 56870f9456da78d77a667dfc03a6d90f948dc3a5)
 (cherry picked from commit 2a96564f6fd53f2e1e8424d865c02349bfe5b818)
-(cherry picked from commit a2749226a5930d15a1e31a4a4f3d9ecfb4cb250e)
 ---
  src/kdc/kdc_preauth.c     | 1 -
  src/tests/gssapi/t_s4u.py | 7 +++++++

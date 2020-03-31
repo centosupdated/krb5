@@ -1,4 +1,4 @@
-From 64c15ad2b8f4af57ffd998fc27f3781cc02bff29 Mon Sep 17 00:00:00 2001
+From 75b375abcec69421c430a0241e5c72cafd96cb7f Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Mon, 16 Jan 2017 15:09:32 -0500
 Subject: [PATCH] Continue after KDC_ERR_PREAUTH_FAILED

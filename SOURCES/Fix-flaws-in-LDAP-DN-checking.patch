@@ -1,4 +1,4 @@
-From 997e1bbb2ec662357089aa43763e138183860cc3 Mon Sep 17 00:00:00 2001
+From bc1ff677dcb45c59107c39465b032f555e3d99f6 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Fri, 12 Jan 2018 11:43:01 -0500
 Subject: [PATCH] Fix flaws in LDAP DN checking

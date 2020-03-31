@@ -1,4 +1,4 @@
-From c7c702a9fee22a0f5173d94d8b1d5c2fac975f5c Mon Sep 17 00:00:00 2001
+From 0f94f224f16f196d8d3fb56cfcf4a65bdd0f20c7 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Thu, 22 Mar 2018 20:07:17 -0400
 Subject: [PATCH] Return UPN SANs as strings
@@ -34,7 +34,7 @@ index c14f4456a..b6e4e0ac3 100644
  		    id-ms-upn-san values found in the certificate
  		    are returned */
 diff --git a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
-index a38738f45..3f106973c 100644
+index cf2f16294..3949eb9c2 100644
 --- a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 +++ b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 @@ -29,6 +29,7 @@

@@ -1,4 +1,4 @@
-From 498b43b1a58795773834c1c5bb2b61dd801b9a03 Mon Sep 17 00:00:00 2001
+From 527fafc0e0abf90c1bb3d66c31ea92a96e095f08 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Sat, 22 Apr 2017 16:51:23 -0400
 Subject: [PATCH] Allow clock skew in krb5 gss_context_time()

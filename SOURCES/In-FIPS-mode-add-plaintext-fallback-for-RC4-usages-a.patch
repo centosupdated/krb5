@@ -1,4 +1,4 @@
-From e7266b788278f019ad15d2d2fe518401e98c5645 Mon Sep 17 00:00:00 2001
+From c1f14d371be42cbe851c573d26e425ebecc2ea35 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 31 Jul 2018 13:47:26 -0400
 Subject: [PATCH] In FIPS mode, add plaintext fallback for RC4 usages and taint

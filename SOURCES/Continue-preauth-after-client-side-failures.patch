@@ -1,4 +1,4 @@
-From 0cd770449a733a8b3a853531a562c91883ccac27 Mon Sep 17 00:00:00 2001
+From d45e1ea83a6ed9eef0e7e6bfe86c8d4995a7402d Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Sat, 14 Jan 2017 13:55:22 -0500
 Subject: [PATCH] Continue preauth after client-side failures

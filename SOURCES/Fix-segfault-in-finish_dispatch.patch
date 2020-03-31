@@ -1,4 +1,4 @@
-From eb58cafce36423ece63a4c1b503a965b38527171 Mon Sep 17 00:00:00 2001
+From 9680ab4bd9f38c67ffeb249cf1572d30a1475d28 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Wed, 18 Apr 2018 14:13:28 -0400
 Subject: [PATCH] Fix segfault in finish_dispatch()

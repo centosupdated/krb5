@@ -1,4 +1,4 @@
-From ec9660539473b0fe00974b6ef30078e0f3c0041f Mon Sep 17 00:00:00 2001
+From c931cdfaa3539e42cfc57caca6b67fe9a03227e2 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Tue, 10 Jul 2018 16:17:15 -0400
 Subject: [PATCH] Use SHA-256 instead of MD5 for audit ticket IDs

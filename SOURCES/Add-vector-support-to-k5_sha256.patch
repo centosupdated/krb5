@@ -1,4 +1,4 @@
-From c886bef63a4820d12fbc956f62747840fba8a88e Mon Sep 17 00:00:00 2001
+From d8620f016248a9ee1fbb93aa773eb3952b99fd3d Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Sat, 3 Feb 2018 20:53:42 -0500
 Subject: [PATCH] Add vector support to k5_sha256()

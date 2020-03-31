@@ -1,4 +1,4 @@
-From 3c73ffd2ae4237e449808768d76b2869f8dffe8f Mon Sep 17 00:00:00 2001
+From a3f548a88d0bbf16ccc60843fb72e02e32a765f3 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Tue, 5 Jun 2018 14:01:05 -0400
 Subject: [PATCH] Add k5_dir_filenames() to libkrb5support

@@ -1,4 +1,4 @@
-From 44fdcedd2a61cd40fe68aef533c878b5f2f665a8 Mon Sep 17 00:00:00 2001
+From b3472e687181719dec6561c96aca6036b34865a5 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Tue, 20 Dec 2016 16:06:24 -0500
 Subject: [PATCH] Properly scope per-request preauth data

@@ -1,4 +1,4 @@
-From 1f7d42707585e552842455857070fff8957fcb7c Mon Sep 17 00:00:00 2001
+From 0bcadcebe22566a3bebd95974603b6b6593a4119 Mon Sep 17 00:00:00 2001
 From: Simo Sorce <simo@redhat.com>
 Date: Thu, 30 Mar 2017 11:27:09 -0400
 Subject: [PATCH] Add support to query the SSF of a GSS context

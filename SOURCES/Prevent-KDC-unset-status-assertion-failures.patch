@@ -1,4 +1,4 @@
-From 3b2376b47a9f1fc7dfd138d4ecc70e5d8897dc2b Mon Sep 17 00:00:00 2001
+From 3b9e328664c92d95e7e3ec3c14cb6c7cbac4c05d Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Thu, 13 Jul 2017 12:14:20 -0400
 Subject: [PATCH] Prevent KDC unset status assertion failures

@@ -1,4 +1,4 @@
-From c88c2328ed284996a61281ae84dddbdff044e1d5 Mon Sep 17 00:00:00 2001
+From d65bcba04f0051ac3ad74be7415da85b1c80a0ad Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Wed, 11 Jan 2017 10:49:30 -0500
 Subject: [PATCH] Add test case for PKINIT DH renegotiation

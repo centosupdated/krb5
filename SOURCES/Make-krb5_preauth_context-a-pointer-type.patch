@@ -1,4 +1,4 @@
-From 676588d0f878a1b235805c9cf3fb28f14d55638a Mon Sep 17 00:00:00 2001
+From 3645da2a06ee69c846823e8335b5fd8a608f059a Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Tue, 20 Dec 2016 15:25:29 -0500
 Subject: [PATCH] Make krb5_preauth_context a pointer type

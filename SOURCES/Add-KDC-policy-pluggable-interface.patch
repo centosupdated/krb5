@@ -1,4 +1,4 @@
-From f12b57979012f93b339982ba335093d7c0d364f7 Mon Sep 17 00:00:00 2001
+From 7ed63b6bdeff7b94775432415682051eca479071 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 27 Jun 2017 17:15:39 -0400
 Subject: [PATCH] Add KDC policy pluggable interface

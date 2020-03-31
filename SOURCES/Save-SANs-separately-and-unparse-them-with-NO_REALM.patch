@@ -1,4 +1,4 @@
-From 38692624d6e2f23309f6652c98dd04b0af37308c Mon Sep 17 00:00:00 2001
+From c796a84ffa455b60e08508f4b706f7ecae0054de Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Thu, 22 Mar 2018 19:46:22 -0400
 Subject: [PATCH] Save SANs separately and unparse them with NO_REALM
@@ -26,7 +26,7 @@ index a0176acad..c14f4456a 100644
  
  /*
 diff --git a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
-index 1eb273808..a38738f45 100644
+index 34ed7afaf..cf2f16294 100644
 --- a/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 +++ b/src/plugins/preauth/pkinit/pkinit_crypto_openssl.c
 @@ -5110,6 +5110,9 @@ crypto_cert_free_matching_data(krb5_context context,

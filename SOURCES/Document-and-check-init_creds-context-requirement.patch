@@ -1,4 +1,4 @@
-From 7a9917db6b72d47cd19fb54dc34fc409353a3ea4 Mon Sep 17 00:00:00 2001
+From 86fd6a4e1a768eff55aa3df6bc5794dfa63b801f Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Mon, 9 Jan 2017 11:44:29 -0500
 Subject: [PATCH] Document and check init_creds context requirement

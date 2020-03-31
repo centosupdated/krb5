@@ -1,4 +1,4 @@
-From f181bf6ee4ff66489895a8c543521cbec253d1f9 Mon Sep 17 00:00:00 2001
+From 6eda4c6a2cd301418b2efbfd737a86079abb02e9 Mon Sep 17 00:00:00 2001
 From: Greg Hudson <ghudson@mit.edu>
 Date: Wed, 17 May 2017 15:14:15 -0400
 Subject: [PATCH] Use krb5_timestamp where appropriate
