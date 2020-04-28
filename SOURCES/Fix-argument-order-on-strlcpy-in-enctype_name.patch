@@ -1,4 +1,4 @@
-From 3a64eb3477e0e60d447c99f86b7bf4fd1259cb58 Mon Sep 17 00:00:00 2001
+From 9a38af6aa136fdc92d5e0f1591c1647aec498f5a Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 17 Sep 2019 18:29:15 -0400
 Subject: [PATCH] Fix argument order on strlcpy() in enctype_name()
