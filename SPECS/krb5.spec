@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 46%{?dist}
+Release: 50%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -137,6 +137,9 @@ Patch224: Address-some-optimized-out-memset-calls.patch
 Patch225: Add-the-certauth-dbmatch-module.patch
 Patch226: Correct-error-handling-bug-in-prior-commit.patch
 Patch227: Add-PKINIT-test-case-for-generic-client-cert.patch
+Patch228: Do-expiration-warnings-for-all-init_creds-APIs.patch
+Patch229: Remove-vestigial-svr_principal.c-code.patch
+Patch230: Fix-LDAP-policy-enforcement-of-pw_expiration.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -407,6 +410,9 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch225 -p1 -b .Add-the-certauth-dbmatch-module
 %patch226 -p1 -b .Correct-error-handling-bug-in-prior-commit
 %patch227 -p1 -b .Add-PKINIT-test-case-for-generic-client-cert
+%patch228 -p1 -b .Do-expiration-warnings-for-all-init_creds-APIs
+%patch229 -p1 -b .Remove-vestigial-svr_principal.c-code
+%patch230 -p1 -b .Fix-LDAP-policy-enforcement-of-pw_expiration
 
 ln NOTICE LICENSE
 
@@ -537,12 +543,11 @@ popd
 %{__cc} -fPIC -shared -o noport.so -Wall -Wextra $RPM_SOURCE_DIR/noport.c
 
 %check
-# Alright, this much is still a work in progress.
-%if %{?__isa_bits:%{__isa_bits}}%{!?__isa_bits:32} == 64
-if hostname | grep -q build ; then
-	sleep 600
-fi
-%endif
+
+# The brew builders for this architecture are wildly unreliable.  We
+# run the full upstream suite separately on all arches anyway - this
+# is just a smoke test.
+%ifnarch s390x
 
 # Set things up to use the test wrappers.
 NSS_WRAPPER_HOSTNAME=test.example.com ; export NSS_WRAPPER_HOSTNAME
@@ -562,6 +567,8 @@ make -C src/kdc check TMPDIR=%{_tmppath}
 keyctl session - make -C src/appl check TMPDIR=%{_tmppath}
 make -C src/clients check TMPDIR=%{_tmppath}
 keyctl session - make -C src/util check TMPDIR=%{_tmppath}
+
+%endif # ifarch s390x
 
 %install
 [ "$RPM_BUILD_ROOT" != '/' ] && rm -rf -- $RPM_BUILD_ROOT
@@ -913,6 +920,22 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Mon Apr 06 2020 Robbie Harwood <rharwood@redhat.com> - 1.15.1-50
+- Disable smoke tests on s390x and remove sleep
+- Resolves: #1782492
+
+* Mon Apr 06 2020 Robbie Harwood <rharwood@redhat.com> - 1.15.1-49
+- Fix LDAP policy enforcement of pw_expiration
+- Resolves: #1782492
+
+* Mon Apr 06 2020 Robbie Harwood <rharwood@redhat.com> - 1.15.1-48
+- Fix LDAP policy enforcement of pw_expiration
+- Resolves: #1782492
+
+* Mon Apr 06 2020 Robbie Harwood <rharwood@redhat.com> - 1.15.1-47
+- Do expiration warnings for all init_creds APIs
+- Resolves: #1733289
+
 * Mon Jul 29 2019 Robbie Harwood <rharwood@redhat.com> - 1.15.1-46
 - Add pkinit_cert_match support
 - Resolves: #1656126
