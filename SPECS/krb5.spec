@@ -12,13 +12,13 @@
 %global prerelease %{nil}
 
 # Should be in form 5.0, 6.1, etc.
-%global kdbversion 7.0
+%global kdbversion 8.0
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.17
+Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 18%{?dist}
+Release: 5%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.17/krb5-%{version}%{prerelease}.tar.gz
@@ -46,37 +46,33 @@ Source33: krb5kdc.logrotate
 Source34: kadmind.logrotate
 Source39: krb5-krb5kdc.conf
 
-Patch26: krb5-1.12.1-pam.patch
-Patch27: krb5-1.17-beta1-selinux-label.patch
-Patch28: krb5-1.12-ksu-path.patch
-Patch29: krb5-1.12-ktany.patch
-Patch30: krb5-1.15-beta1-buildconf.patch
-Patch31: krb5-1.3.1-dns.patch
-Patch32: krb5-1.12-api.patch
-Patch33: krb5-1.13-dirsrv-accountlock.patch
-Patch34: krb5-1.9-debuginfo.patch
-Patch35: krb5-1.11-run_user_0.patch
-Patch36: krb5-1.11-kpasswdtest.patch
-Patch88: Add-tests-for-KCM-ccache-type.patch
-Patch89: Properly-size-ifdef-in-k5_cccol_lock.patch
-Patch90: Fix-memory-leak-in-none-replay-cache-type.patch
-Patch91: Address-some-optimized-out-memset-calls.patch
-Patch95: In-rd_req_dec-always-log-non-permitted-enctypes.patch
-Patch96: In-kpropd-debug-log-proper-ticket-enctype-names.patch
-Patch97: Make-etype-names-in-KDC-logs-human-readable.patch
-Patch98: Mark-deprecated-enctypes-when-used.patch
-Patch99: Add-function-and-enctype-flag-for-deprecations.patch
-Patch100: Fix-argument-order-on-strlcpy-in-enctype_name.patch
-Patch101: Fix-KCM-client-time-offset-propagation.patch
-Patch102: Add-soft-pkcs11-source-code.patch
-Patch103: Use-imported-soft-pkcs11-for-tests.patch
-Patch104: Fix-Coverity-defects-in-soft-pkcs11-test-code.patch
-Patch105: Fix-memory-leaks-in-soft-pkcs11-code.patch
-Patch106: Avoid-alignment-warnings-in-openssl-rc4.c.patch
-Patch107: Use-backported-version-of-OpenSSL-3-KDF-interface.patch
-Patch108: krb5-1.17post6-FIPS-with-PRNG-and-RADIUS-and-MD4.patch
-Patch109: krb5-1.17post2-DES-3DES-fixups.patch
-Patch110: Put-KDB-authdata-first.patch
+Patch1: downstream-ksu-pam-integration.patch
+Patch2: downstream-SELinux-integration.patch
+Patch3: downstream-Adjust-build-configuration.patch
+Patch4: downstream-netlib-and-dns.patch
+Patch5: downstream-fix-debuginfo-with-y.tab.c.patch
+Patch6: downstream-Remove-3des-support.patch
+Patch7: rhel-Use-backported-version-of-OpenSSL-3-KDF-interfa.patch
+Patch108: downstream-FIPS-with-PRNG-and-RADIUS-and-MD4.patch
+Patch110: Allow-certauth-modules-to-set-hw-authent-flag.patch
+Patch112: Refresh-manually-acquired-creds-from-client-keytab.patch
+Patch114: Add-finalization-safety-check-to-com_err.patch
+Patch115: Eliminate-redundant-PKINIT-responder-invocation.patch
+Patch116: Correctly-import-service-GSS-host-based-name.patch
+Patch117: Do-expiration-warnings-for-all-init_creds-APIs.patch
+Patch118: Pass-gss_localname-through-SPNEGO.patch
+Patch119: Omit-KDC-indicator-check-for-S4U2Self-requests.patch
+Patch120: Fix-typo-in-in-in-the-ksu-man-page.patch
+Patch121: Omit-PA_FOR_USER-if-we-can-t-compute-its-checksum.patch
+Patch122: Improve-negoex_parse_token-code-hygiene.patch
+Patch123: Refactor-krb5-GSS-checksum-handling.patch
+Patch124: Implement-GSS_C_CHANNEL_BOUND_FLAG.patch
+Patch125: Implement-KERB_AP_OPTIONS_CBT-server-side.patch
+Patch126: Add-client_aware_channel_bindings-option.patch
+Patch127: Pass-channel-bindings-through-SPNEGO.patch
+Patch128: Add-channel-bindings-tests.patch
+Patch129: Ignore-bad-enctypes-in-krb5_string_to_keysalts.patch
+Patch130: Fix-leak-in-KERB_AP_OPTIONS_CBT-server-support.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -261,9 +257,6 @@ interface is not considered stable.
 %prep
 %autosetup -S git -n %{name}-%{version}%{prerelease} -a 3
 ln NOTICE LICENSE
-
-# Take the execute bit off of documentation.
-chmod -x doc/ccapi/*.html
 
 # Generate an FDS-compatible LDIF file.
 inldif=src/plugins/kdb/ldap/libkdb_ldap/kerberos.ldif
@@ -690,6 +683,46 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Aug 04 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-5
+- Fix leak in KERB_AP_OPTIONS_CBT server support
+- Resolves: #1860831
+
+* Tue Jul 28 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-4
+- Ignore bad enctypes in krb5_string_to_keysalts()
+- Resolves: #1858322
+
+* Mon Jun 15 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-3
+- Match Heimdal behavior for channel bindings
+- Code hygiene + test stability fix included
+- Resolves: #1840518
+
+* Wed May 27 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-2
+- Drop DES3 from sample kdc.conf
+- Resolves: #1802334
+
+* Fri May 22 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-1
+- New upstream release (1.18.2)
+- Resolves: #1802334
+
+* Fri May 08 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.1-3
+- Omit KDC indicator check for S4U2Self requests
+- Resolves: #1802334
+
+* Tue Apr 28 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.1-2
+- Pass gss_localname() through SPNEGO
+- Resolves: #1802334
+
+* Tue Apr 14 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.1-1
+- New upstream version (1.18.1)
+- Resolves: #1802334
+
+* Tue Apr 07 2020 Robbie Harwood <rharwood@redhat.com> - 1.18-1
+- New upstream version (1.18)
+- Resolves: #1802334
+- Resolves: #1820311
+- Resolves: #1791062
+- Resolves: #1784655
+
 * Wed Feb 19 2020 Robbie Harwood <rharwood@redhat.com> - 1.17-18
 - Put KDB authdata first
 - Resolves: #1800575
