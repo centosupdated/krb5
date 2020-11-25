@@ -1,4 +1,4 @@
-From 5f485a8d9db27ef266a8c45626a9b9cc3616f581 Mon Sep 17 00:00:00 2001
+From 54dade355262fafab54572384c4215cc6c63ecfb Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Thu, 20 Aug 2020 17:49:29 -0400
 Subject: [PATCH] Unify kvno option documentation
