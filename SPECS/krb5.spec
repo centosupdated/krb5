@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 9%{?dist}
+Release: 10%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -688,6 +688,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Mon May 03 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-10
+- Update tmpfiles dropin to use /run instead of /var/run
+- Resolves: #1945679
+
 * Tue Apr 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-9
 - Add support for start_realm cache config
 - Resolves: #1901195
