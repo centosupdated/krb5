@@ -18,12 +18,12 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 5%{?dist}
+Release: 8%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
-Source0: https://web.mit.edu/kerberos/dist/krb5/1.17/krb5-%{version}%{prerelease}.tar.gz
+Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
 # rharwood has trust path to signing key and verifies on check-in
-Source1: https://web.mit.edu/kerberos/dist/krb5/1.17/krb5-%{version}%{prerelease}.tar.gz.asc
+Source1: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz.asc
 # This source is generated during the build because it is documentation.
 # To override this behavior (e.g., new upstream version), do:
 #     tar cfT krb5-1.15.2-pdfs.tar /dev/null
@@ -53,7 +53,7 @@ Patch4: downstream-netlib-and-dns.patch
 Patch5: downstream-fix-debuginfo-with-y.tab.c.patch
 Patch6: downstream-Remove-3des-support.patch
 Patch7: rhel-Use-backported-version-of-OpenSSL-3-KDF-interfa.patch
-Patch108: downstream-FIPS-with-PRNG-and-RADIUS-and-MD4.patch
+Patch8: downstream-FIPS-with-PRNG-and-RADIUS-and-MD4-5.patch
 Patch110: Allow-certauth-modules-to-set-hw-authent-flag.patch
 Patch112: Refresh-manually-acquired-creds-from-client-keytab.patch
 Patch114: Add-finalization-safety-check-to-com_err.patch
@@ -73,6 +73,9 @@ Patch127: Pass-channel-bindings-through-SPNEGO.patch
 Patch128: Add-channel-bindings-tests.patch
 Patch129: Ignore-bad-enctypes-in-krb5_string_to_keysalts.patch
 Patch130: Fix-leak-in-KERB_AP_OPTIONS_CBT-server-support.patch
+Patch131: Unify-kvno-option-documentation.patch
+Patch132: Document-k-option-in-kvno-1-synopsis.patch
+Patch133: Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -683,6 +686,26 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Dec 16 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8
+- Add recursion limit for ASN.1 indefinite lengths (CVE-2020-28196)
+- Resolves: #1906492
+
+* Tue Nov 24 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-7
+- Document -k option in kvno(1) synopsis
+- Resolves: #1869055
+
+* Wed Oct 21 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-6
+- Enable MD5 override for FIPS RADIUS
+- Resolves: #1872689
+
+* Thu Oct 15 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-5.2
+- Unify kvno option documentation
+- Resolves: #1869055
+
+* Wed Oct 14 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-5.1
+- Fix upstream URLs in spec file
+- Resolves: #1868039
+
 * Tue Aug 04 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-5
 - Fix leak in KERB_AP_OPTIONS_CBT server support
 - Resolves: #1860831
