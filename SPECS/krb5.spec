@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 10%{?dist}
+Release: 12%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -78,6 +78,12 @@ Patch132: Unify-kvno-option-documentation.patch
 Patch133: Document-k-option-in-kvno-1-synopsis.patch
 Patch134: Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
 Patch135: Add-support-for-start_realm-cache-config.patch
+Patch136: Add-APIs-for-marshalling-credentials.patch
+Patch137: Add-KCM_OP_GET_CRED_LIST-for-faster-iteration.patch
+Patch138: Fix-KCM-flag-transmission-for-remove_cred.patch
+Patch139: Make-KCM-iteration-fallback-work-with-sssd-kcm.patch
+Patch140: Use-KCM_OP_RETRIEVE-in-KCM-client.patch
+Patch141: Fix-KCM-retrieval-support-for-sssd.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -688,6 +694,14 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Thu Jun 10 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-12
+- Backport KCM performance enablements
+- Resolves: #1956388
+
+* Thu Jun 10 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-11
+- Add APIs for marshalling credentials
+- Resolves: #1964619
+
 * Mon May 03 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-10
 - Update tmpfiles dropin to use /run instead of /var/run
 - Resolves: #1945679
