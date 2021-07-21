@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 12%{?dist}
+Release: 13%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -84,6 +84,7 @@ Patch138: Fix-KCM-flag-transmission-for-remove_cred.patch
 Patch139: Make-KCM-iteration-fallback-work-with-sssd-kcm.patch
 Patch140: Use-KCM_OP_RETRIEVE-in-KCM-client.patch
 Patch141: Fix-KCM-retrieval-support-for-sssd.patch
+Patch142: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -694,6 +695,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Jul 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-13
+- Fix KDC null deref on bad encrypted challenge (CVE-2021-36222)
+- Resolves: #1983729
+
 * Thu Jun 10 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-12
 - Backport KCM performance enablements
 - Resolves: #1956388
