@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 8%{?dist}
+Release: 8.3%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -76,6 +76,8 @@ Patch130: Fix-leak-in-KERB_AP_OPTIONS_CBT-server-support.patch
 Patch131: Unify-kvno-option-documentation.patch
 Patch132: Document-k-option-in-kvno-1-synopsis.patch
 Patch133: Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
+Patch134: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
+Patch135: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -686,6 +688,18 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Aug 25 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.3
+- Fix KDC null deref on TGS inner body null server (CVE-2021-37750)
+- Resolves: #1997600
+
+* Wed Jul 21 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.2
+- Rebuild for rpminspect; no code changes
+- Resolves: #1983728
+
+* Tue Jul 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.1
+- Fix KDC null deref on bad encrypted challenge (CVE-2021-36222)
+- Resolves: #1983728
+
 * Wed Dec 16 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8
 - Add recursion limit for ASN.1 indefinite lengths (CVE-2020-28196)
 - Resolves: #1906492
