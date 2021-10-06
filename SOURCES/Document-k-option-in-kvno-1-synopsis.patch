@@ -1,4 +1,4 @@
-From e9200e874f33defec7193c11a093675b70e588b6 Mon Sep 17 00:00:00 2001
+From 5c1c391a80edd8ceb9e8bba9f7bdfb6639883ae6 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Tue, 24 Nov 2020 12:52:02 -0500
 Subject: [PATCH] Document -k option in kvno(1) synopsis
@@ -14,7 +14,7 @@ synopsis, option descriptions, and xusage(), but missed one option.
  2 files changed, 2 insertions(+)
 
 diff --git a/doc/user/user_commands/kvno.rst b/doc/user/user_commands/kvno.rst
-index 53e569651..00689ab4c 100644
+index 65c44e1c0..93a5132b2 100644
 --- a/doc/user/user_commands/kvno.rst
 +++ b/doc/user/user_commands/kvno.rst
 @@ -9,6 +9,7 @@ SYNOPSIS
@@ -26,7 +26,7 @@ index 53e569651..00689ab4c 100644
  [**-u** | **-S** *sname*]
  [**-P**]
 diff --git a/src/man/kvno.man b/src/man/kvno.man
-index e156df723..3eeab41b2 100644
+index 22318324d..4e5b43b3b 100644
 --- a/src/man/kvno.man
 +++ b/src/man/kvno.man
 @@ -35,6 +35,7 @@ level margin: \\n[rst2man-indent\\n[rst2man-indent-level]]
