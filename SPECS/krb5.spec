@@ -18,7 +18,7 @@ Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.18.2
 # for prerelease, should be e.g., 0.% {prerelease}.1% { ?dist } (without spaces)
-Release: 8.3%{?dist}
+Release: 14%{?dist}
 
 # lookaside-cached sources; two downloads and a build artifact
 Source0: https://web.mit.edu/kerberos/dist/krb5/1.18/krb5-%{version}%{prerelease}.tar.gz
@@ -71,13 +71,21 @@ Patch125: Implement-KERB_AP_OPTIONS_CBT-server-side.patch
 Patch126: Add-client_aware_channel_bindings-option.patch
 Patch127: Pass-channel-bindings-through-SPNEGO.patch
 Patch128: Add-channel-bindings-tests.patch
-Patch129: Ignore-bad-enctypes-in-krb5_string_to_keysalts.patch
-Patch130: Fix-leak-in-KERB_AP_OPTIONS_CBT-server-support.patch
-Patch131: Unify-kvno-option-documentation.patch
-Patch132: Document-k-option-in-kvno-1-synopsis.patch
-Patch133: Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
-Patch134: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
-Patch135: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
+Patch129: Add-three-kvno-options-from-Heimdal-kgetcred.patch
+Patch130: Ignore-bad-enctypes-in-krb5_string_to_keysalts.patch
+Patch131: Fix-leak-in-KERB_AP_OPTIONS_CBT-server-support.patch
+Patch132: Unify-kvno-option-documentation.patch
+Patch133: Document-k-option-in-kvno-1-synopsis.patch
+Patch134: Add-recursion-limit-for-ASN.1-indefinite-lengths.patch
+Patch135: Add-support-for-start_realm-cache-config.patch
+Patch136: Add-APIs-for-marshalling-credentials.patch
+Patch137: Add-KCM_OP_GET_CRED_LIST-for-faster-iteration.patch
+Patch138: Fix-KCM-flag-transmission-for-remove_cred.patch
+Patch139: Make-KCM-iteration-fallback-work-with-sssd-kcm.patch
+Patch140: Use-KCM_OP_RETRIEVE-in-KCM-client.patch
+Patch141: Fix-KCM-retrieval-support-for-sssd.patch
+Patch142: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
+Patch143: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -688,17 +696,29 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
-* Wed Aug 25 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.3
+* Wed Aug 25 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-14
 - Fix KDC null deref on TGS inner body null server (CVE-2021-37750)
-- Resolves: #1997600
+- Resolves: #1997601
 
-* Wed Jul 21 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.2
-- Rebuild for rpminspect; no code changes
-- Resolves: #1983728
-
-* Tue Jul 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8.1
+* Tue Jul 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-13
 - Fix KDC null deref on bad encrypted challenge (CVE-2021-36222)
-- Resolves: #1983728
+- Resolves: #1983729
+
+* Thu Jun 10 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-12
+- Backport KCM performance enablements
+- Resolves: #1956388
+
+* Thu Jun 10 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-11
+- Add APIs for marshalling credentials
+- Resolves: #1964619
+
+* Mon May 03 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-10
+- Update tmpfiles dropin to use /run instead of /var/run
+- Resolves: #1945679
+
+* Tue Apr 20 2021 Robbie Harwood <rharwood@redhat.com> - 1.18.2-9
+- Add support for start_realm cache config
+- Resolves: #1901195
 
 * Wed Dec 16 2020 Robbie Harwood <rharwood@redhat.com> - 1.18.2-8
 - Add recursion limit for ASN.1 indefinite lengths (CVE-2020-28196)

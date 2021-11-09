@@ -1,4 +1,4 @@
-From c11cbb496dae9a133e8a3b503d9944392509491f Mon Sep 17 00:00:00 2001
+From 4e8579f0a41b66ed8029f21a52082e1c27ab3996 Mon Sep 17 00:00:00 2001
 From: Joseph Sutton <josephsutton@catalyst.net.nz>
 Date: Wed, 7 Jul 2021 11:47:44 +1200
 Subject: [PATCH] Fix KDC null deref on bad encrypted challenge
@@ -26,7 +26,6 @@ ticket: 9007
 version_fixed: 1.18.4
 
 (cherry picked from commit c4a406095b3ea4a67ae5b8ea586cbe9abdbae76f)
-(cherry picked from commit 4e8579f0a41b66ed8029f21a52082e1c27ab3996)
 ---
  src/kdc/kdc_preauth_ec.c      |  3 ++-
  src/tests/Makefile.in         |  1 +
