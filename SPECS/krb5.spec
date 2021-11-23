@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 50%{?dist}
+Release: 51%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -140,6 +140,7 @@ Patch227: Add-PKINIT-test-case-for-generic-client-cert.patch
 Patch228: Do-expiration-warnings-for-all-init_creds-APIs.patch
 Patch229: Remove-vestigial-svr_principal.c-code.patch
 Patch230: Fix-LDAP-policy-enforcement-of-pw_expiration.patch
+Patch231: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -413,6 +414,7 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch228 -p1 -b .Do-expiration-warnings-for-all-init_creds-APIs
 %patch229 -p1 -b .Remove-vestigial-svr_principal.c-code
 %patch230 -p1 -b .Fix-LDAP-policy-enforcement-of-pw_expiration
+%patch231 -p1 -b .Fix-KDC-null-deref-on-TGS-inner-body-null-server
 
 ln NOTICE LICENSE
 
@@ -920,6 +922,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Wed Oct 20 2021 Antonio Torres <antorres@redhat.com> - 1.15.1-51
+- Fix KDC null deref on TGS inner body null server (CVE-2021-37750)
+- Resolves: #1997599
+
 * Mon Apr 06 2020 Robbie Harwood <rharwood@redhat.com> - 1.15.1-50
 - Disable smoke tests on s390x and remove sleep
 - Resolves: #1782492
