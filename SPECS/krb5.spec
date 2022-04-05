@@ -42,7 +42,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.19.1
-Release: %{?zdpd}13%{?dist}
+Release: %{?zdpd}15%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz
@@ -90,6 +90,7 @@ Patch25: Allow-kinit-with-keytab-to-defer-canonicalization.patch
 Patch26: Fix-kadmin-k-with-fallback-or-referral-realm.patch
 Patch27: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
 Patch28: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
+Patch29: Use-SHA256-instead-of-SHA1-for-PKINIT-CMS-digest.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -646,6 +647,13 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Mon Mar 14 2022 Julien Rische <jrische@redhat.com> - 1.19.1-15
+- Use SHA-256 instead of SHA-1 for PKINIT CMS digest
+
+* Thu Feb 24 2022 Julien Rische <jrische@redhat.com> - 1.19.1-14
+- Bypass FIPS restrictions to use KRB5KDF in case AES SHA-1 HMAC is enabled
+- Lazily load MD4/5 from OpenSSL if using RADIUS or RC4 enctype in FIPS mode
+
 * Fri Dec 17 2021 Antonio Torres <antorres@redhat.com> - 1.19.1-13
 - Remove -specs= from krb5-config output
 - Resolves #1997021
