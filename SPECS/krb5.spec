@@ -42,7 +42,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.19.1
-Release: %{?zdpd}15%{?dist}
+Release: %{?zdpd}22%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz
@@ -91,6 +91,13 @@ Patch26: Fix-kadmin-k-with-fallback-or-referral-realm.patch
 Patch27: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
 Patch28: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 Patch29: Use-SHA256-instead-of-SHA1-for-PKINIT-CMS-digest.patch
+Patch30: downstream-Use-newly-enforced-dejagnu-path-naming-convention.patch
+Patch31: Try-harder-to-avoid-password-change-replay-errors.patch
+Patch32: Add-configure-variable-for-default-PKCS-11-module.patch
+Patch33: downstream-Allow-krad-UDP-TCP-localhost-connection-with-FIPS.patch
+Patch34: krb5-krad-remote.patch
+Patch35: krb5-krad-larger-attrs.patch
+Patch36: Set-reasonable-supportedCMSTypes-in-PKINIT.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -250,7 +257,7 @@ popd
 # builds going on the same host don't step on each other.
 cfg="src/kadmin/testing/proto/kdc.conf.proto \
      src/kadmin/testing/proto/krb5.conf.proto \
-     src/lib/kadm5/unit-test/api.current/init-v2.exp \
+     src/lib/kadm5/testsuite/api.current/init-v2.exp \
      src/util/k5test.py"
 LONG_BIT=`getconf LONG_BIT`
 PORT=`expr 61000 + $LONG_BIT - 48`
@@ -284,6 +291,7 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
     CFLAGS="$CFLAGS" \
     CPPFLAGS="$CPPFLAGS" \
     SS_LIB="-lss" \
+    PKCS11_MODNAME="p11-kit-proxy.so" \
     --enable-shared \
     --runstatedir=/run \
     --localstatedir=%{_var}/kerberos \
@@ -647,6 +655,29 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Fri Jul 08 2022 Julien Rische <jrische@redhat.com> - 1.19.1-22
+- Restore "supportedCMSTypes" attribute in PKINIT preauth requests
+- Set SHA-512 or SHA-256 with RSA as preferred CMS signature algorithms
+- Resolves: rhbz#2068935
+
+* Thu Jun 23 2022 Julien Rische <jrische@redhat.com> - 1.19.1-21
+- Fix libkrad client cleanup
+- Allow use of larger RADIUS attributes in krad library
+- Resolves: rhbz#2100351
+
+* Thu May 12 2022 Julien Rische <jrische@redhat.com> - 1.19.1-20
+- Fix OpenSSL 3 MD5 encyption in FIPS mode
+- Allow libkrad UDP/TCP connection to localhost in FIPS mode
+- Resolves: rhbz#2068458
+
+* Mon May 02 2022 Julien Rische <jrische@redhat.com> - 1.19.1-19
+- Use p11-kit as default PKCS11 module
+- Resolves: rhbz#2030981
+
+* Tue Apr 26 2022 Julien Rische <jrische@redhat.com> - 1.19.1-18
+- Try harder to avoid password change replay errors
+- Resolves: rhbz#2075186
+
 * Mon Mar 14 2022 Julien Rische <jrische@redhat.com> - 1.19.1-15
 - Use SHA-256 instead of SHA-1 for PKINIT CMS digest
 
