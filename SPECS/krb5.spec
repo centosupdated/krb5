@@ -42,7 +42,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.19.1
-Release: %{?zdpd}22%{?dist}
+Release: %{?zdpd}23%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz
@@ -98,6 +98,7 @@ Patch33: downstream-Allow-krad-UDP-TCP-localhost-connection-with-FIPS.patch
 Patch34: krb5-krad-remote.patch
 Patch35: krb5-krad-larger-attrs.patch
 Patch36: Set-reasonable-supportedCMSTypes-in-PKINIT.patch
+Patch37: Make-kprop-work-for-dump-files-larger-than-4GB.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -655,6 +656,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Oct 18 2022 Julien Rische <jrische@redhat.com> - 1.19.1-23
+- Fix kprop for propagating dump files larger than 4GB
+- Resolves: rhbz#2133014
+
 * Fri Jul 08 2022 Julien Rische <jrische@redhat.com> - 1.19.1-22
 - Restore "supportedCMSTypes" attribute in PKINIT preauth requests
 - Set SHA-512 or SHA-256 with RSA as preferred CMS signature algorithms
