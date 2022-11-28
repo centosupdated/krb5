@@ -12,7 +12,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.15.1
-Release: 54%{?dist}
+Release: 55%{?dist}
 
 # - Maybe we should explode from the now-available-to-everybody tarball instead?
 # http://web.mit.edu/kerberos/dist/krb5/1.13/krb5-1.13.2-signed.tar
@@ -143,6 +143,7 @@ Patch230: Fix-LDAP-policy-enforcement-of-pw_expiration.patch
 Patch231: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
 Patch232: Use-SHA256-instead-of-SHA1-for-PKINIT-CMS-digest.patch
 Patch233: Try-harder-to-avoid-password-change-replay-errors.patch
+Patch234: Fix-integer-overflows-in-PAC-parsing.patch
 
 License: MIT
 URL: http://web.mit.edu/kerberos/www/
@@ -419,6 +420,7 @@ ONLY by kerberos itself. Do not depend on this package.
 %patch231 -p1 -b .Fix-KDC-null-deref-on-TGS-inner-body-null-server
 %patch232 -p1 -b .Use-SHA256-instead-of-SHA1-for-PKINIT-CMS-digest
 %patch233 -p1 -b .Try-harder-to-avoid-password-change-replay-errors
+%patch234 -p1 -b .Fix-integer-overflows-in-PAC-parsing
 
 ln NOTICE LICENSE
 
@@ -926,6 +928,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Nov 08 2022 Julien Rische <jrische@redhat.com> - 1.15.1-55
+- Fix integer overflows in PAC parsing (CVE-2022-42898)
+- Resolves: rhbz#2140961
+
 * Wed Apr 27 2022 Julien Rische <jrische@redhat.com> - 1.15.1-54
 - Try harder to avoid password change replay errors
 - Resolves: #2063163
