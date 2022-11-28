@@ -42,7 +42,7 @@
 Summary: The Kerberos network authentication system
 Name: krb5
 Version: 1.19.1
-Release: %{?zdpd}23%{?dist}
+Release: %{?zdpd}24%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
 Source0: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz
@@ -99,6 +99,7 @@ Patch34: krb5-krad-remote.patch
 Patch35: krb5-krad-larger-attrs.patch
 Patch36: Set-reasonable-supportedCMSTypes-in-PKINIT.patch
 Patch37: Make-kprop-work-for-dump-files-larger-than-4GB.patch
+Patch38: Fix-integer-overflows-in-PAC-parsing.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -656,6 +657,10 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
+* Tue Nov 08 2022 Julien Rische <jrische@redhat.com> - 1.19.1-24
+- Fix integer overflows in PAC parsing (CVE-2022-42898)
+- Resolves: rhbz#2140970
+
 * Tue Oct 18 2022 Julien Rische <jrische@redhat.com> - 1.19.1-23
 - Fix kprop for propagating dump files larger than 4GB
 - Resolves: rhbz#2133014
