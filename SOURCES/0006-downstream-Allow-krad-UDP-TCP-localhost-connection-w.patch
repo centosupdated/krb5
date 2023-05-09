@@ -1,7 +1,8 @@
-From 790f485cf57e4de65351c29c41666db6370ef367 Mon Sep 17 00:00:00 2001
+From 813f3840c7b9f32c1d96dcd847be91fe545653eb Mon Sep 17 00:00:00 2001
 From: Julien Rische <jrische@redhat.com>
 Date: Thu, 5 May 2022 17:15:12 +0200
-Subject: [PATCH] Allow krad UDP/TCP localhost connection with FIPS
+Subject: [PATCH] [downstream] Allow krad UDP/TCP localhost connection
+ with FIPS
 
 libkrad allows to establish connections only to UNIX socket in FIPS
 mode, because MD5 digest is not considered safe enough to be used for
@@ -11,13 +12,13 @@ UDP ports.
 This commit allows TCP or UDP connections in FIPS mode if destination is
 localhost.
 
-Resolves: rhbz#2068458
+Resolves: rhbz#2082189
 ---
- src/lib/krad/remote.c | 36 ++++++++++++++++++++++++++++++++++--
- 1 file changed, 34 insertions(+), 2 deletions(-)
+ src/lib/krad/remote.c | 35 +++++++++++++++++++++++++++++++++--
+ 1 file changed, 33 insertions(+), 2 deletions(-)
 
 diff --git a/src/lib/krad/remote.c b/src/lib/krad/remote.c
-index eca432424..c8912892c 100644
+index 929f1cef67..063f17a613 100644
 --- a/src/lib/krad/remote.c
 +++ b/src/lib/krad/remote.c
 @@ -33,6 +33,7 @@
@@ -28,7 +29,7 @@ index eca432424..c8912892c 100644
  
  #include <sys/un.h>
  
-@@ -74,6 +75,36 @@ on_io(verto_ctx *ctx, verto_ev *ev);
+@@ -74,6 +75,35 @@ on_io(verto_ctx *ctx, verto_ev *ev);
  static void
  on_timeout(verto_ctx *ctx, verto_ev *ev);
  
@@ -61,11 +62,10 @@ index eca432424..c8912892c 100644
 +    return true;
 +}
 +
-+
  /* Iterate over the set of outstanding packets. */
  static const krad_packet *
  iterator(request **out)
-@@ -455,8 +486,9 @@ kr_remote_send(krad_remote *rr, krad_code code, krad_attrset *attrs,
+@@ -460,8 +490,9 @@ kr_remote_send(krad_remote *rr, krad_code code, krad_attrset *attrs,
                                       (krad_packet_iter_cb)iterator, &r, &tmp);
      if (retval != 0)
          goto error;
@@ -78,5 +78,5 @@ index eca432424..c8912892c 100644
          retval = ESOCKTNOSUPPORT;
          goto error;
 -- 
-2.35.1
+2.38.1
 

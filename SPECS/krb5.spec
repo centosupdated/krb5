@@ -30,76 +30,77 @@
 %global configure_default_ccache_name 1
 %global configured_default_ccache_name KEYRING:persistent:%%{uid}
 
-# for prereleases, % global prerelease beta1
-%if %{defined prerelease}
-%global dashpre -%{prerelease}
-%global zdpd 0.%{prerelease}.
+# Use baserelease to set the release number!
+#
+# baserelease is what we have standardized across Fedora and what
+# rpmdev-bumpspec knows how to handle.
+%global baserelease 8
+
+# This should be e.g. beta1 or %%nil
+%global pre_release %nil
+
+%global krb5_release %{baserelease}
+%if "x%{?pre_release}" != "x"
+%global krb5_release 0.%{baserelease}.%{pre_release}
+%global krb5_pre_release -%{pre_release}
+%endif
+
+%global krb5_version_major 1
+%global krb5_version_minor 20
+# For a release without a patch number set to %%nil
+%global krb5_version_patch 1
+
+%global krb5_version_major_minor %{krb5_version_major}.%{krb5_version_minor}
+%global krb5_version %{krb5_version_major_minor}
+%if "x%{?krb5_version_patch}" != "x"
+%global krb5_version %{krb5_version_major_minor}.%{krb5_version_patch}
 %endif
 
 # Should be in form 5.0, 6.1, etc.
-%global kdbversion 8.0
+%global kdbversion 9.0
 
 Summary: The Kerberos network authentication system
 Name: krb5
-Version: 1.19.1
-Release: %{?zdpd}24%{?dist}
+Version: %{krb5_version}
+Release: %{krb5_release}%{?dist}
 
 # rharwood has trust path to signing key and verifies on check-in
-Source0: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz
-Source1: https://web.mit.edu/kerberos/dist/krb5/%{version}/krb5-%{version}%{?dashpre}.tar.gz.asc
+Source0: https://web.mit.edu/kerberos/dist/krb5/%{krb5_version_major_minor}/krb5-%{krb5_version}%{?krb5_pre_release}.tar.gz
+Source1: https://web.mit.edu/kerberos/dist/krb5/%{krb5_version_major_minor}/krb5-%{krb5_version}%{?krb5_pre_release}.tar.gz.asc
 
 # Numbering is a relic of old init systems etc.  It's easiest to just leave.
 Source2: kprop.service
-Source4: kadmin.service
-Source5: krb5kdc.service
-Source6: krb5.conf
-Source10: kdc.conf
-Source11: kadm5.acl
-Source19: krb5kdc.sysconfig
-Source20: kadmin.sysconfig
-Source21: kprop.sysconfig
-Source29: ksu.pamd
-Source33: krb5kdc.logrotate
-Source34: kadmind.logrotate
-Source39: krb5-krb5kdc.conf
+Source3: kadmin.service
+Source4: krb5kdc.service
+Source5: krb5.conf
+Source6: kdc.conf
+Source7: kadm5.acl
+Source8: krb5kdc.sysconfig
+Source9: kadmin.sysconfig
+Source10: kprop.sysconfig
+Source11: ksu.pamd
+Source12: krb5kdc.logrotate
+Source13: kadmind.logrotate
+Source14: krb5-krb5kdc.conf
 
-Patch0: downstream-ksu-pam-integration.patch
-Patch1: downstream-SELinux-integration.patch
-Patch3: downstream-netlib-and-dns.patch
-Patch4: downstream-fix-debuginfo-with-y.tab.c.patch
-Patch5: downstream-Remove-3des-support.patch
-Patch7: downstream-FIPS-with-PRNG-and-RADIUS-and-MD4.patch
-Patch8: Add-APIs-for-marshalling-credentials.patch
-Patch9: Add-hostname-canonicalization-helper-to-k5test.py.patch
-Patch10: Support-host-based-GSS-initiator-names.patch
-Patch11: Fix-softpkcs11-build-issues-with-openssl-3.0.patch
-Patch12: Remove-deprecated-OpenSSL-calls-from-softpkcs11.patch
-Patch13: Fix-k5tls-module-for-OpenSSL-3.patch
-Patch14: Add-buildsystem-detection-of-the-OpenSSL-3-KDF-inter.patch
-Patch15: Use-OpenSSL-s-SSKDF-in-PKINIT-when-available.patch
-Patch16: Use-OpenSSL-s-KBKDF-and-KRB5KDF-for-deriving-long-te.patch
-Patch17: Handle-OpenSSL-3-s-providers.patch
-Patch18: Add-KCM_OP_GET_CRED_LIST-for-faster-iteration.patch
-Patch19: Fix-KCM-flag-transmission-for-remove_cred.patch
-Patch20: Make-KCM-iteration-fallback-work-with-sssd-kcm.patch
-Patch21: Use-KCM_OP_RETRIEVE-in-KCM-client.patch
-Patch22: Fix-KCM-retrieval-support-for-sssd.patch
-Patch23: Move-some-dejagnu-kadmin-tests-to-Python-tests.patch
-Patch24: Fix-some-principal-realm-canonicalization-cases.patch
-Patch25: Allow-kinit-with-keytab-to-defer-canonicalization.patch
-Patch26: Fix-kadmin-k-with-fallback-or-referral-realm.patch
-Patch27: Fix-KDC-null-deref-on-bad-encrypted-challenge.patch
-Patch28: Fix-KDC-null-deref-on-TGS-inner-body-null-server.patch
-Patch29: Use-SHA256-instead-of-SHA1-for-PKINIT-CMS-digest.patch
-Patch30: downstream-Use-newly-enforced-dejagnu-path-naming-convention.patch
-Patch31: Try-harder-to-avoid-password-change-replay-errors.patch
-Patch32: Add-configure-variable-for-default-PKCS-11-module.patch
-Patch33: downstream-Allow-krad-UDP-TCP-localhost-connection-with-FIPS.patch
-Patch34: krb5-krad-remote.patch
-Patch35: krb5-krad-larger-attrs.patch
-Patch36: Set-reasonable-supportedCMSTypes-in-PKINIT.patch
-Patch37: Make-kprop-work-for-dump-files-larger-than-4GB.patch
-Patch38: Fix-integer-overflows-in-PAC-parsing.patch
+Patch01: 0001-downstream-ksu-pam-integration.patch
+Patch02: 0002-downstream-SELinux-integration.patch
+Patch03: 0003-downstream-fix-debuginfo-with-y.tab.c.patch
+Patch04: 0004-downstream-Remove-3des-support.patch
+Patch05: 0005-downstream-FIPS-with-PRNG-and-RADIUS-and-MD4.patch
+Patch06: 0006-downstream-Allow-krad-UDP-TCP-localhost-connection-w.patch
+Patch07: 0007-Add-configure-variable-for-default-PKCS-11-module.patch
+Patch08: 0008-Set-reasonable-supportedCMSTypes-in-PKINIT.patch
+Patch09: 0009-Simplify-plugin-loading-code.patch
+Patch10: 0010-Update-error-checking-for-OpenSSL-CMS_verify.patch
+Patch11: 0011-downstream-Catch-SHA-1-digest-disallowed-error-for-P.patch
+Patch12: 0012-Add-and-use-ts_interval-helper.patch
+Patch13: 0013-downstream-Make-tests-compatible-with-sssd_krb5_loca.patch
+Patch14: 0014-downstream-Do-not-set-root-as-ksu-file-owner.patch
+Patch15: 0015-downstream-Allow-KRB5KDF-MD5-and-MD4-in-FIPS-mode.patch
+Patch16: 0016-Add-PAC-full-checksums.patch
+Patch17: 0017-Fix-possible-double-free-during-KDB-creation.patch
+Patch18: 0018-Fix-meridian-type-in-kadmin-datetime-parser.patch
 
 License: MIT
 URL: https://web.mit.edu/kerberos/www/
@@ -257,10 +258,7 @@ popd
 
 # Mess with some of the default ports that we use for testing, so that multiple
 # builds going on the same host don't step on each other.
-cfg="src/kadmin/testing/proto/kdc.conf.proto \
-     src/kadmin/testing/proto/krb5.conf.proto \
-     src/lib/kadm5/testsuite/api.current/init-v2.exp \
-     src/util/k5test.py"
+cfg="src/util/k5test.py"
 LONG_BIT=`getconf LONG_BIT`
 PORT=`expr 61000 + $LONG_BIT - 48`
 sed -i -e s,61000,`expr "$PORT" + 0`,g $cfg
@@ -275,6 +273,12 @@ sed -i -e s,8886,`expr "$PORT" - 2`,g $cfg
 PORT=`expr 7777 + $LONG_BIT - 48`
 sed -i -e s,7777,`expr "$PORT" + 0`,g $cfg
 sed -i -e s,7778,`expr "$PORT" + 1`,g $cfg
+
+# Fix kadmind port hard-coded in tests
+PORT=`expr 61000 + $LONG_BIT - 48`
+sed -i -e \
+    "s,params.kadmind_port = 61001;,params.kadmind_port = $((PORT + 1));," \
+    src/lib/kadm5/t_kadm5.c
 
 %build
 # Go ahead and supply tcl info, because configure doesn't know how to find it.
@@ -301,7 +305,6 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
     --without-krb5-config \
     --with-system-et \
     --with-system-ss \
-    --with-netlib=-lresolv \
     --with-tcl \
     --enable-dns-for-realm \
     --with-ldap \
@@ -315,6 +318,11 @@ CPPFLAGS="`echo $DEFINES $INCLUDES`"
     --with-prng-alg=os \
     --with-lmdb \
     || (cat config.log; exit 1)
+
+# Check we have required features enabled
+for x in DNS_LOOKUP DNS_LOOKUP_REALM; do
+    grep -q "#define KRB5_${x} 1" include/autoconf.h
+done
 
 # Sanity check the KDC_RUN_DIR.
 pushd include
@@ -355,15 +363,15 @@ popd
 
 # Sample KDC config files (bundled kdc.conf and kadm5.acl).
 mkdir -p $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc
-install -pm 600 %{SOURCE10} $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc/
-install -pm 600 %{SOURCE11} $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc/
+install -pm 600 %{SOURCE6} $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc/
+install -pm 600 %{SOURCE7} $RPM_BUILD_ROOT%{_var}/kerberos/krb5kdc/
 
 # Where per-user keytabs live by default.
 mkdir -p $RPM_BUILD_ROOT%{_var}/kerberos/krb5/user
 
 # Default configuration file for everything.
 mkdir -p $RPM_BUILD_ROOT/etc
-install -pm 644 %{SOURCE6} $RPM_BUILD_ROOT/etc/krb5.conf
+install -pm 644 %{SOURCE5} $RPM_BUILD_ROOT/etc/krb5.conf
 
 # Default include on this directory
 mkdir -p $RPM_BUILD_ROOT/etc/krb5.conf.d
@@ -383,16 +391,16 @@ mkdir -m 755 -p $RPM_BUILD_ROOT/etc/gss/mech.d
 export DEFCCNAME="%{configured_default_ccache_name}"
 awk '{print}
      /^#    default_realm/{print "    default_ccache_name =", ENVIRON["DEFCCNAME"]}' \
-     %{SOURCE6} > $RPM_BUILD_ROOT/etc/krb5.conf
-touch -r %{SOURCE6} $RPM_BUILD_ROOT/etc/krb5.conf
+     %{SOURCE5} > $RPM_BUILD_ROOT/etc/krb5.conf
+touch -r %{SOURCE5} $RPM_BUILD_ROOT/etc/krb5.conf
 grep default_ccache_name $RPM_BUILD_ROOT/etc/krb5.conf
 %endif
 
 # Server init scripts (krb5kdc,kadmind,kpropd) and their sysconfig files.
 mkdir -p $RPM_BUILD_ROOT%{_unitdir}
 for unit in \
-    %{SOURCE5}\
-     %{SOURCE4} \
+    %{SOURCE4}\
+     %{SOURCE3} \
      %{SOURCE2} ; do
     # In the past, the init script was supposed to be named after the service
     # that the started daemon provided.  Changing their names is an
@@ -400,11 +408,11 @@ for unit in \
     install -pm 644 ${unit} $RPM_BUILD_ROOT%{_unitdir}
 done
 mkdir -p $RPM_BUILD_ROOT/%{_tmpfilesdir}
-install -pm 644 %{SOURCE39} $RPM_BUILD_ROOT/%{_tmpfilesdir}/
+install -pm 644 %{SOURCE14} $RPM_BUILD_ROOT/%{_tmpfilesdir}/
 mkdir -p $RPM_BUILD_ROOT/%{_localstatedir}/run/krb5kdc
 
 mkdir -p $RPM_BUILD_ROOT/etc/sysconfig
-for sysconfig in %{SOURCE19} %{SOURCE20} %{SOURCE21} ; do
+for sysconfig in %{SOURCE8} %{SOURCE9} %{SOURCE10} ; do
     install -pm 644 ${sysconfig} \
             $RPM_BUILD_ROOT/etc/sysconfig/`basename ${sysconfig} .sysconfig`
 done
@@ -412,15 +420,15 @@ done
 # logrotate configuration files
 mkdir -p $RPM_BUILD_ROOT/etc/logrotate.d/
 for logrotate in \
-    %{SOURCE33} \
-     %{SOURCE34} ; do
+    %{SOURCE12} \
+     %{SOURCE13} ; do
     install -pm 644 ${logrotate} \
             $RPM_BUILD_ROOT/etc/logrotate.d/`basename ${logrotate} .logrotate`
 done
 
 # PAM configuration files.
 mkdir -p $RPM_BUILD_ROOT/etc/pam.d/
-for pam in %{SOURCE29} ; do
+for pam in %{SOURCE11} ; do
     install -pm 644 ${pam} \
             $RPM_BUILD_ROOT/etc/pam.d/`basename ${pam} .pamd`
 done
@@ -657,9 +665,43 @@ exit 0
 %{_libdir}/libkadm5srv_mit.so.*
 
 %changelog
-* Tue Nov 08 2022 Julien Rische <jrische@redhat.com> - 1.19.1-24
+* Wed Feb 22 2023 Julien Rische <jrische@redhat.com> - 1.20.1-8
+- Fix datetime parsing in kadmin on s390x
+- Resolves: rhbz#2169985
+
+* Tue Feb 14 2023 Julien Rische <jrische@redhat.com> - 1.20.1-7
+- Fix double free on kdb5_util key creation failure
+- Resolves: rhbz#2166603
+
+* Tue Jan 31 2023 Julien Rische <jrische@redhat.com> - 1.20.1-6
+- Add support for MS-PAC extended KDC signature (CVE-2022-37967)
+- Resolves: rhbz#2165827
+
+* Thu Jan 19 2023 Julien Rische <jrische@redhat.com> - 1.20.1-5
+- Bypass FIPS restrictions to use KRB5KDF in case AES SHA-1 HMAC is enabled
+- Lazily load MD4/5 from OpenSSL if using RADIUS or RC4 enctype in FIPS mode
+- Resolves: rhbz#2162461
+
+* Thu Jan 12 2023 Julien Rische <jrische@redhat.com> - 1.20.1-4
+- Set aes256-cts-hmac-sha384-192 as EXAMLE.COM master key in kdc.conf
+- Add AES SHA-2 HMAC family as EXAMPLE.COM supported etypes in kdc.conf
+- Resolves: rhbz#2068535
+
+* Tue Jan 10 2023 Julien Rische <jrische@redhat.com> - 1.20.1-2
+- Strip debugging data from ksu executable file
+- Resolves: rhbz#2159643
+
+* Wed Dec 07 2022 Julien Rische <jrische@redhat.com> - 1.20.1-1
+- Make tests compatible with sssd-client
+- Resolves: rhbz#2151513
+- Remove invalid password expiry warning
+- Resolves: rhbz#2121099
+- Update error checking for OpenSSL CMS_verify
+- Resolves: rhbz#2063838
+- New upstream version (1.20.1)
+- Resolves: rhbz#2016312
 - Fix integer overflows in PAC parsing (CVE-2022-42898)
-- Resolves: rhbz#2140970
+- Resolves: rhbz#2140971
 
 * Tue Oct 18 2022 Julien Rische <jrische@redhat.com> - 1.19.1-23
 - Fix kprop for propagating dump files larger than 4GB
